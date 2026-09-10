@@ -496,7 +496,8 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
                       .rdCustomerListSuccessModel.rdCustomerListModel.data),
                 ],
               );
-            } else if (state is RdCustomerListFilteredState) {
+            }
+            else if (state is RdCustomerListFilteredState) {
               final customers =
                   state.rdCustomerListSuccessModel.rdCustomerListModel.data;
 
@@ -506,7 +507,8 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
                   _buildCustomerList(customers),
                 ],
               );
-            } else if (state is RdCustomerListFailState) {
+            }
+            else if (state is RdCustomerListFailState) {
               return Center(
                 child: const Text("No Data Found"),
               );

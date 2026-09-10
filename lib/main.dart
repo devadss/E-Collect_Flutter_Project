@@ -2,11 +2,7 @@ import 'dart:developer';
 import 'package:e_Collect/data/e_collect_bloc/authentication_bloc/authentication_bloc.dart';
 import 'package:e_Collect/data/e_collect_bloc/payment_bloc/payment_bloc.dart';
 import 'package:e_Collect/data/non_integrated_bloc/non_integrated_bloc.dart';
-import 'package:e_Collect/data/provider/integrated_loan_detail_provider.dart';
-import 'package:e_Collect/data/provider/integration_loan_list_provider.dart';
 import 'package:e_Collect/data/repository/e_collect_repository/payment_repository/payment_repository.dart';
-import 'package:e_Collect/data/repository/integrated_loan_detail_repository.dart';
-import 'package:e_Collect/data/repository/integration_loan_repository.dart';
 import 'package:e_Collect/data/repository/non_integrated_repository/non_integrated_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
@@ -65,8 +61,6 @@ Future<void> main() async {
         RepositoryProvider(create: (_) => CustomerListRepo()),
         RepositoryProvider(create: (_) => RdclDueListRepo()),
         RepositoryProvider(create: (_) => DeleteFcmTokenRepository()),
-        RepositoryProvider(create: (_) => IntegrationLoanRepository()),
-        RepositoryProvider(create: (_) => IntegratedLoanDetailRepository()),
         RepositoryProvider(create: (_) => NonIntegratedRepository()),
       ],
       child: MultiBlocProvider(
@@ -107,18 +101,6 @@ Future<void> main() async {
             ChangeNotifierProvider(
               create: (_) => DeleteFcmProvider(
                 DeleteFcmTokenRepository(),
-              ),
-            ),
-
-
-            ChangeNotifierProvider(
-              create: (_) => IntegratedLoanListProvider(
-                IntegrationLoanRepository(),
-              ),
-            ),
-            ChangeNotifierProvider(
-              create: (_) => IntegratedLoanDetailProvider(
-                IntegratedLoanDetailRepository(),
               ),
             ),
           ],
@@ -290,6 +272,16 @@ class MyApp extends StatelessWidget {
 //     LoanCashCollectionRepository(),
 //   ),
 // ),
+// ChangeNotifierProvider(
+//   create: (_) => IntegratedLoanListProvider(
+//     IntegrationLoanRepository(),
+//   ),
+// ),
+// ChangeNotifierProvider(
+//   create: (_) => IntegratedLoanDetailProvider(
+//     IntegratedLoanDetailRepository(),
+//   ),
+// ),
 
 //RepositoryProvider(create: (_) => CashTranscationRepository()),
 // RepositoryProvider(create: (_) => AgentCustomerDetailsRepository()),
@@ -307,3 +299,5 @@ class MyApp extends StatelessWidget {
 //  RepositoryProvider(create: (_) => GroupStatusRepository()),
 //  RepositoryProvider(create: (_) => MemberUpdateRepository()),
 // RepositoryProvider(create: (_) => LoanCashCollectionRepository()),
+// RepositoryProvider(create: (_) => IntegrationLoanRepository()),
+// RepositoryProvider(create: (_) => IntegratedLoanDetailRepository()),

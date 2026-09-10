@@ -1,3 +1,4 @@
+import 'package:e_Collect/domain/model/integrated_loan_list_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/model/agent_customer_details_model.dart';
 import '../../domain/model/customer_list_model/customer_list_model.dart';
@@ -9,6 +10,7 @@ class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
   final CustomerListRepo customerListRepo;
 
   RdCustomerListSuccessModel? _originalRdCustomerList;
+  LoanCustomerListSuccessModel? _originalLoanCustomerList;
   CustomerListBloc(this.customerListRepo)
       : super(const CustomerListInitialState()) {
 
@@ -55,7 +57,7 @@ class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
       final filteredCustomers =
           originalData.rdCustomerListModel.data.where((customer) {
         final name = (customer.custName ?? '').toLowerCase();
-        final accNo = customer.depGlobalAccNo?.toString().toLowerCase() ?? '';
+        final accNo = customer.depGlobalAccNo.toString().toLowerCase() ?? '';
 
         final query = event.filterName.toLowerCase().trim();
 
@@ -79,12 +81,48 @@ class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
       emit(RdCustomerListFilteredState(filteredResult));
     });
 
+//-----------------------------
+    on<LoanCustomerListFilterEvent>((event, emit) {
+      if (_originalLoanCustomerList == null) return;
+
+      final originalData = _originalLoanCustomerList!;
+
+      final filteredCustomers =
+      originalData.loanCustomerListSuccessModel.data.where((customer) {
+        final name = (customer.custName ?? '').toLowerCase();
+        final accNo = customer.lnGlobalAccNo.toString().toLowerCase() ?? '';
+
+        final query = event.filterName.toLowerCase().trim();
+
+        return name.contains(query) || accNo.contains(query);
+      }).toList();
+
+      // If search is empty, return original list
+      if (event.filterName.trim().isEmpty) {
+        emit(LoanCustomerListSuccessState(originalData));
+        return;
+      }
+
+      // Create filtered model
+      final filteredCustomerModel = IntegratedLoanListResponse(
+        // your other required fields here
+        data: filteredCustomers
+      );
+
+      final filteredResult = LoanCustomerListSuccessModel(filteredCustomerModel);
+
+      emit(LoanCustomerListFilteredState(filteredResult));
+    });
+
+
+
     on<LoanCustomerListFetchEvent>((event, emit) async {
       emit(LoanCustomerListLoaderState());
       var data = await customerListRepo.fetchLoanCutomerList(event.baseUrl,
           event.agentId, event.branchId, event.schemeCode, event.accNo);
 
       if (data is LoanCustomerListSuccessModel) {
+        _originalLoanCustomerList = data;
         emit(LoanCustomerListSuccessState(data));
       } else if (data is LoanCustomerListFailModel) {
         emit(LoanCustomerListFailState(data));

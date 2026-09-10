@@ -2,7 +2,6 @@ import 'package:e_Collect/core/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:location_finder/location_finder.dart';
 import '../../../core/alerts.dart';
 import '../../../core/utils.dart';
@@ -944,7 +943,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
                 const SizedBox(width: 8),
                 if (amountController.text.isNotEmpty)
                   Text(
-                    "· ${formattedAmount}",
+                    "· $formattedAmount",
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -1279,7 +1278,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
             ),
           ),
           content: Text(
-            "Record ${formattedAmount} as a cash payment from $customerName?",
+            "Record $formattedAmount as a cash payment from $customerName?",
             style: const TextStyle(
               fontSize: 13,
               color: textSecondary,
@@ -1374,10 +1373,10 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
           state.cashPaymentSuccess.cashPaymentSuccessResponse.transactionId;
 
       Navigator.pop(context);
+  //context.read<PaymentTransactionBloc>().add(GetTransactionByMerchant(widget.ecollectMerchantModel.eCollectAgentMerchantID!, widget.ecollectMerchantModel.eCollectUserToken!));
 
       _showSuccessMessage(
-        state.cashPaymentSuccess.cashPaymentSuccessResponse.message,
-        state.cashPaymentSuccess.cashPaymentSuccessResponse.transactionId,
+        state.cashPaymentSuccess.cashPaymentSuccessResponse.message
       );
     }
 
@@ -1441,10 +1440,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
   // SUCCESS
   // ============================================================
 
-  void _showSuccessMessage(
-    String? message,
-    String orderId,
-  ) {
+  void _showSuccessMessage(String? message) {
     if (!mounted) return;
 
     showDialog<void>(
@@ -1452,93 +1448,193 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
       barrierDismissible: false,
       builder: (dialogContext) {
         return Dialog(
+          backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          insetPadding:
+          const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 24,
           ),
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding:
+            const EdgeInsets.fromLTRB(
+              22,
+              26,
+              22,
+              22,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 70,
-                  height: 70,
+                  width: 68,
+                  height: 68,
                   decoration: BoxDecoration(
-                    color: success.withValues(alpha: 0.10),
-                    shape: BoxShape.circle,
+                    color: const Color(0xFFEAF8F0),
+                    borderRadius:
+                    BorderRadius.circular(18),
                   ),
                   child: const Icon(
                     Icons.check_rounded,
-                    color: success,
+                    color: Color(0xFF159957),
                     size: 38,
                   ),
                 ),
+
                 const SizedBox(height: 18),
+
                 const Text(
-                  "Payment successful",
+                  "Transaction Successful",
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 21,
-                    fontWeight: FontWeight.w800,
-                    color: textPrimary,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF172033),
                   ),
                 ),
+
                 const SizedBox(height: 8),
+
                 Text(
-                  message ?? "The payment has been recorded successfully.",
+                  message ??
+                      "Your transaction has been completed successfully.",
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: textSecondary,
-                    height: 1.45,
+                    color: Color(0xFF697386),
+                    height: 1.5,
                   ),
                 ),
+
                 const SizedBox(height: 22),
+
                 Container(
-                  padding: const EdgeInsets.all(15),
+                  padding:
+                  const EdgeInsets.symmetric(
+                    horizontal: 15,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF7F8FA),
-                    borderRadius: BorderRadius.circular(14),
+                    color:
+                    const Color(0xFFF7F8FA),
+                    borderRadius:
+                    BorderRadius.circular(12),
+                    border: Border.all(
+                      color:
+                      const Color(0xFFE2E6ED),
+                    ),
                   ),
                   child: Column(
                     children: [
-                      _successRow(
-                        "Amount",
-                        formattedAmount,
+                      _buildDetailRow(
+                        "Transaction Status",
+                        "Successful",
+                        valueColor:
+                        const Color(0xFF159957),
                       ),
-                      const SizedBox(height: 12),
-                      _successRow(
-                        "Order ID",
-                        orderId,
-                      ),
-                      const SizedBox(height: 12),
-                      _successRow(
-                        "Date",
+
+                      const Divider(height: 18),
+
+                      _buildDetailRow(
+                        "Transaction Date",
                         _getCurrentDate(),
+                      ),
+
+                      const Divider(height: 18),
+
+                      _buildDetailRow(
+                        "Order ID",
+                        paymentOrderID ?? "-",
+                      ),
+
+                      const Divider(height: 18),
+
+                      _buildDetailRow(
+                        "Transaction Time",
+                        _getCurrentTime(),
                       ),
                     ],
                   ),
                 ),
+
                 const SizedBox(height: 22),
-                SizedBox(
-                  width: double.infinity,
-                  height: 48,
-                  child: FilledButton(
-                    onPressed: () {
-                      Navigator.pop(dialogContext);
-                    },
-                    style: FilledButton.styleFrom(
-                      backgroundColor: home1,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          getHistoryData(message);
+                        },
+                        icon: const Icon(
+                          Icons.print_outlined,
+                          size: 18,
+                        ),
+                        label: const Text(
+                          "Print",
+                          style: TextStyle(
+                            fontWeight:
+                            FontWeight.w600,
+                          ),
+                        ),
+                        style:
+                        OutlinedButton.styleFrom(
+                          minimumSize:
+                          const Size.fromHeight(
+                              48),
+                          side: const BorderSide(
+                            color:
+                            Color(0xFFD5DAE3),
+                          ),
+                          shape:
+                          RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(
+                                10),
+                          ),
+                        ),
                       ),
                     ),
-                    child: const Text(
-                      "Done",
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
+
+                    const SizedBox(width: 10),
+
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.of(
+                            dialogContext,
+                          ).pop();
+                        },
+                        style:
+                        ElevatedButton.styleFrom(
+                          backgroundColor:
+                          const Color(
+                              0xFF3157D5),
+                          foregroundColor:
+                          Colors.white,
+                          elevation: 0,
+                          minimumSize:
+                          const Size.fromHeight(
+                              48),
+                          shape:
+                          RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(
+                                10),
+                          ),
+                        ),
+                        child: const Text(
+                          "Done",
+                          style: TextStyle(
+                            fontWeight:
+                            FontWeight.w700,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),
@@ -1548,42 +1644,112 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
     );
   }
 
-  Widget _successRow(
-    String title,
-    String value,
-  ) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Text(
-            title,
-            style: const TextStyle(
-              fontSize: 12,
-              color: textSecondary,
-            ),
-          ),
-        ),
-        const SizedBox(width: 15),
-        Flexible(
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: textPrimary,
-            ),
-          ),
-        ),
-      ],
+  // Widget _successRow(
+  //   String title,
+  //   String value,
+  // )
+  // {
+  //   return Row(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Expanded(
+  //         child: Text(
+  //           title,
+  //           style: const TextStyle(
+  //             fontSize: 12,
+  //             color: textSecondary,
+  //           ),
+  //         ),
+  //       ),
+  //       const SizedBox(width: 15),
+  //       Flexible(
+  //         child: Text(
+  //           value,
+  //           textAlign: TextAlign.end,
+  //           style: const TextStyle(
+  //             fontSize: 12,
+  //             fontWeight: FontWeight.w700,
+  //             color: textPrimary,
+  //           ),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+
+  void getHistoryData(String? message) {
+    debugPrint(
+      "Printing: ${message ?? ''}",
+    );
+
+    context.read<PaymentTransactionBloc>().add(
+      GetTransactionByMerchant(
+        widget
+            .ecollectMerchantModel
+            .eCollectAgentMerchantID!,
+        widget
+            .ecollectMerchantModel.eCollectUserToken!
+            ,
+      ),
     );
   }
+  Widget _buildDetailRow(
+      String title,
+      String value, {
+        Color? valueColor,
+      })
+  {
+    return Padding(
+      padding:
+      const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Color(0xFF697386),
+              ),
+            ),
+          ),
 
+          const SizedBox(width: 16),
+
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: valueColor ??
+                    const Color(0xFF172033),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
   // ============================================================
   // VALIDATION
   // ============================================================
 
+  String _getCurrentDate() {
+    final now = DateTime.now();
+
+    return "${now.day.toString().padLeft(2, '0')}/"
+        "${now.month.toString().padLeft(2, '0')}/"
+        "${now.year}";
+  }
+
+  String _getCurrentTime() {
+    final now = DateTime.now();
+
+    return "${now.hour.toString().padLeft(2, '0')}:"
+        "${now.minute.toString().padLeft(2, '0')}";
+  }
   void _showAmountError() {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -1613,13 +1779,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
         .toUpperCase();
   }
 
-  String _getCurrentDate() {
-    final now = DateTime.now();
 
-    return '${now.day.toString().padLeft(2, '0')}/'
-        '${now.month.toString().padLeft(2, '0')}/'
-        '${now.year}';
-  }
 }
 
 // class AccountDetailNew extends StatefulWidget {

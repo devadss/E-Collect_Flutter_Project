@@ -26,6 +26,13 @@ class RdCustomerListFilterEvent extends CustomerListEvent{
   final String filterName;
   const RdCustomerListFilterEvent(this.filterName);
 }
+
+//--------------------------LOAN FILTER----------------------------------------------
+
+class LoanCustomerListFilterEvent extends CustomerListEvent{
+  final String filterName;
+  const LoanCustomerListFilterEvent(this.filterName);
+}
 //--------------------------LOAN----------------------------------------------
 
 class LoanCustomerListFetchEvent extends CustomerListEvent{

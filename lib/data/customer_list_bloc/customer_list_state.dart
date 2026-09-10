@@ -40,6 +40,12 @@ class RdCustomerListFilteredState extends CustomerListState{
   final RdCustomerListSuccessModel rdCustomerListSuccessModel;
   const RdCustomerListFilteredState(this.rdCustomerListSuccessModel);
 }
+
+//----------------------LOAN FILTER-------------------------------------------
+class LoanCustomerListFilteredState extends CustomerListState{
+  final LoanCustomerListSuccessModel loanCustomerListSuccessModel;
+  const LoanCustomerListFilteredState(this.loanCustomerListSuccessModel);
+}
 //-------------------------LOAN-----------------------------------
 class LoanCustomerListLoaderState extends CustomerListState{
   const LoanCustomerListLoaderState();

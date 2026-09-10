@@ -856,7 +856,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 16,
             offset: const Offset(0, 5),
           ),
@@ -1125,7 +1125,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.035),
+            color: Colors.black.withValues(alpha: 0.035),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -1444,7 +1444,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 16,
             offset: const Offset(0, 5),
           ),
@@ -1748,48 +1748,49 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
     );
   }*/
 
-  Widget _buildFinancialRow(
-      String title,
-      String value, {
-        bool isImportant = false,
-        bool isWarning = false,
-      }) {
-    return Padding(
-      padding:
-      const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 12,
-                color: isWarning
-                    ? const Color(0xFFD64545)
-                    : const Color(0xFF697386),
-                fontWeight: isImportant
-                    ? FontWeight.w600
-                    : FontWeight.w400,
-              ),
-            ),
-          ),
-
-          Text(
-            "₹ $value",
-            style: TextStyle(
-              fontSize: 13,
-              color: isWarning
-                  ? const Color(0xFFD64545)
-                  : const Color(0xFF172033),
-              fontWeight: isImportant
-                  ? FontWeight.w700
-                  : FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget _buildFinancialRow(
+  //     String title,
+  //     String value, {
+  //       bool isImportant = false,
+  //       bool isWarning = false,
+  //     })
+  // {
+  //   return Padding(
+  //     padding:
+  //     const EdgeInsets.symmetric(vertical: 6),
+  //     child: Row(
+  //       children: [
+  //         Expanded(
+  //           child: Text(
+  //             title,
+  //             style: TextStyle(
+  //               fontSize: 12,
+  //               color: isWarning
+  //                   ? const Color(0xFFD64545)
+  //                   : const Color(0xFF697386),
+  //               fontWeight: isImportant
+  //                   ? FontWeight.w600
+  //                   : FontWeight.w400,
+  //             ),
+  //           ),
+  //         ),
+  //
+  //         Text(
+  //           "₹ $value",
+  //           style: TextStyle(
+  //             fontSize: 13,
+  //             color: isWarning
+  //                 ? const Color(0xFFD64545)
+  //                 : const Color(0xFF172033),
+  //             fontWeight: isImportant
+  //                 ? FontWeight.w700
+  //                 : FontWeight.w500,
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // SECTION TITLE
@@ -1843,7 +1844,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 16,
             offset: const Offset(0, 5),
           ),
@@ -2106,42 +2107,43 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
     );
   }*/
 
-  Widget _buildInfoRow(
-      String title,
-      String value,
-      ) {
-    return Padding(
-      padding:
-      const EdgeInsets.symmetric(vertical: 9),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Color(0xFF7A8496),
-              ),
-            ),
-          ),
-
-          Flexible(
-            child: Text(
-              value,
-              textAlign: TextAlign.right,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF172033),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget _buildInfoRow(
+  //     String title,
+  //     String value,
+  //     )
+  // {
+  //   return Padding(
+  //     padding:
+  //     const EdgeInsets.symmetric(vertical: 9),
+  //     child: Row(
+  //       children: [
+  //         Expanded(
+  //           child: Text(
+  //             title,
+  //             style: const TextStyle(
+  //               fontSize: 12,
+  //               color: Color(0xFF7A8496),
+  //             ),
+  //           ),
+  //         ),
+  //
+  //         Flexible(
+  //           child: Text(
+  //             value,
+  //             textAlign: TextAlign.right,
+  //             maxLines: 1,
+  //             overflow: TextOverflow.ellipsis,
+  //             style: const TextStyle(
+  //               fontSize: 13,
+  //               fontWeight: FontWeight.w600,
+  //               color: Color(0xFF172033),
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // PAYMENT METHOD
@@ -3096,7 +3098,8 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
       String title,
       String value, {
         Color? valueColor,
-      }) {
+      })
+  {
     return Padding(
       padding:
       const EdgeInsets.symmetric(vertical: 7),

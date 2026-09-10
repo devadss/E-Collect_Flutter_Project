@@ -1077,47 +1077,47 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   // DARK STATUS
   // ============================================================
 
-  Widget _darkStatusBadge(
-      String label,
-      Color color,
-      IconData icon,
-      ) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 6,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: color.withValues(alpha: 0.18),
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: 9,
-            color: color,
-          ),
-
-          const SizedBox(width: 5),
-
-          Text(
-            label,
-            style: GoogleFonts.inter(
-              color: color,
-              fontSize: 8.5,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.5,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget _darkStatusBadge(
+  //     String label,
+  //     Color color,
+  //     IconData icon,
+  //     ) {
+  //   return Container(
+  //     padding: const EdgeInsets.symmetric(
+  //       horizontal: 9,
+  //       vertical: 6,
+  //     ),
+  //     decoration: BoxDecoration(
+  //       color: color.withValues(alpha: 0.12),
+  //       borderRadius: BorderRadius.circular(8),
+  //       border: Border.all(
+  //         color: color.withValues(alpha: 0.18),
+  //       ),
+  //     ),
+  //     child: Row(
+  //       mainAxisSize: MainAxisSize.min,
+  //       children: [
+  //         Icon(
+  //           icon,
+  //           size: 9,
+  //           color: color,
+  //         ),
+  //
+  //         const SizedBox(width: 5),
+  //
+  //         Text(
+  //           label,
+  //           style: GoogleFonts.inter(
+  //             color: color,
+  //             fontSize: 8.5,
+  //             fontWeight: FontWeight.w800,
+  //             letterSpacing: 0.5,
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // MERCHANT CARD
