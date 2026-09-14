@@ -31,7 +31,7 @@ class DeleteFcmTokenRepository extends DeleteFcmTokenInterface {
             "deviceToken": token
           }));
 if(printStatementStatus){
-  print("Delete Fcm EntityId : ${entityID}");
+  print("Delete Fcm EntityId : $entityID");
   print("Delete Fcm Response : ${request.body}");
   print("Delete Fcm statusCode : ${request.statusCode}");
 }

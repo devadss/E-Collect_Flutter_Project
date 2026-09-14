@@ -3,10 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../domain/model/cash_transcation_model.dart';
 import 'colors.dart';
 
 const bool printStatementStatus = true;
+ /*
 class TransactionSuccessDialog extends StatelessWidget {
   final CashTranscation success;
   final VoidCallback onViewReceipt;
@@ -193,6 +193,8 @@ class TransactionSuccessDialog extends StatelessWidget {
     }
   }
 }
+*/
+
 
 class NavItem{
 
@@ -251,7 +253,8 @@ void showInSnackBar(String value, BuildContext context) {
      BuildContext context, {
        String title = "Please wait...",
        String message = "Processing your request",
-     }) {
+     })
+ {
    showDialog(
      context: context,
      barrierDismissible: false,

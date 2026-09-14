@@ -17,7 +17,7 @@ import '../../../../domain/model/e_collect/token_validation/token_regeneratiion/
 import '../../../../domain/model/e_collect/token_validation/token_regeneratiion/ecollect_token_gen_success.dart';
 import '../../../../domain/model/e_collect/token_validation/token_validation_fail.dart';
 import '../../../../domain/model/e_collect/token_validation/token_validation_success.dart';
-
+  
 class AuthenticationRepository {
   final String _requestOtpEndPoint = "api/Auth/send-otp";
   final String _resendOtpEndPoint = "api/Auth/resend-otp";

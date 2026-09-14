@@ -1,17 +1,43 @@
-import 'dart:io';
-import 'package:flutter/material.dart';
-import '../presentation/merchant/pages/all-groups.dart';
-import 'colors.dart' hide home1;
 
 
-String eCollectBaseUrl = "https://dev.collect.org.in/";
-final String termsUrl = "https://your-terms-url.com";
-final String privacyUrl = "https://your-privacy-url.com";
+
+//String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
+const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
 const String terms = 'https://collect.org.in/terms-of-conditions.html';
 const String privacy = 'https://collect.org.in/privacy-policy.html';
 
 
-AlertDialog exitAlert(BuildContext context){
+class SharedPrefKeys {
+  static const String selectedBusinessCategory = "SELECTED_BUSINESS_CAT";
+  static const String eCollectUsername = "E-COLLECT_USER_NAME";
+  static const String eCollectUserType = "E-COLLECT_USER_TYPE";
+  static const String eCollectRdclCustomerunderAgentList = "E-COLLECT_RDCL_CUSTOMER_UNDER_AGENT_LIST";
+  static const String eCollectRdclDueLisUnderAgent = "E-COLLECT_RDCL_DUE_LIST_UNDER_AGENT";
+  static const String eCollectMerchantBranchCode = "E-COLLECT_MERCHANT_BRANCH_CODE";
+  static const String eCollectBranchName= "E-COLLECT_BRANCH_NAME";
+  static const String eCollectUserRole= "E-COLLECT_USER_ROLE";
+  static const String eCollectCommRate= "E-COLLECT_COMM_RATE";
+  static const String eCollectMerchantRegName = "E-COLLECT_MERCHANT_REG_NAME";
+  static const String eCollectMerchantName= "E-COLLECT_MERCHANT_NAME";
+  static const String eCollectBranchCode = "E-COLLECT_BRANCH_CODE";
+  static const String eCollectBranchId= "E-COLLECT_BRANCH_ID";
+  static const String eCollectAgentId = "E-COLLECT_AGENT_ID";
+  static const String eCollectMerchantIntegrationStatus = "E-COLLECT_MERCHANT_INTEGRATION_STATUS";
+  static const String eCollectTypes = "E-COLLECT_TYPES";
+  static const String eCollectUrlList = "E-COLLECT_URL_LIST";
+  static const String eCollectUserNumber= "E-COLLECT_USER_NUMBER";
+  static const String eCollectMerchantId= "E-COLLECT_MERCHANT_ID";
+  static const String eCollectUserId= "E-COLLECT_USER_ID";
+  static const String eCollectToken = "E-COLLECT_TOKEN";
+  static const String eCollectRefreshToken = "E-COLLECT_REFRESH_TOKEN";
+  final String eCollectLoginStatus = "E-COLLECT_LOGIN_STATUS";
+  final String eCollectActiveStatus = "E-COLLECT_ACTIVE_STATUS";
+  final String eCollectVerifyStatus = "E-COLLECT_VERIFY_STATUS";
+  final String eCollectUserEmail = "E-COLLECT_USER_EMAIL";
+  static const String fcm_token = "FCM_TOKEN";
+}
+
+/*AlertDialog exitAlert(BuildContext context){
   return AlertDialog(
     icon: Icon(Icons.warning_amber, color: home1,size: 30,),
     alignment: Alignment.center,
@@ -59,35 +85,4 @@ AlertDialog exitAlert(BuildContext context){
       ],),
     ),
   );
-}
-
-class SharedPrefKeys {
-  static const String selectedBusinessCategory = "SELECTED_BUSINESS_CAT";
-  static const String eCollectUsername = "E-COLLECT_USER_NAME";
-  static const String eCollectUserType = "E-COLLECT_USER_TYPE";
-  static const String eCollectRdclCustomerunderAgentList = "E-COLLECT_RDCL_CUSTOMER_UNDER_AGENT_LIST";
-  static const String eCollectRdclDueLisUnderAgent = "E-COLLECT_RDCL_DUE_LIST_UNDER_AGENT";
-  static const String eCollectMerchantBranchCode = "E-COLLECT_MERCHANT_BRANCH_CODE";
-  static const String eCollectBranchName= "E-COLLECT_BRANCH_NAME";
-  static const String eCollectUserRole= "E-COLLECT_USER_ROLE";
-  static const String eCollectCommRate= "E-COLLECT_COMM_RATE";
-  static const String eCollectMerchantRegName = "E-COLLECT_MERCHANT_REG_NAME";
-  static const String eCollectMerchantName= "E-COLLECT_MERCHANT_NAME";
-  static const String eCollectBranchCode = "E-COLLECT_BRANCH_CODE";
-  static const String eCollectBranchId= "E-COLLECT_BRANCH_ID";
-  static const String eCollectAgentId = "E-COLLECT_AGENT_ID";
-  static const String eCollectMerchantIntegrationStatus = "E-COLLECT_MERCHANT_INTEGRATION_STATUS";
-  static const String eCollectTypes = "E-COLLECT_TYPES";
-  static const String eCollectUrlList = "E-COLLECT_URL_LIST";
-  static const String eCollectUserNumber= "E-COLLECT_USER_NUMBER";
-  static const String eCollectMerchantId= "E-COLLECT_MERCHANT_ID";
-  static const String eCollectUserId= "E-COLLECT_USER_ID";
-  static const String eCollectToken = "E-COLLECT_TOKEN";
-  static const String eCollectRefreshToken = "E-COLLECT_REFRESH_TOKEN";
-  final String eCollectLoginStatus = "E-COLLECT_LOGIN_STATUS";
-  final String eCollectActiveStatus = "E-COLLECT_ACTIVE_STATUS";
-  final String eCollectVerifyStatus = "E-COLLECT_VERIFY_STATUS";
-  final String eCollectUserEmail = "E-COLLECT_USER_EMAIL";
-  static const String fcm_token = "FCM_TOKEN";
-}
-
+}*/

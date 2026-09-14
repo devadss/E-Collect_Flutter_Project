@@ -11,7 +11,6 @@ import '../../../../domain/model/customer_list_model/customer_list_model.dart';
 import '../../../../domain/model/customer_list_model/customer_list_success.dart';
 import '../../../../domain/model/integrated_loan_detail_model.dart';
 import '../../../../domain/model/integrated_loan_list_model.dart';
-import '../../../customer_list_bloc/customer_list_bloc.dart';
 
 class CustomerListRepo {
   Future<CustomerListModel> fetchCustList(String baseUrl, String agentId,
