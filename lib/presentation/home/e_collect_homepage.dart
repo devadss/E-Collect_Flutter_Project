@@ -215,17 +215,17 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                 // PERIOD FILTER
                 // ------------------------------------------------
 
-                _buildPeriodSelector(),
+                //_buildPeriodSelector(),
 
-                const SizedBox(height: 14),
+              //  const SizedBox(height: 14),
 
                 // ------------------------------------------------
                 // TRANSACTION SUMMARY
                 // ------------------------------------------------
 
-                _buildTransactionSummary(),
+              //  _buildTransactionSummary(),
 
-                const SizedBox(height: 18),
+               // const SizedBox(height: 18),
 
                 // ------------------------------------------------
                 // TREND
@@ -413,33 +413,90 @@ class ECollectHomepageState extends State<ECollectHomepage> {
             width: double.infinity,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: _navy.withValues(alpha: 0.7),
-              borderRadius: BorderRadius.circular(12),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF111C35),
+                  Color(0xFF182846),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.08),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.18),
+                  blurRadius: 24,
+                  offset: const Offset(0, 10),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // ─────────────────────────────────────────────
+                // TOP HEADER
+                // ─────────────────────────────────────────────
                 Row(
                   children: [
-                    const Expanded(
-                      child: Text(
-                        "COLLECTION VALUE",
-                        style: TextStyle(
-                          color: Color(0xFFB9C3D3),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.1,
-                        ),
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: const Icon(
+                        Icons.account_balance_wallet_outlined,
+                        color: Colors.white,
+                        size: 19,
                       ),
                     ),
+
+                    const SizedBox(width: 11),
+
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "COLLECTION VALUE",
+                            style: TextStyle(
+                              color: Color(0xFF9DAAC0),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                          SizedBox(height: 3),
+                          Text(
+                            "Today's collections",
+                            style: TextStyle(
+                              color: Color(0xFF6F7D95),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // LIVE BADGE
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 9,
-                        vertical: 5,
+                        vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(6),
+                        color: const Color(0xFF22C55E)
+                            .withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: const Color(0xFF22C55E)
+                              .withValues(alpha: 0.18),
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -448,7 +505,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                             width: 6,
                             height: 6,
                             decoration: const BoxDecoration(
-                              color: _green,
+                              color: Color(0xFF22C55E),
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -456,9 +513,10 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                           const Text(
                             "LIVE",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFF7EE2A4),
                               fontSize: 9,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.5,
                             ),
                           ),
                         ],
@@ -467,7 +525,22 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 24),
+
+                // ─────────────────────────────────────────────
+                // AMOUNT
+                // ─────────────────────────────────────────────
+                const Text(
+                  "TOTAL COLLECTED",
+                  style: TextStyle(
+                    color: Color(0xFF77869F),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.1,
+                  ),
+                ),
+
+                const SizedBox(height: 6),
 
                 Text(
                   amount,
@@ -475,44 +548,132 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 29,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.7,
+                    fontSize: 32,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1.0,
                   ),
+                ),
+
+                const SizedBox(height: 8),
+
+                // Growth indicator
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF22C55E)
+                            .withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.trending_up_rounded,
+                            color: Color(0xFF4ADE80),
+                            size: 13,
+                          ),
+                          SizedBox(width: 3),
+                          Text(
+                            "Active",
+                            style: TextStyle(
+                              color: Color(0xFF86EFAC),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(width: 8),
+
+                    const Text(
+                      "Collection status",
+                      style: TextStyle(
+                        color: Color(0xFF697891),
+                        fontSize: 10,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 22),
+
+                // ─────────────────────────────────────────────
+                // DIVIDER
+                // ─────────────────────────────────────────────
+                Container(
+                  height: 1,
+                  color: Colors.white.withValues(alpha: 0.07),
                 ),
 
                 const SizedBox(height: 16),
 
-                Container(
-                  height: 1,
-                  color: Colors.white.withValues(alpha: 0.10),
-                ),
-
-                const SizedBox(height: 14),
-
+                // ─────────────────────────────────────────────
+                // TRANSACTION INFO
+                // ─────────────────────────────────────────────
                 Row(
                   children: [
-                    const Icon(
-                      Icons.receipt_long_outlined,
-                      color: Color(0xFFAEB9CA),
-                      size: 16,
-                    ),
-                    const SizedBox(width: 7),
-                    const Text(
-                      "Transactions",
-                      style: TextStyle(
-                        color: Color(0xFFAEB9CA),
-                        fontSize: 11,
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: const Icon(
+                        Icons.receipt_long_outlined,
+                        color: Color(0xFFAAB6C8),
+                        size: 16,
                       ),
                     ),
-                    const Spacer(),
+
+                    const SizedBox(width: 10),
+
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Transactions",
+                            style: TextStyle(
+                              color: Color(0xFF9AA7BB),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(height: 2),
+                          Text(
+                            "Successful collections",
+                            style: TextStyle(
+                              color: Color(0xFF63728B),
+                              fontSize: 9,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
                     Text(
                       transactionCount,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
                       ),
+                    ),
+
+                    const SizedBox(width: 4),
+
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      color: Color(0xFF68768D),
+                      size: 18,
                     ),
                   ],
                 ),
@@ -523,6 +684,144 @@ class ECollectHomepageState extends State<ECollectHomepage> {
       ),
     );
   }
+
+  // Widget _buildCollectionCard() {
+  //   return Padding(
+  //     padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+  //     child: BlocBuilder<PaymentTransactionBloc, TransactionState>(
+  //       builder: (context, state) {
+  //         String amount = "₹0.00";
+  //         String transactionCount = "0";
+  //
+  //         if (state is TransactionReportSuccessState) {
+  //           amount = NumberFormat.currency(
+  //             locale: 'en_IN',
+  //             symbol: '₹',
+  //             decimalDigits: 2,
+  //           ).format(state.finalTotal);
+  //
+  //           transactionCount = state
+  //               .transactionSuccessModel
+  //               .transactionOkReport
+  //               .pagination
+  //               .pageSize
+  //               .toString();
+  //         }
+  //
+  //         return Container(
+  //           width: double.infinity,
+  //           padding: const EdgeInsets.all(20),
+  //           decoration: BoxDecoration(
+  //             color: _navy.withValues(alpha: 0.7),
+  //             borderRadius: BorderRadius.circular(12),
+  //           ),
+  //           child: Column(
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: [
+  //               Row(
+  //                 children: [
+  //                   const Expanded(
+  //                     child: Text(
+  //                       "COLLECTION VALUE",
+  //                       style: TextStyle(
+  //                         color: Color(0xFFB9C3D3),
+  //                         fontSize: 10,
+  //                         fontWeight: FontWeight.w700,
+  //                         letterSpacing: 1.1,
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   Container(
+  //                     padding: const EdgeInsets.symmetric(
+  //                       horizontal: 9,
+  //                       vertical: 5,
+  //                     ),
+  //                     decoration: BoxDecoration(
+  //                       color: Colors.white.withValues(alpha: 0.08),
+  //                       borderRadius: BorderRadius.circular(6),
+  //                     ),
+  //                     child: Row(
+  //                       mainAxisSize: MainAxisSize.min,
+  //                       children: [
+  //                         Container(
+  //                           width: 6,
+  //                           height: 6,
+  //                           decoration: const BoxDecoration(
+  //                             color: _green,
+  //                             shape: BoxShape.circle,
+  //                           ),
+  //                         ),
+  //                         const SizedBox(width: 5),
+  //                         const Text(
+  //                           "LIVE",
+  //                           style: TextStyle(
+  //                             color: Colors.white,
+  //                             fontSize: 9,
+  //                             fontWeight: FontWeight.w700,
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //
+  //               const SizedBox(height: 12),
+  //
+  //               Text(
+  //                 amount,
+  //                 maxLines: 1,
+  //                 overflow: TextOverflow.ellipsis,
+  //                 style: const TextStyle(
+  //                   color: Colors.white,
+  //                   fontSize: 29,
+  //                   fontWeight: FontWeight.w700,
+  //                   letterSpacing: -0.7,
+  //                 ),
+  //               ),
+  //
+  //               const SizedBox(height: 16),
+  //
+  //               Container(
+  //                 height: 1,
+  //                 color: Colors.white.withValues(alpha: 0.10),
+  //               ),
+  //
+  //               const SizedBox(height: 14),
+  //
+  //               Row(
+  //                 children: [
+  //                   const Icon(
+  //                     Icons.receipt_long_outlined,
+  //                     color: Color(0xFFAEB9CA),
+  //                     size: 16,
+  //                   ),
+  //                   const SizedBox(width: 7),
+  //                   const Text(
+  //                     "Transactions",
+  //                     style: TextStyle(
+  //                       color: Color(0xFFAEB9CA),
+  //                       fontSize: 11,
+  //                     ),
+  //                   ),
+  //                   const Spacer(),
+  //                   Text(
+  //                     transactionCount,
+  //                     style: const TextStyle(
+  //                       color: Colors.white,
+  //                       fontSize: 13,
+  //                       fontWeight: FontWeight.w700,
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ],
+  //           ),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // PERIOD SELECTOR
@@ -544,84 +843,84 @@ class ECollectHomepageState extends State<ECollectHomepage> {
 
           const Spacer(),
 
-          PopupMenuButton<String>(
-            initialValue: selectedValue,
-            onSelected: (value) {
-              setState(() {
-                selectedValue = value;
-              });
-
-              // If your API supports period filtering,
-              // call it here.
-              //
-              // getTransactionReport();
-            },
-            offset: const Offset(0, 42),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            itemBuilder: (context) {
-              return filterItems.map(
-                    (item) {
-                  return PopupMenuItem<String>(
-                    value: item,
-                    child: Row(
-                      children: [
-                        if (selectedValue == item)
-                          const Icon(
-                            Icons.check,
-                            size: 16,
-                            color: _blue,
-                          )
-                        else
-                          const SizedBox(width: 16),
-                        const SizedBox(width: 7),
-                        Text(
-                          item,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ).toList();
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 11,
-                vertical: 8,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(7),
-                border: Border.all(
-                  color: _border,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    selectedValue,
-                    style: const TextStyle(
-                      color: _ink,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(width: 5),
-                  const Icon(
-                    Icons.keyboard_arrow_down_rounded,
-                    size: 17,
-                    color: _muted,
-                  ),
-                ],
-              ),
-            ),
-          ),
+          // PopupMenuButton<String>(
+          //   initialValue: selectedValue,
+          //   onSelected: (value) {
+          //     setState(() {
+          //       selectedValue = value;
+          //     });
+          //
+          //     // If your API supports period filtering,
+          //     // call it here.
+          //     //
+          //     // getTransactionReport();
+          //   },
+          //   offset: const Offset(0, 42),
+          //   shape: RoundedRectangleBorder(
+          //     borderRadius: BorderRadius.circular(8),
+          //   ),
+          //   itemBuilder: (context) {
+          //     return filterItems.map(
+          //           (item) {
+          //         return PopupMenuItem<String>(
+          //           value: item,
+          //           child: Row(
+          //             children: [
+          //               if (selectedValue == item)
+          //                 const Icon(
+          //                   Icons.check,
+          //                   size: 16,
+          //                   color: _blue,
+          //                 )
+          //               else
+          //                 const SizedBox(width: 16),
+          //               const SizedBox(width: 7),
+          //               Text(
+          //                 item,
+          //                 style: const TextStyle(
+          //                   fontSize: 13,
+          //                   fontWeight: FontWeight.w500,
+          //                 ),
+          //               ),
+          //             ],
+          //           ),
+          //         );
+          //       },
+          //     ).toList();
+          //   },
+          //   child: Container(
+          //     padding: const EdgeInsets.symmetric(
+          //       horizontal: 11,
+          //       vertical: 8,
+          //     ),
+          //     decoration: BoxDecoration(
+          //       color: Colors.white,
+          //       borderRadius: BorderRadius.circular(7),
+          //       border: Border.all(
+          //         color: _border,
+          //       ),
+          //     ),
+          //     child: Row(
+          //       mainAxisSize: MainAxisSize.min,
+          //       children: [
+          //         Text(
+          //           selectedValue,
+          //           style: const TextStyle(
+          //             color: _ink,
+          //             fontSize: 11,
+          //             fontWeight: FontWeight.w600,
+          //           ),
+          //         ),
+          //         const SizedBox(width: 5),
+          //         const Icon(
+          //           Icons.keyboard_arrow_down_rounded,
+          //           size: 17,
+          //           color: _muted,
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );
@@ -1217,23 +1516,23 @@ class ECollectHomepageState extends State<ECollectHomepage> {
 
                 const SizedBox(height: 12),
 
-                _statusRow(
-                  label: "Pending",
-                  count: pending,
-                  percentage: pendingPercentage,
-                  color: _orange,
-                  icon: Icons.schedule_outlined,
-                ),
+                // _statusRow(
+                //   label: "Pending",
+                //   count: pending,
+                //   percentage: pendingPercentage,
+                //   color: _orange,
+                //   icon: Icons.schedule_outlined,
+                // ),
+                //
+                // const SizedBox(height: 12),
 
-                const SizedBox(height: 12),
-
-                _statusRow(
-                  label: "Failed",
-                  count: failed,
-                  percentage: failedPercentage,
-                  color: _red,
-                  icon: Icons.cancel_outlined,
-                ),
+                // _statusRow(
+                //   label: "Failed",
+                //   count: failed,
+                //   percentage: failedPercentage,
+                //   color: _red,
+                //   icon: Icons.cancel_outlined,
+                // ),
               ],
             ),
           );

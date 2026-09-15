@@ -219,7 +219,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
                     const SizedBox(height: 10),
                     Text(
-                      "Version 1.0.8",
+                      "Version 1.0.9",
                       style: TextStyle(
                           color: Colors.grey, fontWeight: FontWeight.w700),
                     ),

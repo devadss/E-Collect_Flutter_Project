@@ -533,7 +533,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                 const SizedBox(height: 20),
 
                 // LOCATION
-                _buildLocationButton(),
+             //   _buildLocationButton(),
               ],
             ),
           ),
