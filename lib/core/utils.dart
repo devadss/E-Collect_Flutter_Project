@@ -204,6 +204,105 @@ class NavItem{
   NavItem({required this.label, required this.icon, required this.page});
 }
 
+ String amountToWords(int amount) {
+   if (amount == 0) {
+     return 'zero';
+   }
+
+   const ones = [
+     '',
+     'one',
+     'two',
+     'three',
+     'four',
+     'five',
+     'six',
+     'seven',
+     'eight',
+     'nine',
+   ];
+
+   const teens = [
+     'ten',
+     'eleven',
+     'twelve',
+     'thirteen',
+     'fourteen',
+     'fifteen',
+     'sixteen',
+     'seventeen',
+     'eighteen',
+     'nineteen',
+   ];
+
+   const tens = [
+     '',
+     '',
+     'twenty',
+     'thirty',
+     'forty',
+     'fifty',
+     'sixty',
+     'seventy',
+     'eighty',
+     'ninety',
+   ];
+
+   String convertBelowThousand(int number) {
+     String result = '';
+
+     if (number >= 100) {
+       result += '${ones[number ~/ 100]} hundred';
+       number %= 100;
+
+       if (number > 0) {
+         result += ' ';
+       }
+     }
+
+     if (number >= 20) {
+       result += tens[number ~/ 10];
+       number %= 10;
+
+       if (number > 0) {
+         result += ' ${ones[number]}';
+       }
+     } else if (number >= 10) {
+       result += teens[number - 10];
+     } else if (number > 0) {
+       result += ones[number];
+     }
+
+     return result;
+   }
+
+   String result = '';
+
+   if (amount >= 100000) {
+     result += '${convertBelowThousand(amount ~/ 100000)} lakh';
+     amount %= 100000;
+
+     if (amount > 0) {
+       result += ' ';
+     }
+   }
+
+   if (amount >= 1000) {
+     result += '${convertBelowThousand(amount ~/ 1000)} thousand';
+     amount %= 1000;
+
+     if (amount > 0) {
+       result += ' ';
+     }
+   }
+
+   if (amount > 0) {
+     result += convertBelowThousand(amount);
+   }
+
+   return result;
+ }
+
  Future<void> checkForUpdate() async {
    if (!Platform.isAndroid) {
      return;

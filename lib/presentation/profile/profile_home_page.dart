@@ -1,4 +1,8 @@
+import 'package:flutter_tts/flutter_tts.dart';
+
 import 'package:provider/provider.dart';
+import '../../core/payment_voice_service.dart';
+import '../../core/utils.dart';
 import '../../data/provider/delete_fcm_provider.dart';
 import '../../data/storage/shared_pref_helper.dart';
 import '../../presentation/profile/widgets/contact_us_page.dart';
@@ -56,8 +60,20 @@ class ProfileHomePage extends StatefulWidget {
 class _ProfileHomePageState extends State<ProfileHomePage> {
   // ============================================================
   // FINTECH COLORS
-  // ============================================================
+  final TtsService _ttsService = TtsService();
+  int amount = 3130;
 
+
+  Future<void> _testVoice() async {
+  for (var x in await _ttsService.getLanguages()){
+    print(x.toString());
+  }
+    var amountWords = amountToWords(amount);
+    final sentence =
+        'Payment of $amountWords rupees has been successfully collected from Rahul.';
+
+    await _ttsService.speak(sentence);
+  }
   static const Color primary = Color(0xFFEA307B);
 
   static const Color navy = Color(0xFF111827);
@@ -76,6 +92,8 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   static const Color blue = Color(0xFF2563EB);
   static const Color purple = Color(0xFF7C3AED);
   static const Color danger = Color(0xFFDC2626);
+
+
 
   // ============================================================
   // LOGOUT DIALOG
@@ -1663,12 +1681,15 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
 
                 const SizedBox(width: 10),
 
-                Text(
-                  "Account information",
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: textDark,
+                InkWell(
+                  onTap: _testVoice,
+                  child: Text(
+                    "Account information",
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: textDark,
+                    ),
                   ),
                 ),
               ],
