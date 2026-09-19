@@ -11,6 +11,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/payment_voice_service.dart';
+import '../../../core/utils.dart';
 import '../../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 import '../../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';
 import '../../merchant/history/ecollect_transaction_detail.dart';
@@ -48,7 +50,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
   // ===========================================================================
   final GlobalKey _qrKey = GlobalKey();
   static const int _initialSeconds = 180;
-
+  final TtsService _ttsService = TtsService();
   static Color get _background => Colors.white;
   static Color get _surface => Colors.white;
   static Color get _primary => home1;
@@ -248,7 +250,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
     _handleInitialMessage();
   }
 
-  void _handleForegroundMessage(RemoteMessage message) {
+  Future<void> _handleForegroundMessage(RemoteMessage message) async {
     final notification = message.notification;
 
     if (notification == null) return;
@@ -261,12 +263,25 @@ class _NewQrCodePageState extends State<NewQrCodePage>
         notificationTitle?.isNotEmpty == true) {
       if (mounted) {
         _stopTimer();
-
+        await _testVoice();
         _showSuccessMessage(notificationBody);
       }
     }
   }
+ //VOICE
 
+
+
+  Future<void> _testVoice() async {
+    debugPrint('🔊 _testVoice called');
+
+    final sentence = 'Payment has been completed successfully.';
+
+    await _ttsService.speak(sentence);
+
+    debugPrint('🔊 _testVoice completed');
+  }
+////////////
   void _handleNotificationOpened(RemoteMessage message) {
     // Keep your existing background notification click logic here.
   }
@@ -427,12 +442,15 @@ class _NewQrCodePageState extends State<NewQrCodePage>
                     color: _text,
                   ),
                 ),
-                Text(
-                  'Secure QR payment',
-                  style: GoogleFonts.poppins(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w400,
-                    color: _mutedText,
+                InkWell(
+                  onTap:  _testVoice,
+                  child: Text(
+                    'Secure QR payment',
+                    style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w400,
+                      color: _mutedText,
+                    ),
                   ),
                 ),
               ],

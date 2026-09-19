@@ -1,8 +1,8 @@
 
 
 
-String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
-//const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
+//String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
+const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
 const String terms = 'https://collect.org.in/terms-of-conditions.html';
 const String privacy = 'https://collect.org.in/privacy-policy.html';
 
