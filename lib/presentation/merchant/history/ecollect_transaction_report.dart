@@ -1478,6 +1478,13 @@ else{
 
                     showProgress = false;
                   }
+                }else{
+                  if (showProgress == true) {
+
+                    Navigator.of(context).pop();
+
+                    showProgress = false;
+                  }
                 }
               },
               child: BlocBuilder<PaymentTransactionBloc, TransactionState>(
@@ -1485,12 +1492,12 @@ else{
                   if (state is TransactionReportSuccessState) {
                     print("THREE");
 
-                    final rawData =
-                        state.transactionSuccessModel.transactionOkReport.data;
+                    final rawData = state.transactionSuccessModel.transactionOkReport.data;
 
                     final data = _applyFilters(rawData);
 
                     if (data.isEmpty) {
+                      print("dat is empty");
                       return _emptyState();
                     }
 
@@ -1504,6 +1511,12 @@ else{
                         );
                       },
                     );
+                  }
+                  else if(state is TransactionReportFailureState){
+                    print(state.transactionFailModel.emptyTransaction);
+                  }else{
+
+                    return _emptyState();
                   }
 
                   // Don't pop here.

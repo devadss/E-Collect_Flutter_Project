@@ -1,8 +1,8 @@
 
 
 
-//String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
-const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
+String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
+//const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
 const String terms = 'https://collect.org.in/terms-of-conditions.html';
 const String privacy = 'https://collect.org.in/privacy-policy.html';
 
@@ -35,6 +35,7 @@ class SharedPrefKeys {
   final String eCollectVerifyStatus = "E-COLLECT_VERIFY_STATUS";
   final String eCollectUserEmail = "E-COLLECT_USER_EMAIL";
   static const String fcm_token = "FCM_TOKEN";
+
 }
 
 /*AlertDialog exitAlert(BuildContext context){

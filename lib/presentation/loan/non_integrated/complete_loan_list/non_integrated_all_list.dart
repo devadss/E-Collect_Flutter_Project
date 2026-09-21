@@ -23,9 +23,15 @@ class NonIntegratedAllLoansScreen extends StatefulWidget {
       {super.key,
       required this.endPoint,
       required this.branchCode,
-      required this.agentID, required this.eCollectMerchantName, required this.eCollectAgentMerchantID, required this.eCollectToken, required this.eCollectAgentID, required this.eCollectAgentOriginID, required this.eCollectAgentMobNum, required this.eCollectAgentEmail, required this.eCollectAgentBranchCode
-
-      });
+      required this.agentID,
+      required this.eCollectMerchantName,
+      required this.eCollectAgentMerchantID,
+      required this.eCollectToken,
+      required this.eCollectAgentID,
+      required this.eCollectAgentOriginID,
+      required this.eCollectAgentMobNum,
+      required this.eCollectAgentEmail,
+      required this.eCollectAgentBranchCode});
 
   @override
   State<NonIntegratedAllLoansScreen> createState() =>
@@ -138,16 +144,24 @@ class _NonIntegratedAllLoansScreenState
                           context,
                           MaterialPageRoute(
                             builder: (_) => NonIntegratedLoanDetailsScreen(
-                              loanData: loan, ecollectMerchantModelData:
-                            EcollectMerchantModelData(
-                                eCollectMerchantName: widget.eCollectMerchantName,
-                                eCollectAgentId: widget.eCollectAgentID,
-                                eCollectAgentOriginId: widget.eCollectAgentOriginID,
-                                eCollectAgentNumber:widget. eCollectAgentMobNum,
-                                eCollectAgentEmail: widget.eCollectAgentEmail,
-                                eCollectAgentBranchCode:widget.eCollectAgentBranchCode,
-                                eCollectAgentMerchantID: widget.eCollectAgentMerchantID,
-                                eCollectCollectionType: "LOAN", eCollectToken: widget.eCollectToken),
+                              loanData: loan,
+                              ecollectMerchantModelData:
+                                  EcollectMerchantModelData(
+                                      eCollectMerchantName:
+                                          widget.eCollectMerchantName,
+                                      eCollectAgentId: widget.eCollectAgentID,
+                                      eCollectAgentOriginId:
+                                          widget.eCollectAgentOriginID,
+                                      eCollectAgentNumber:
+                                          widget.eCollectAgentMobNum,
+                                      eCollectAgentEmail:
+                                          widget.eCollectAgentEmail,
+                                      eCollectAgentBranchCode:
+                                          widget.eCollectAgentBranchCode,
+                                      eCollectAgentMerchantID:
+                                          widget.eCollectAgentMerchantID,
+                                      eCollectCollectionType: "LOAN",
+                                      eCollectToken: widget.eCollectToken),
                             ),
                           ),
                         );
@@ -238,10 +252,8 @@ class _PortfolioSummary extends StatelessWidget {
           double emiTotal = 0;
 
           if (state is AllNonIntegratedLoanSuccessState) {
-            final data = state
-                .completeLoanListNonIntegratedSuccess
-                .completeLoanLisResponse
-                .data;
+            final data = state.completeLoanListNonIntegratedSuccess
+                .completeLoanLisResponse.data;
 
             for (var t in data) {
               total += t.outstandingAmount;
@@ -277,9 +289,7 @@ class _PortfolioSummary extends StatelessWidget {
                     ),
                   ],
                 ),
-
                 const SizedBox(height: 20),
-
                 Text(
                   '₹${NumberFormat('#,##,##0', 'en_IN').format(total)}',
                   style: const TextStyle(
@@ -289,9 +299,7 @@ class _PortfolioSummary extends StatelessWidget {
                     letterSpacing: -0.8,
                   ),
                 ),
-
                 const SizedBox(height: 4),
-
                 const Text(
                   'Total outstanding',
                   style: TextStyle(
@@ -299,9 +307,7 @@ class _PortfolioSummary extends StatelessWidget {
                     fontSize: 12,
                   ),
                 ),
-
                 const SizedBox(height: 20),
-
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
@@ -330,7 +336,7 @@ class _PortfolioSummary extends StatelessWidget {
                       Expanded(
                         child: _PortfolioMetric(
                           value:
-                          '₹${NumberFormat('#,##,##0', 'en_IN').format(emiTotal)}',
+                              '₹${NumberFormat('#,##,##0', 'en_IN').format(emiTotal)}',
                           label: 'Total EMI',
                         ),
                       ),
@@ -386,9 +392,376 @@ class _PortfolioMetric extends StatelessWidget {
   }
 }
 
-
-
 class LoanCard extends StatelessWidget {
+  final LoanData loan;
+  final VoidCallback? onTap;
+
+  const LoanCard({
+    super.key,
+    required this.loan,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const primary = Color(0xFF111827);
+    const secondary = Color(0xFF7A8494);
+    const accent = Color(0xFFE82071);
+
+    final outstanding = NumberFormat(
+      '#,##,##0',
+      'en_IN',
+    ).format(loan.outstandingAmount);
+
+    final emi = NumberFormat(
+      '#,##,##0',
+      'en_IN',
+    ).format(loan.emiAmount);
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(17, 16, 17, 15),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: const Color(0xFFE9ECF1),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.045),
+                blurRadius: 18,
+                offset: const Offset(0, 7),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ============================================================
+              // CUSTOMER
+              // ============================================================
+
+              Row(
+                children: [
+                  _CustomerAvatar(
+                    name: loan.customerName.isNotEmpty
+                        ? loan.customerName[0].toUpperCase()
+                        : '?',
+                    color: accent,
+                  ),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          loan.customerName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w700,
+                            color: primary,
+                            letterSpacing: -0.2,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          'A/C • ${loan.accountNumber}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w500,
+                            color: secondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  _FintechStatus(
+                    label: loan.status,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 23),
+
+              // ============================================================
+              // OUTSTANDING
+              // ============================================================
+
+              const Text(
+                'TOTAL OUTSTANDING',
+                style: TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF9AA2AE),
+                  letterSpacing: 1.0,
+                ),
+              ),
+
+              const SizedBox(height: 5),
+
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  const Text(
+                    '₹',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: primary,
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Text(
+                    outstanding,
+                    style: const TextStyle(
+                      fontSize: 28,
+                      height: 1,
+                      fontWeight: FontWeight.w800,
+                      color: primary,
+                      letterSpacing: -1.1,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 18),
+
+              // ============================================================
+              // PAYMENT INFORMATION
+              // ============================================================
+
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 13,
+                  vertical: 13,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8F9FB),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    // NEXT PAYMENT
+                    Expanded(
+                      flex: 1,
+                      child: _PaymentInfo(
+                        label: 'NEXT PAYMENT',
+                        value: loan.nextDueDate.toString(),
+                        subValue: loan.emiFrequency,
+                        accent: true,
+                      ),
+                    ),
+
+                    Container(
+                      width: 1,
+                      height: 38,
+                      color: const Color(0xFFE3E6EB),
+                    ),
+
+                    // EMI
+                    Expanded(
+                      flex: 1,
+                      child: _PaymentInfo(
+                        label: 'EMI AMOUNT',
+                        value: '₹ $emi',
+                        subValue: loan.emiFrequency,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // ============================================================
+              // REMINDER
+              // ============================================================
+
+              Row(
+                children: [
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: loan.reminderEnabled
+                          ? const Color(0xFFFFF4E5)
+                          : const Color(0xFFF2F3F5),
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: Icon(
+                      loan.reminderEnabled
+                          ? Icons.notifications_active_outlined
+                          : Icons.notifications_none_rounded,
+                      size: 15,
+                      color: loan.reminderEnabled
+                          ? const Color(0xFFD97706)
+                          : const Color(0xFF9CA3AF),
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      loan.reminderEnabled
+                          ? 'Payment reminder active'
+                          : 'Payment reminder inactive',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: loan.reminderEnabled
+                            ? const Color(0xFF92400E)
+                            : const Color(0xFF6B7280),
+                      ),
+                    ),
+                  ),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 12,
+                    color: Color(0xFFB0B7C3),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FintechStatus extends StatelessWidget {
+  final String label;
+  const _FintechStatus({
+    required this.label,
+  });
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 7,
+          height: 7,
+          decoration: const BoxDecoration(
+            color: Color(0xFF16A34A),
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 5),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF15803D),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// class _FintechStatus extends StatelessWidget {
+//   final String label;
+//
+//   const _FintechStatus({
+//     required this.label,
+//   });
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Row(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         Container(
+//           width: 7,
+//           height: 7,
+//           decoration: const BoxDecoration(
+//             color: Color(0xFF16A34A),
+//             shape: BoxShape.circle,
+//           ),
+//         ),
+//
+//         const SizedBox(width: 5),
+//
+//         Text(
+//           label,
+//           style: const TextStyle(
+//             fontSize: 10.5,
+//             fontWeight: FontWeight.w700,
+//             color: Color(0xFF15803D),
+//           ),
+//         ),
+//       ],
+//     );x
+// }
+class _PaymentInfo extends StatelessWidget { final String label; final String value; final String subValue; final bool accent; const _PaymentInfo({ required this.label, required this.value, required this.subValue, this.accent = false, }); @override Widget build(BuildContext context) { return Padding( padding: const EdgeInsets.symmetric(horizontal: 3), child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [ Text( label, style: const TextStyle( fontSize: 8.5, fontWeight: FontWeight.w700, color: Color(0xFF9AA2AE), letterSpacing: 0.7, ), ), const SizedBox(height: 5), Text( value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle( fontSize: 13, fontWeight: FontWeight.w700, color: accent ? const Color(0xFFE82071) : const Color(0xFF111827), ), ), const SizedBox(height: 2), Text( subValue, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle( fontSize: 9.5, fontWeight: FontWeight.w500, color: Color(0xFF9AA2AE), ), ), ], ), ); } }
+// class _PaymentInfo extends StatelessWidget {
+//   final String label;
+//   final String value;
+//   final String subValue;
+//   final bool accent;
+//
+//   const _PaymentInfo({
+//     required this.label,
+//     required this.value,
+//     required this.subValue,
+//     this.accent = false,
+//   });
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.symmetric(horizontal: 3),
+//       child: Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: [
+//           Text(
+//             label,
+//             style: const TextStyle(
+//               fontSize: 8.5,
+//               fontWeight: FontWeight.w700,
+//               color: Color(0xFF9AA2AE),
+//               letterSpacing: 0.7,
+//             ),
+//           ),
+//           const SizedBox(height: 5),
+//           Text(
+//             value,
+//             maxLines: 1,
+//             overflow: TextOverflow.ellipsis,
+//             style: TextStyle(
+//               fontSize: 13,
+//               fontWeight: FontWeight.w700,
+//               color: accent ? const Color(0xFFE82071) : const Color(0xFF111827),
+//             ),
+//           ),
+//           const SizedBox(height: 2),
+//           Text(
+//             subValue,
+//             maxLines: 1,
+//             overflow: TextOverflow.ellipsis,
+//             style: const TextStyle(
+//               fontSize: 9.5,
+//               fontWeight: FontWeight.w500,
+//               color: Color(0xFF9AA2AE),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }x
+/*class LoanCard extends StatelessWidget {
   final LoanData loan;
   final VoidCallback? onTap;
 
@@ -707,8 +1080,7 @@ class LoanCard extends StatelessWidget {
       ),
     );
   }
-}
-
+}*/
 
 // ============================================================================
 // SMALL COMPONENTS

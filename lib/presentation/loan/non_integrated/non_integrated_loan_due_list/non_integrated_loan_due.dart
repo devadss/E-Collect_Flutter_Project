@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/utils.dart';
 import '../../../../domain/model/non_integarted_loan_list_due.dart';
+import '../../integrated_loan_detail.dart';
 import 'non_integrated_loan_due_detail.dart';
 
 class NonIntegratedLoanDuePaymentsScreen extends StatefulWidget {
