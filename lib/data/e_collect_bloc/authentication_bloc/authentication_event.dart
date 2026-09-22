@@ -63,5 +63,10 @@ class FcmUnregisterEvent extends AuthenticationEvent{
   final String deviceType;
   final String appVersion;
   final String deviceToken;
-  const FcmUnregisterEvent(this.customerId, this.mobileNumber, this.deviceToken, this.appVersion, this.deviceType);
+  final String eCollectToken;
+  const FcmUnregisterEvent(this.customerId, this.mobileNumber, this.deviceType,
+      this.appVersion,
+      this.deviceToken,
+      this.eCollectToken
+      );
 }

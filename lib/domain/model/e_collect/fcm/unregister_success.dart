@@ -1,7 +1,7 @@
 class UnregisterDeviceSuccessResponse {
   final bool success;
   final String message;
-  final int deviceId;
+  final int? deviceId;
 
   UnregisterDeviceSuccessResponse({
     required this.success,

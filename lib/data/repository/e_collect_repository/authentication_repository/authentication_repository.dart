@@ -5,6 +5,8 @@ import '../../../../domain/model/e_collect/authentication_model.dart';
 import '../../../../domain/model/e_collect/basic_registartion/basic_registration_failure_response.dart';
 import '../../../../domain/model/e_collect/basic_registartion/basic_registration_success_response.dart';
 import '../../../../domain/model/e_collect/basic_registartion/request/basic_registration_request_model.dart';
+import '../../../../domain/model/e_collect/fcm/unregister_fail.dart';
+import '../../../../domain/model/e_collect/fcm/unregister_success.dart';
 import '../../../../domain/model/e_collect/ifsc_model/ifsc_success_model.dart';
 import '../../../../domain/model/e_collect/merchant_registation_model/merchant_registration_success.dart';
 import '../../../../domain/model/e_collect/merchant_registation_model/merchat_registration_fail.dart';
@@ -149,7 +151,7 @@ class AuthenticationRepository {
 
   ///*********************FCM_UNREGISTER******************************
   Future<AuthenticationModel> fcmUnregisterRepository(
-      String merchantID, String mobNumber, String fcmToken) async {
+      String merchantID, String mobNumber, String fcmToken, String eCollectToken) async {
     final Uri uri = Uri.parse("$eCollectBaseUrl$_fcmUnregisterEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({
@@ -159,11 +161,20 @@ class AuthenticationRepository {
           "appVersion": "22.0.1",
           "deviceToken": fcmToken
         }),
-        headers: contentType);
-    print(request.body);
+        headers: {
+          'Authorization': "Bearer $eCollectToken",
+      "Content-Type": "application/json", });
+    print("FcmUnregisterEvent : ${request.body}");
+print({
+  "customerId": merchantID,
+  "mobileNumber": mobNumber,
+  "deviceType": "Android",
+  "appVersion": "22.0.1",
+  "deviceToken": fcmToken
+});
     return request.statusCode == 200
-        ? IfscCodeOkModel(
-            BankIfscSuccessModel.fromJson(jsonDecode(request.body)))
-        : IfscCodeFailModel(request.body);
+        ? FcmUnregisterSuccess(
+        UnregisterDeviceSuccessResponse.fromJson(jsonDecode(request.body)))
+        : FcmUnregisterFail(DeviceUnregisterFailResponse.fromJson(jsonDecode(request.body)));
   }
 }

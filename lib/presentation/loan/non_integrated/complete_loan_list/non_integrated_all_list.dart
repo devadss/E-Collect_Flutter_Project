@@ -704,7 +704,60 @@ class _FintechStatus extends StatelessWidget {
 //       ],
 //     );x
 // }
-class _PaymentInfo extends StatelessWidget { final String label; final String value; final String subValue; final bool accent; const _PaymentInfo({ required this.label, required this.value, required this.subValue, this.accent = false, }); @override Widget build(BuildContext context) { return Padding( padding: const EdgeInsets.symmetric(horizontal: 3), child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [ Text( label, style: const TextStyle( fontSize: 8.5, fontWeight: FontWeight.w700, color: Color(0xFF9AA2AE), letterSpacing: 0.7, ), ), const SizedBox(height: 5), Text( value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle( fontSize: 13, fontWeight: FontWeight.w700, color: accent ? const Color(0xFFE82071) : const Color(0xFF111827), ), ), const SizedBox(height: 2), Text( subValue, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle( fontSize: 9.5, fontWeight: FontWeight.w500, color: Color(0xFF9AA2AE), ), ), ], ), ); } }
+class _PaymentInfo extends StatelessWidget {
+  final String label;
+  final String value;
+  final String subValue;
+  final bool accent;
+  const _PaymentInfo({
+    required this.label,
+    required this.value,
+    required this.subValue,
+    this.accent = false,
+  });
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 8.5,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF9AA2AE),
+              letterSpacing: 0.7,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: accent ? const Color(0xFFE82071) : const Color(0xFF111827),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            subValue,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 9.5,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF9AA2AE),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 // class _PaymentInfo extends StatelessWidget {
 //   final String label;
 //   final String value;
@@ -1086,7 +1139,7 @@ class _PaymentInfo extends StatelessWidget { final String label; final String va
 // SMALL COMPONENTS
 // ============================================================================
 
-class _MetricDivider extends StatelessWidget {
+/*class _MetricDivider extends StatelessWidget {
   const _MetricDivider();
 
   @override
@@ -1098,7 +1151,7 @@ class _MetricDivider extends StatelessWidget {
       color: const Color(0xFFE5E7EB),
     );
   }
-}
+}*/
 
 // class _PortfolioSummary extends StatelessWidget {
 //   final int loanCount;
@@ -1518,7 +1571,7 @@ class _CustomerAvatar extends StatelessWidget {
 // ======================================================================
 // STATUS CHIP
 // ======================================================================
-
+/*
 class _StatusChip extends StatelessWidget {
   final String label;
   final Color color;
@@ -1563,13 +1616,13 @@ class _StatusChip extends StatelessWidget {
       ),
     );
   }
-}
+}*/
 
 // ======================================================================
 // LOAN METRIC
 // ======================================================================
 
-class _LoanMetric extends StatelessWidget {
+/*class _LoanMetric extends StatelessWidget {
   final String label;
   final String value;
 
@@ -1608,4 +1661,4 @@ class _LoanMetric extends StatelessWidget {
       ),
     );
   }
-}
+}*/

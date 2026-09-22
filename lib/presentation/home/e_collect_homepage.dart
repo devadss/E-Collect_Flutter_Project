@@ -827,7 +827,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   // PERIOD SELECTOR
   // ============================================================
 
-  Widget _buildPeriodSelector() {
+/*  Widget _buildPeriodSelector() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -924,13 +924,13 @@ class ECollectHomepageState extends State<ECollectHomepage> {
         ],
       ),
     );
-  }
+  }*/
 
   // ============================================================
   // TRANSACTION SUMMARY
   // ============================================================
 
-  Widget _buildTransactionSummary() {
+ /* Widget _buildTransactionSummary() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: BlocBuilder<PaymentTransactionBloc, TransactionState>(
@@ -1005,13 +1005,13 @@ class ECollectHomepageState extends State<ECollectHomepage> {
         },
       ),
     );
-  }
+  }*/
 
   // ============================================================
   // METRIC CARD
   // ============================================================
 
-  Widget _metricCard({
+/*  Widget _metricCard({
     required String title,
     required String value,
     required IconData icon,
@@ -1075,7 +1075,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
         ],
       ),
     );
-  }
+  }*/
 
   // ============================================================
   // COLLECTION TREND

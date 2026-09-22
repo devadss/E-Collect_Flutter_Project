@@ -141,8 +141,9 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     on<FcmUnregisterEvent>((event, emit) async {
       emit(FcmUnRegisterLoaderState());
       final AuthenticationModel data = await authenticationRepository.fcmUnregisterRepository(
-        event.customerId, event.mobileNumber, event.deviceToken
+        event.customerId, event.mobileNumber, event.deviceToken, event.eCollectToken
       );
+
       if(data is FcmUnregisterSuccess){
         emit(FcmUnRegisterSuccessState(data));
       }else if(data is FcmUnregisterFail){

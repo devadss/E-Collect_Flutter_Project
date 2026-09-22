@@ -1,9 +1,8 @@
-import 'package:flutter_tts/flutter_tts.dart';
 
 import 'package:provider/provider.dart';
 import '../../core/payment_voice_service.dart';
 import '../../core/utils.dart';
-import '../../data/provider/delete_fcm_provider.dart';
+import '../../data/e_collect_bloc/authentication_bloc/authentication_bloc.dart';
 import '../../data/storage/shared_pref_helper.dart';
 import '../../presentation/profile/widgets/contact_us_page.dart';
 import 'package:flutter/material.dart';
@@ -57,6 +56,7 @@ class ProfileHomePage extends StatefulWidget {
   State<ProfileHomePage> createState() => _ProfileHomePageState();
 }
 
+
 class _ProfileHomePageState extends State<ProfileHomePage> {
   // ============================================================
   // FINTECH COLORS
@@ -64,10 +64,11 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   int amount = 3130;
 
 
+
   Future<void> _testVoice() async {
-  for (var x in await _ttsService.getLanguages()){
-    print(x.toString());
-  }
+  // for (var x in await _ttsService.getLanguages()){
+  //   print(x.toString());
+  // }
     var amountWords = amountToWords(amount);
     final sentence =
         'Payment of $amountWords rupees has been successfully collected from Rahul.';
@@ -286,17 +287,13 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   // ============================================================
 
   Future<void> performLogout(BuildContext context) async {
-    final fcmProvider = Provider.of<DeleteFcmProvider>(
-      context,
-      listen: false,
-    );
+    context.read<AuthenticationBloc>().add(FcmUnregisterEvent(
+        widget.profileData.agentCode!,
+      widget.profileData.mobileNumber!,"","",
+      widget.profileData.eCollectFcmToken.toString(),
+      widget.profileData.bearerToken!
+    ));
 
-    await fcmProvider.deleteFirebaseToken(
-      widget.profileData.agentCode!,
-      widget.profileData.mobileNumber!,
-      widget.profileData.eCollectFcmToken!,
-      widget.profileData.bearerToken!,
-    );
 
     await SharedPref.shared.clearAll();
 
@@ -863,283 +860,6 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
     );
   }
 
-
-/*  Widget _buildIdentityCard() {
-    final profile = widget.profileData;
-
-    final bool isActive = profile.isActive == true;
-    final bool isVerified = profile.isVerified == true;
-
-    return Container(
-      margin: const EdgeInsets.fromLTRB(
-        18,
-        14,
-        18,
-        0,
-      ),
-      decoration: BoxDecoration(
-        color: home1,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Stack(
-        children: [
-          // =======================================================
-          // BACKGROUND ACCENT
-          // =======================================================
-
-          Positioned(
-            right: -35,
-            top: -45,
-            child: Container(
-              width: 150,
-              height: 150,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: primary.withValues(alpha: 0.10),
-              ),
-            ),
-          ),
-
-          Positioned(
-            right: 25,
-            bottom: -60,
-            child: Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.025),
-              ),
-            ),
-          ),
-
-          // =======================================================
-          // CONTENT
-          // =======================================================
-
-          Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    // =================================================
-                    // INITIALS
-                    // =================================================
-
-                    Container(
-                      width: 50,
-                      height: 50,
-                      decoration: BoxDecoration(
-                        color: primary.withValues(alpha: 0.13),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: primary.withValues(alpha: 0.22),
-                        ),
-                      ),
-                      child: Center(
-                        child: Text(
-                          _getInitials(
-                            profile.agentName ?? "",
-                          ),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.3,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(width: 13),
-
-                    // =================================================
-                    // NAME
-                    // =================================================
-
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            profile.agentName?.trim().isNotEmpty == true
-                                ? profile.agentName!.trim()
-                                : "Agent",
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
-                              color: Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.3,
-                            ),
-                          ),
-
-                          const SizedBox(height: 3),
-
-                          Text(
-                            profile.role?.trim().isNotEmpty == true
-                                ? profile.role!.trim().toUpperCase()
-                                : "COLLECTION AGENT",
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.inter(
-                              color: Colors.white.withValues(alpha: 0.55),
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.8,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 18),
-
-                // ===================================================
-                // AGENT CODE
-                // ===================================================
-
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.055),
-                    borderRadius: BorderRadius.circular(11),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.07),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        "AGENT CODE",
-                        style: GoogleFonts.inter(
-                          fontSize: 8.5,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white.withValues(alpha: 0.45),
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-
-                      const Spacer(),
-
-                      Text(
-                        profile.agentCode ?? "—",
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                          letterSpacing: 0.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 13),
-
-                // ===================================================
-                // STATUS
-                // ===================================================
-
-                Row(
-                  children: [
-                    if (isActive)
-                      _darkStatusBadge(
-                        "ACTIVE",
-                        success,
-                        Icons.circle,
-                      ),
-
-                    if (isActive && isVerified)
-                      const SizedBox(width: 7),
-
-                    if (isVerified)
-                      _darkStatusBadge(
-                        "VERIFIED",
-                        blue,
-                        Icons.verified_rounded,
-                      ),
-
-                    const Spacer(),
-
-                    Text(
-                      "AGENT PROFILE",
-                      style: GoogleFonts.inter(
-                        fontSize: 8,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white.withValues(alpha: 0.30),
-                        letterSpacing: 0.8,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }*/
-
-  // ============================================================
-  // DARK STATUS
-  // ============================================================
-
-  // Widget _darkStatusBadge(
-  //     String label,
-  //     Color color,
-  //     IconData icon,
-  //     ) {
-  //   return Container(
-  //     padding: const EdgeInsets.symmetric(
-  //       horizontal: 9,
-  //       vertical: 6,
-  //     ),
-  //     decoration: BoxDecoration(
-  //       color: color.withValues(alpha: 0.12),
-  //       borderRadius: BorderRadius.circular(8),
-  //       border: Border.all(
-  //         color: color.withValues(alpha: 0.18),
-  //       ),
-  //     ),
-  //     child: Row(
-  //       mainAxisSize: MainAxisSize.min,
-  //       children: [
-  //         Icon(
-  //           icon,
-  //           size: 9,
-  //           color: color,
-  //         ),
-  //
-  //         const SizedBox(width: 5),
-  //
-  //         Text(
-  //           label,
-  //           style: GoogleFonts.inter(
-  //             color: color,
-  //             fontSize: 8.5,
-  //             fontWeight: FontWeight.w800,
-  //             letterSpacing: 0.5,
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-
-  // ============================================================
-  // MERCHANT CARD
-  // ============================================================
 
   Widget _buildMerchantCard() {
     final profile = widget.profileData;
@@ -2117,6 +1837,292 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   }
 }
 
+/*  Widget _buildIdentityCard() {
+    final profile = widget.profileData;
+
+    final bool isActive = profile.isActive == true;
+    final bool isVerified = profile.isVerified == true;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(
+        18,
+        14,
+        18,
+        0,
+      ),
+      decoration: BoxDecoration(
+        color: home1,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Stack(
+        children: [
+          // =======================================================
+          // BACKGROUND ACCENT
+          // =======================================================
+
+          Positioned(
+            right: -35,
+            top: -45,
+            child: Container(
+              width: 150,
+              height: 150,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: primary.withValues(alpha: 0.10),
+              ),
+            ),
+          ),
+
+          Positioned(
+            right: 25,
+            bottom: -60,
+            child: Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.025),
+              ),
+            ),
+          ),
+
+          // =======================================================
+          // CONTENT
+          // =======================================================
+
+          Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    // =================================================
+                    // INITIALS
+                    // =================================================
+
+                    Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: primary.withValues(alpha: 0.13),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: primary.withValues(alpha: 0.22),
+                        ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          _getInitials(
+                            profile.agentName ?? "",
+                          ),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(width: 13),
+
+                    // =================================================
+                    // NAME
+                    // =================================================
+
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            profile.agentName?.trim().isNotEmpty == true
+                                ? profile.agentName!.trim()
+                                : "Agent",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: -0.3,
+                            ),
+                          ),
+
+                          const SizedBox(height: 3),
+
+                          Text(
+                            profile.role?.trim().isNotEmpty == true
+                                ? profile.role!.trim().toUpperCase()
+                                : "COLLECTION AGENT",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(
+                              color: Colors.white.withValues(alpha: 0.55),
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 18),
+
+                // ===================================================
+                // AGENT CODE
+                // ===================================================
+
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.055),
+                    borderRadius: BorderRadius.circular(11),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.07),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "AGENT CODE",
+                        style: GoogleFonts.inter(
+                          fontSize: 8.5,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white.withValues(alpha: 0.45),
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+
+                      const Spacer(),
+
+                      Text(
+                        profile.agentCode ?? "—",
+                        style: GoogleFonts.inter(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                          letterSpacing: 0.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 13),
+
+                // ===================================================
+                // STATUS
+                // ===================================================
+
+                Row(
+                  children: [
+                    if (isActive)
+                      _darkStatusBadge(
+                        "ACTIVE",
+                        success,
+                        Icons.circle,
+                      ),
+
+                    if (isActive && isVerified)
+                      const SizedBox(width: 7),
+
+                    if (isVerified)
+                      _darkStatusBadge(
+                        "VERIFIED",
+                        blue,
+                        Icons.verified_rounded,
+                      ),
+
+                    const Spacer(),
+
+                    Text(
+                      "AGENT PROFILE",
+                      style: GoogleFonts.inter(
+                        fontSize: 8,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.30),
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }*/
+// final fcmProvider = Provider.of<DeleteFcmProvider>(
+//   context,
+//   listen: false,
+// );
+//
+// await fcmProvider.deleteFirebaseToken(
+//   widget.profileData.agentCode!,
+//   widget.profileData.mobileNumber!,
+//   widget.profileData.eCollectFcmToken!,
+//   widget.profileData.bearerToken!,
+// );
+// ============================================================
+// DARK STATUS
+// ============================================================
+
+// Widget _darkStatusBadge(
+//     String label,
+//     Color color,
+//     IconData icon,
+//     ) {
+//   return Container(
+//     padding: const EdgeInsets.symmetric(
+//       horizontal: 9,
+//       vertical: 6,
+//     ),
+//     decoration: BoxDecoration(
+//       color: color.withValues(alpha: 0.12),
+//       borderRadius: BorderRadius.circular(8),
+//       border: Border.all(
+//         color: color.withValues(alpha: 0.18),
+//       ),
+//     ),
+//     child: Row(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         Icon(
+//           icon,
+//           size: 9,
+//           color: color,
+//         ),
+//
+//         const SizedBox(width: 5),
+//
+//         Text(
+//           label,
+//           style: GoogleFonts.inter(
+//             color: color,
+//             fontSize: 8.5,
+//             fontWeight: FontWeight.w800,
+//             letterSpacing: 0.5,
+//           ),
+//         ),
+//       ],
+//     ),
+//   );
+// }
+
+// ============================================================
+// MERCHANT CARD
+// ============================================================
 /*class ProfileHomePage extends StatefulWidget {
   final ProfileData profileData;
   const ProfileHomePage({super.key, required this.profileData});
@@ -2323,6 +2329,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
 
 
 *//*
+
 Future<void> showLogoutDialog(BuildContext context) {
     return showDialog(
       context: context,

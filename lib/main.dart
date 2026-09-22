@@ -6,15 +6,12 @@ import 'package:e_Collect/data/repository/e_collect_repository/payment_repositor
 import 'package:e_Collect/data/repository/non_integrated_repository/non_integrated_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
-import '../../data/provider/delete_fcm_provider.dart';
-import '../../data/repository/delete_fcm_repository.dart';
 import '../../presentation/splash_screen/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/utils.dart';
 import 'data/customer_list_bloc/customer_list_bloc.dart';
@@ -48,7 +45,6 @@ Future<void> main() async {
       statusBarColor: Colors.transparent,
     ),
   );
-
   // ------------------------------------------------------------
   // Start Flutter UI immediately
   // ------------------------------------------------------------
@@ -60,7 +56,6 @@ Future<void> main() async {
         RepositoryProvider(create: (_) => TransactionReportRepository()),
         RepositoryProvider(create: (_) => CustomerListRepo()),
         RepositoryProvider(create: (_) => RdclDueListRepo()),
-        RepositoryProvider(create: (_) => DeleteFcmTokenRepository()),
         RepositoryProvider(create: (_) => NonIntegratedRepository()),
       ],
       child: MultiBlocProvider(
@@ -96,16 +91,7 @@ Future<void> main() async {
             ),
           ),
         ],
-        child: MultiProvider(
-          providers: [
-            ChangeNotifierProvider(
-              create: (_) => DeleteFcmProvider(
-                DeleteFcmTokenRepository(),
-              ),
-            ),
-          ],
-          child: const MyApp(),
-        ),
+        child: const MyApp(),
       ),
     ),
   );
@@ -190,6 +176,7 @@ class MyApp extends StatelessWidget {
 }
 
 
+// RepositoryProvider(create: (_) => DeleteFcmTokenRepository()),
 // ChangeNotifierProvider(
 //   create: (_) => CashTranscationProvider(
 //     CashTranscationRepository(),

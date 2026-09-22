@@ -1,4 +1,3 @@
-import 'package:e_Collect/core/colors.dart';
 import 'package:flutter/material.dart';
 import 'complete_loan_list/non_integrated_all_list.dart';
 import 'non_integrated_loan_due_list/non_integrated_loan_due.dart';
@@ -92,7 +91,7 @@ class _NonIntegratedLoanPageState extends State<NonIntegratedLoanPage> {
                     borderRadius: BorderRadius.circular(11),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.12),
+                        color: Colors.black.withValues(alpha: 0.12),
                         blurRadius: 6,
                         offset: const Offset(0, 2),
                       ),
