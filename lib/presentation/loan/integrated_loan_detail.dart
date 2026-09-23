@@ -2254,7 +2254,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
   // LOCATION
   // ============================================================
 
-  Widget _buildLocationButton() {
+ /* Widget _buildLocationButton() {
     return InkWell(
       onTap: () {
         utl.openGoogleMaps(
@@ -2305,7 +2305,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ),
       ),
     );
-  }
+  }*/
 
   // ============================================================
   // AMOUNT SHEET

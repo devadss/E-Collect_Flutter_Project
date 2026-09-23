@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:e_Collect/core/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,6 +27,7 @@ class EcollectTransactionReport extends StatefulWidget {
 }
 
 class EcollectTransactionReportState extends State<EcollectTransactionReport> {
+  Timer? _searchDebounce;
   String selectedValue = "This Week";
   //String selectedDateFilter = "All";
   bool showProgress = false;
@@ -72,9 +75,10 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
     super.initState();
     getTransactionReport();
   }
-
+//venad
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     searchNameController.dispose();
     super.dispose();
   }
@@ -1226,11 +1230,26 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                     child: TextField(
                       controller: searchNameController,
                       onChanged: (value) {
-                        setState(() {
-                          searchQuery = value;
-                          sendIconVisibility = value.trim().isNotEmpty;
-                        });
+                        _searchDebounce?.cancel();
+
+                        _searchDebounce = Timer(
+                          const Duration(milliseconds: 300),
+                              () {
+                            if (!mounted) return;
+
+                            setState(() {
+                              searchQuery = value.trim();
+                              sendIconVisibility = searchQuery.isNotEmpty;
+                            });
+                          },
+                        );
                       },
+                      // onChanged: (value) {
+                      //   setState(() {
+                      //     searchQuery = value;
+                      //     sendIconVisibility = value.trim().isNotEmpty;
+                      //   });
+                      // },
                       textInputAction: TextInputAction.search,
                       decoration: InputDecoration(
                         hintText: "Search transactions",

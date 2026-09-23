@@ -12,7 +12,6 @@ import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/payment_voice_service.dart';
-import '../../../core/utils.dart';
 import '../../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 import '../../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';
 import '../../merchant/history/ecollect_transaction_detail.dart';

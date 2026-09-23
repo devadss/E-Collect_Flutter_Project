@@ -56,7 +56,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
   // GET SHARED DATA
   // ---------------------------------------------------------------------------
 
-  Future<void> getSharedData() async {
+  /*Future<void> getSharedData() async {
     final integrationStatus = await SharedPref.shared.getECollectMerchantIntegrationStatus();
     final branCode = await SharedPref.shared.getECollectMerchantBranchCode();
     final type = await SharedPref.shared.getECollectTypeList();
@@ -102,7 +102,70 @@ class _BottomNavBarState extends State<BottomNavBar> {
       this.type = type;
       isLoading = false;
     });
+  }*/
+
+  Future<void> getSharedData() async {
+    try {
+      final result = await Future.wait([
+        SharedPref.shared.getECollectMerchantIntegrationStatus(),
+        SharedPref.shared.getECollectMerchantBranchCode(),
+        SharedPref.shared.getECollectTypeList(),
+        SharedPref.shared.getECollectExternalBranchCode(),
+        SharedPref.shared.getExternalAgentID(),
+        SharedPref.shared.getECollectUrlList(),
+        SharedPref.shared.getECollectUserToken(),
+        SharedPref.shared.getECollectMerchantName(),
+        SharedPref.shared.getECollectMerchantID(),
+        SharedPref.shared.getECollectUserNumber(),
+        SharedPref.shared.getFcmToken(),
+        SharedPref.shared.getECollectUserID(),
+        SharedPref.shared.getECollectUserEmail(),
+        SharedPref.shared.getECollectMerchantRegName(),
+        SharedPref.shared.getECollectBranchName(),
+        SharedPref.shared.getECollectUserRole(),
+        SharedPref.shared.getECollectCommRate(),
+        SharedPref.shared.getECollectActiveStatus(),
+        SharedPref.shared.getECollectVerifyStatus(),
+      ]);
+
+      // Assign values
+      integrationStatus = result[0] as String;
+      branCode = result[1] as String;
+      type = result[2] as List<String>;
+
+      eCollectBranchID = result[3] as String;
+      eCollectAgentID = result[4] as String;
+      eCollectUrlList = result[5] as List<String>;
+      eCollectUserToken = result[6] as String;
+      eCollectUserName = result[7] as String;
+      eCollectMerchantId = result[8] as String;
+      eCollectMerchantNumber = result[9] as String;
+      fcmToken = result[10] as String;
+      eCollectUserID = result[11] as String;
+      eCollectMerchantEmail = result[12] as String;
+      eCollectMerchantRegName = result[13] as String;
+      eCollectBranchName = result[14] as String;
+      eCollectUserRole = result[15] as String;
+      eCollectCommRate = result[16] as String;
+      eCollectActiveStatus = result[17] as bool;
+      eCollectVerifyStatus = result[18] as bool;
+
+      if (!mounted) return;
+
+      setState(() {
+        isLoading = false;
+      });
+    } catch (e) {
+      debugPrint('Error loading shared data: $e');
+
+      if (!mounted) return;
+
+      setState(() {
+        isLoading = false;
+      });
+    }
   }
+
 
   // ---------------------------------------------------------------------------
   // CHECK USER TYPE

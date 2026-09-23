@@ -39,7 +39,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   static const Color _green = Color(0xFF16A34A);
   static const Color _orange = Color(0xFFF59E0B);
   static const Color _red = Color(0xFFDC2626);
-
+  final ValueNotifier<int> currentBannerIndexNotifier = ValueNotifier<int>(0);
   // ============================================================
   // DATA
   // ============================================================
@@ -83,13 +83,13 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   final CarouselSliderController _carouselController =
   CarouselSliderController();
 
-  int currentBannerIndex = 0;
+ // int currentBannerIndex = 0;
 
-  String merchantID = "";
+ // String merchantID = "";
   String selectedValue = "Today";
-  String name = "";
+ // String name = "";
   String formattedName = "";
-  String eCollectToken = "";
+ // String eCollectToken = "";
 
   final List<String> filterItems = [
     "Today",
@@ -122,35 +122,50 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   // ============================================================
   // API / BLOC
   // ============================================================
-
   void getSharedData() {
-    if (!mounted) return;
+    // name = widget.eCollectUserName;
+    // merchantID = widget.eCollectMerchantID;
+    // eCollectToken = widget.eCollectToken;
 
-    setState(() {
-      name = widget.eCollectUserName;
-
-      if (name.isNotEmpty) {
-        formattedName = name[0].toUpperCase() + name.substring(1).toLowerCase();
-      }
-    });
-
-    merchantID = widget.eCollectMerchantID;
-    eCollectToken = widget.eCollectToken;
+    if (widget.eCollectUserName.isNotEmpty) {
+      formattedName =
+          widget.eCollectUserName[0].toUpperCase() +
+              widget.eCollectUserName.substring(1).toLowerCase();
+    }
 
     getTransactionReport();
   }
+  // void getSharedData() {
+  //   if (!mounted) return;
+  //
+  //  // setState(() {
+  //     name = widget.eCollectUserName;
+  //
+  //     if (name.isNotEmpty) {
+  //       formattedName = name[0].toUpperCase() + name.substring(1).toLowerCase();
+  //     }
+  //  // });
+  //
+  //   merchantID = widget.eCollectMerchantID;
+  //   eCollectToken = widget.eCollectToken;
+  //
+  //   getTransactionReport();
+  // }
 
-  void getTransactionReport() {
-    if (merchantID.isEmpty || eCollectToken.isEmpty) {
+  Future<void> getTransactionReport() async {
+    if (widget.eCollectMerchantID.isEmpty ||
+        widget.eCollectToken.isEmpty) {
       return;
     }
 
     context.read<PaymentTransactionBloc>().add(
       GetTransactionByMerchant(
-        merchantID,
-        eCollectToken,
+        widget.eCollectMerchantID,
+        widget.eCollectToken,
       ),
     );
+
+    // Ideally await the repository/API operation here.
   }
 
   // ============================================================
@@ -184,11 +199,11 @@ class ECollectHomepageState extends State<ECollectHomepage> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async {
-            getTransactionReport();
+            await getTransactionReport();
 
-            await Future.delayed(
-              const Duration(milliseconds: 500),
-            );
+            // await Future.delayed(
+            //   const Duration(milliseconds: 500),
+            // );
           },
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -327,10 +342,10 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                     letterSpacing: -0.2,
                   ),
                 ),
-                if (merchantID.isNotEmpty) ...[
+                if ( widget.eCollectMerchantID.isNotEmpty) ...[
                   const SizedBox(height: 3),
                   Text(
-                    "MID: $merchantID",
+                    "MID: ${widget.eCollectMerchantID}",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -1076,7 +1091,11 @@ class ECollectHomepageState extends State<ECollectHomepage> {
       ),
     );
   }*/
-
+  @override
+  void dispose() {
+    currentBannerIndexNotifier.dispose();
+    super.dispose();
+  }
   // ============================================================
   // COLLECTION TREND
   // ============================================================
@@ -1636,12 +1655,15 @@ class ECollectHomepageState extends State<ECollectHomepage> {
               enlargeCenterPage: false,
               padEnds: false,
               onPageChanged: (index, reason) {
-                if (!mounted) return;
-
-                setState(() {
-                  currentBannerIndex = index;
-                });
+                currentBannerIndexNotifier.value = index;
               },
+              // onPageChanged: (index, reason) {
+              //   if (!mounted) return;
+              //
+              //   setState(() {
+              //     currentBannerIndex = index;
+              //   });
+              // },
             ),
             itemBuilder: (context, index, realIndex) {
               return Container(
@@ -1681,32 +1703,63 @@ class ECollectHomepageState extends State<ECollectHomepage> {
 
           const SizedBox(height: 8),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              bannerImages.length,
-                  (index) {
-                final bool isActive =
-                    currentBannerIndex == index;
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   children: List.generate(
+          //     bannerImages.length,
+          //         (index) {
+          //       final bool isActive =
+          //           currentBannerIndex == index;
+          //
+          //       return AnimatedContainer(
+          //         duration: const Duration(
+          //           milliseconds: 220,
+          //         ),
+          //         margin: const EdgeInsets.symmetric(
+          //           horizontal: 2.5,
+          //         ),
+          //         width: isActive ? 16 : 5,
+          //         height: 4,
+          //         decoration: BoxDecoration(
+          //           color: isActive
+          //               ? _blue
+          //               : const Color(0xFFD5DAE0),
+          //           borderRadius: BorderRadius.circular(10),
+          //         ),
+          //       );
+          //     },
+          //   ),
+          // ),
+          ValueListenableBuilder<int>(
+            valueListenable: currentBannerIndexNotifier,
+            builder: (context, currentIndex, child) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  bannerImages.length,
+                      (index) {
+                    final bool isActive = currentIndex == index;
 
-                return AnimatedContainer(
-                  duration: const Duration(
-                    milliseconds: 220,
-                  ),
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 2.5,
-                  ),
-                  width: isActive ? 16 : 5,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: isActive
-                        ? _blue
-                        : const Color(0xFFD5DAE0),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                );
-              },
-            ),
+                    return AnimatedContainer(
+                      duration: const Duration(
+                        milliseconds: 220,
+                      ),
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 2.5,
+                      ),
+                      width: isActive ? 16 : 5,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: isActive
+                            ? _blue
+                            : const Color(0xFFD5DAE0),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
           ),
         ],
       ),

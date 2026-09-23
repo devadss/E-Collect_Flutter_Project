@@ -6,195 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'colors.dart';
 
 const bool printStatementStatus = true;
- /*
-class TransactionSuccessDialog extends StatelessWidget {
-  final CashTranscation success;
-  final VoidCallback onViewReceipt;
-
-  const TransactionSuccessDialog({
-    super.key,
-    required this.success,
-    required this.onViewReceipt,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      elevation: 8,
-      shadowColor: Colors.black.withValues(alpha:0.2),
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header with Icon
-            _buildHeader(context),
-            const SizedBox(height: 24),
-
-            // Transaction Details
-            _buildTransactionDetails(),
-            const SizedBox(height: 32),
-
-            // Action Buttons
-            _buildActionButtons(context),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.green.withValues(alpha:0.1),
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(
-            Icons.check_circle_rounded,
-            color: Colors.green,
-            size: 24,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            "Transaction Completed",
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: Colors.green,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTransactionDetails() {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildDetailItem(
-          label: "Status",
-          value: success.status ?? 'N/A',
-          valueColor: _getStatusColor(success.status),
-        ),
-        const SizedBox(height: 12),
-        _buildDetailItem(
-          label: "Transaction ID",
-          value: success.transactionId ?? 'N/A',
-          isImportant: true,
-        ),
-        const SizedBox(height: 12),
-        _buildDetailItem(
-          label: "Message",
-          value: success.message ?? 'N/A',
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDetailItem({
-    required String label,
-    required String value,
-    Color? valueColor,
-    bool isImportant = false,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label.toUpperCase(),
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            color: Colors.grey,
-            letterSpacing: 0.5,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: isImportant ? FontWeight.w600 : FontWeight.w400,
-            color: valueColor ?? Colors.black87,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildActionButtons(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: OutlinedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              Navigator.pop(context);},
-
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: const Text(
-              "CLOSE",
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: ElevatedButton(
-            onPressed: onViewReceipt,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: home1,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: const Text(
-              "VIEW RECEIPT",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Color _getStatusColor(String? status) {
-    switch (status?.toLowerCase()) {
-      case 'success':
-        return Colors.green;
-      case 'pending':
-        return Colors.orange;
-      case 'failed':
-        return Colors.red;
-      default:
-        return Colors.grey;
-    }
-  }
-}
-*/
-
 
 class NavItem{
 
@@ -322,16 +133,6 @@ class NavItem{
      print('Update check failed: $e');
    }
  }
-// void checkForUpdate() async {
-//   try {
-//     AppUpdateInfo updateInfo = await InAppUpdate.checkForUpdate();
-//     if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
-//       InAppUpdate.performImmediateUpdate(); // or .startFlexibleUpdate()
-//     }
-//   } catch (e) {
-//     print("Update check failed: $e");
-//   }
-// }
 
 void showInSnackBar(String value, BuildContext context) {
   var snackBar = SnackBar(
@@ -419,72 +220,6 @@ void showInSnackBar(String value, BuildContext context) {
      },
    );
  }
-
-
-// void showProgressDialog(BuildContext context) {
-//   showDialog(
-//     context: context,
-//     barrierDismissible: false,
-//     barrierColor: Colors.black54,
-//     builder: (context) {
-//       return Dialog(
-//         backgroundColor: Colors.white,
-//         elevation: 8,
-//         shape: RoundedRectangleBorder(
-//           borderRadius: BorderRadius.circular(20),
-//         ),
-//         child: Padding(
-//           padding: const EdgeInsets.symmetric(
-//             horizontal: 24,
-//             vertical: 28,
-//           ),
-//           child: Column(
-//             mainAxisSize: MainAxisSize.min,
-//             children: [
-//               Image.asset(
-//                 "assets/images/ecollect_white.png",
-//                 height: 55,
-//                 fit: BoxFit.contain,
-//               ),
-//
-//               const SizedBox(height: 24),
-//
-//               const SizedBox(
-//                 width: 32,
-//                 height: 32,
-//                 child: CircularProgressIndicator(
-//                   strokeWidth: 3,
-//                   color: home1,
-//                 ),
-//               ),
-//
-//               const SizedBox(height: 18),
-//
-//               const Text(
-//                 "Please wait...",
-//                 style: TextStyle(
-//                   fontSize: 16,
-//                   fontWeight: FontWeight.w600,
-//                   color: Colors.black87,
-//                 ),
-//               ),
-//
-//               const SizedBox(height: 6),
-//
-//               Text(
-//                 "Processing your request",
-//                 style: TextStyle(
-//                   fontSize: 13,
-//                   color: Colors.grey.shade600,
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       );
-//     },
-//   );
-// }
 
 String extractOtp(List<TextEditingController> otpController){
   var otpValue = "";
@@ -851,5 +586,269 @@ String getBankNameFromCorpCode(String corpCode) {
 
   // Return the bank name if found, otherwise return a default value
   return corpCodeToBankName[corpCode] ?? "Unknown Bank";
+}
+*/
+ // void checkForUpdate() async {
+ //   try {
+ //     AppUpdateInfo updateInfo = await InAppUpdate.checkForUpdate();
+ //     if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+ //       InAppUpdate.performImmediateUpdate(); // or .startFlexibleUpdate()
+ //     }
+ //   } catch (e) {
+ //     print("Update check failed: $e");
+ //   }
+ // }
+
+ // void showProgressDialog(BuildContext context) {
+ //   showDialog(
+ //     context: context,
+ //     barrierDismissible: false,
+ //     barrierColor: Colors.black54,
+ //     builder: (context) {
+ //       return Dialog(
+ //         backgroundColor: Colors.white,
+ //         elevation: 8,
+ //         shape: RoundedRectangleBorder(
+ //           borderRadius: BorderRadius.circular(20),
+ //         ),
+ //         child: Padding(
+ //           padding: const EdgeInsets.symmetric(
+ //             horizontal: 24,
+ //             vertical: 28,
+ //           ),
+ //           child: Column(
+ //             mainAxisSize: MainAxisSize.min,
+ //             children: [
+ //               Image.asset(
+ //                 "assets/images/ecollect_white.png",
+ //                 height: 55,
+ //                 fit: BoxFit.contain,
+ //               ),
+ //
+ //               const SizedBox(height: 24),
+ //
+ //               const SizedBox(
+ //                 width: 32,
+ //                 height: 32,
+ //                 child: CircularProgressIndicator(
+ //                   strokeWidth: 3,
+ //                   color: home1,
+ //                 ),
+ //               ),
+ //
+ //               const SizedBox(height: 18),
+ //
+ //               const Text(
+ //                 "Please wait...",
+ //                 style: TextStyle(
+ //                   fontSize: 16,
+ //                   fontWeight: FontWeight.w600,
+ //                   color: Colors.black87,
+ //                 ),
+ //               ),
+ //
+ //               const SizedBox(height: 6),
+ //
+ //               Text(
+ //                 "Processing your request",
+ //                 style: TextStyle(
+ //                   fontSize: 13,
+ //                   color: Colors.grey.shade600,
+ //                 ),
+ //               ),
+ //             ],
+ //           ),
+ //         ),
+ //       );
+ //     },
+ //   );
+ // }
+
+ /*
+class TransactionSuccessDialog extends StatelessWidget {
+  final CashTranscation success;
+  final VoidCallback onViewReceipt;
+
+  const TransactionSuccessDialog({
+    super.key,
+    required this.success,
+    required this.onViewReceipt,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      elevation: 8,
+      shadowColor: Colors.black.withValues(alpha:0.2),
+      child: Container(
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header with Icon
+            _buildHeader(context),
+            const SizedBox(height: 24),
+
+            // Transaction Details
+            _buildTransactionDetails(),
+            const SizedBox(height: 32),
+
+            // Action Buttons
+            _buildActionButtons(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: Colors.green.withValues(alpha:0.1),
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(
+            Icons.check_circle_rounded,
+            color: Colors.green,
+            size: 24,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            "Transaction Completed",
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: Colors.green,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTransactionDetails() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildDetailItem(
+          label: "Status",
+          value: success.status ?? 'N/A',
+          valueColor: _getStatusColor(success.status),
+        ),
+        const SizedBox(height: 12),
+        _buildDetailItem(
+          label: "Transaction ID",
+          value: success.transactionId ?? 'N/A',
+          isImportant: true,
+        ),
+        const SizedBox(height: 12),
+        _buildDetailItem(
+          label: "Message",
+          value: success.message ?? 'N/A',
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDetailItem({
+    required String label,
+    required String value,
+    Color? valueColor,
+    bool isImportant = false,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label.toUpperCase(),
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: Colors.grey,
+            letterSpacing: 0.5,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: isImportant ? FontWeight.w600 : FontWeight.w400,
+            color: valueColor ?? Colors.black87,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildActionButtons(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pop(context);},
+
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: const Text(
+              "CLOSE",
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: ElevatedButton(
+            onPressed: onViewReceipt,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: home1,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: const Text(
+              "VIEW RECEIPT",
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Color _getStatusColor(String? status) {
+    switch (status?.toLowerCase()) {
+      case 'success':
+        return Colors.green;
+      case 'pending':
+        return Colors.orange;
+      case 'failed':
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
+  }
 }
 */

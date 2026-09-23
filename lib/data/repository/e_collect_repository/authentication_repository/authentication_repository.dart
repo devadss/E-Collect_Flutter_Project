@@ -165,13 +165,13 @@ class AuthenticationRepository {
           'Authorization': "Bearer $eCollectToken",
       "Content-Type": "application/json", });
     print("FcmUnregisterEvent : ${request.body}");
-print({
-  "customerId": merchantID,
-  "mobileNumber": mobNumber,
-  "deviceType": "Android",
-  "appVersion": "22.0.1",
-  "deviceToken": fcmToken
-});
+// print({
+//   "customerId": merchantID,
+//   "mobileNumber": mobNumber,
+//   "deviceType": "Android",
+//   "appVersion": "22.0.1",
+//   "deviceToken": fcmToken
+// });
     return request.statusCode == 200
         ? FcmUnregisterSuccess(
         UnregisterDeviceSuccessResponse.fromJson(jsonDecode(request.body)))
