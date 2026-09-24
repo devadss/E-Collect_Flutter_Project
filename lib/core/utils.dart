@@ -153,73 +153,345 @@ void showInSnackBar(String value, BuildContext context) {
      BuildContext context, {
        String title = "Please wait...",
        String message = "Processing your request",
-     })
- {
+     }) {
    showDialog(
      context: context,
      barrierDismissible: false,
-     barrierColor: Colors.black54,
+     barrierColor: Colors.black.withValues(alpha: 0.45),
      builder: (_) {
        return Dialog(
-         backgroundColor: Colors.white,
-         elevation: 8,
-         shape: RoundedRectangleBorder(
-           borderRadius: BorderRadius.circular(20),
-         ),
-         child: Padding(
-           padding: const EdgeInsets.symmetric(
-             horizontal: 24,
-             vertical: 28,
-           ),
-           child: Column(
-             mainAxisSize: MainAxisSize.min,
-             children: [
-               Image.asset(
-                 "assets/images/ecollect_white.png",
-                 height: 55,
-                 fit: BoxFit.contain,
-               ),
-
-               const SizedBox(height: 24),
-
-               const SizedBox(
-                 width: 32,
-                 height: 32,
-                 child: CircularProgressIndicator(
-                   strokeWidth: 3,
-                   color: home1,
-                 ),
-               ),
-
-               const SizedBox(height: 18),
-
-               Text(
-                 title,
-                 style: const TextStyle(
-                   fontSize: 16,
-                   fontWeight: FontWeight.w600,
-                   color: Colors.black87,
-                 ),
-                 textAlign: TextAlign.center,
-               ),
-
-               const SizedBox(height: 6),
-
-               Text(
-                 message,
-                 style: TextStyle(
-                   fontSize: 13,
-                   color: Colors.grey.shade600,
-                 ),
-                 textAlign: TextAlign.center,
+         backgroundColor: Colors.transparent,
+         elevation: 0,
+         insetPadding: const EdgeInsets.symmetric(horizontal: 32),
+         child: Container(
+           decoration: BoxDecoration(
+             color: Colors.white,
+             borderRadius: BorderRadius.circular(24),
+             boxShadow: [
+               BoxShadow(
+                 color: Colors.black.withValues(alpha: 0.12),
+                 blurRadius: 35,
+                 offset: const Offset(0, 15),
                ),
              ],
+           ),
+           child: ClipRRect(
+             borderRadius: BorderRadius.circular(24),
+             child: Column(
+               mainAxisSize: MainAxisSize.min,
+               children: [
+                 // =====================================================
+                 // FINTECH BRAND HEADER
+                 // =====================================================
+                 Container(
+                   width: double.infinity,
+                   padding: const EdgeInsets.symmetric(
+                     vertical: 18,
+                     horizontal: 20,
+                   ),
+                   decoration: BoxDecoration(
+                     gradient: LinearGradient(
+                       begin: Alignment.topLeft,
+                       end: Alignment.bottomRight,
+                       colors: [
+                         home1,
+                         home1.withValues(alpha: 0.88),
+                       ],
+                     ),
+                   ),
+                   child: Row(
+                     children: [
+                       Container(
+                         width: 38,
+                         height: 38,
+                         padding: const EdgeInsets.all(8),
+                         decoration: BoxDecoration(
+                           color: Colors.white.withValues(alpha: 0.16),
+                           borderRadius: BorderRadius.circular(11),
+                           border: Border.all(
+                             color: Colors.white.withValues(alpha: 0.18),
+                           ),
+                         ),
+                         child: Image.asset(
+                           "assets/images/ecollect_white.png",
+                           fit: BoxFit.contain,
+                         ),
+                       ),
+
+                       const SizedBox(width: 12),
+
+                       const Expanded(
+                         child: Column(
+                           crossAxisAlignment: CrossAxisAlignment.start,
+                           children: [
+                             Text(
+                               "e-Collect",
+                               style: TextStyle(
+                                 color: Colors.white,
+                                 fontSize: 15,
+                                 fontWeight: FontWeight.w700,
+                                 letterSpacing: 0.2,
+                               ),
+                             ),
+                             SizedBox(height: 2),
+                             Text(
+                               "Secure Payment Platform",
+                               style: TextStyle(
+                                 color: Colors.white70,
+                                 fontSize: 10,
+                                 fontWeight: FontWeight.w500,
+                               ),
+                             ),
+                           ],
+                         ),
+                       ),
+                     ],
+                   ),
+                 ),
+
+                 // =====================================================
+                 // CONTENT
+                 // =====================================================
+                 Padding(
+                   padding: const EdgeInsets.fromLTRB(
+                     26,
+                     28,
+                     26,
+                     24,
+                   ),
+                   child: Column(
+                     children: [
+                       // =================================================
+                       // PROCESSING ANIMATION
+                       // =================================================
+                       Stack(
+                         alignment: Alignment.center,
+                         children: [
+                           Container(
+                             width: 76,
+                             height: 76,
+                             decoration: BoxDecoration(
+                               shape: BoxShape.circle,
+                               color: home1.withValues(alpha: 0.06),
+                             ),
+                           ),
+
+                           Container(
+                             width: 58,
+                             height: 58,
+                             decoration: BoxDecoration(
+                               shape: BoxShape.circle,
+                               color: Colors.white,
+                               border: Border.all(
+                                 color: home1.withValues(alpha: 0.12),
+                                 width: 1,
+                               ),
+                               boxShadow: [
+                                 BoxShadow(
+                                   color: home1.withValues(alpha: 0.08),
+                                   blurRadius: 12,
+                                   spreadRadius: 1,
+                                 ),
+                               ],
+                             ),
+                           ),
+
+                           const SizedBox(
+                             width: 32,
+                             height: 32,
+                             child: CircularProgressIndicator(
+                               strokeWidth: 2.8,
+                               color: home1,
+                             ),
+                           ),
+
+                           Icon(
+                             Icons.lock_outline_rounded,
+                             size: 14,
+                             color: home1,
+                           ),
+                         ],
+                       ),
+
+                       const SizedBox(height: 24),
+
+                       // =================================================
+                       // TITLE
+                       // =================================================
+                       Text(
+                         title,
+                         style: const TextStyle(
+                           fontSize: 17,
+                           fontWeight: FontWeight.w700,
+                           color: Color(0xFF263238),
+                           letterSpacing: 0.1,
+                         ),
+                         textAlign: TextAlign.center,
+                       ),
+
+                       const SizedBox(height: 8),
+
+                       // =================================================
+                       // MESSAGE
+                       // =================================================
+                       Text(
+                         message,
+                         style: TextStyle(
+                           fontSize: 13,
+                           height: 1.4,
+                           fontWeight: FontWeight.w400,
+                           color: Colors.grey.shade600,
+                         ),
+                         textAlign: TextAlign.center,
+                       ),
+
+                       const SizedBox(height: 22),
+
+                       // =================================================
+                       // SECURE PROCESSING INDICATOR
+                       // =================================================
+                       Container(
+                         padding: const EdgeInsets.symmetric(
+                           horizontal: 12,
+                           vertical: 8,
+                         ),
+                         decoration: BoxDecoration(
+                           color: home1.withValues(alpha: 0.055),
+                           borderRadius: BorderRadius.circular(20),
+                         ),
+                         child: Row(
+                           mainAxisSize: MainAxisSize.min,
+                           children: [
+                             Container(
+                               width: 6,
+                               height: 6,
+                               decoration: BoxDecoration(
+                                 shape: BoxShape.circle,
+                                 color: home1,
+                               ),
+                             ),
+                             const SizedBox(width: 7),
+                             Text(
+                               "SECURELY PROCESSING",
+                               style: TextStyle(
+                                 fontSize: 9,
+                                 fontWeight: FontWeight.w700,
+                                 letterSpacing: 0.9,
+                                 color: Colors.grey.shade600,
+                               ),
+                             ),
+                           ],
+                         ),
+                       ),
+
+                       const SizedBox(height: 18),
+
+                       // =================================================
+                       // SECURITY NOTE
+                       // =================================================
+                       Row(
+                         mainAxisAlignment: MainAxisAlignment.center,
+                         children: [
+                           Icon(
+                             Icons.verified_user_outlined,
+                             size: 13,
+                             color: Colors.grey.shade400,
+                           ),
+                           const SizedBox(width: 5),
+                           Text(
+                             "Please don't close the app",
+                             style: TextStyle(
+                               fontSize: 10,
+                               color: Colors.grey.shade400,
+                               fontWeight: FontWeight.w500,
+                             ),
+                           ),
+                         ],
+                       ),
+                     ],
+                   ),
+                 ),
+               ],
+             ),
            ),
          ),
        );
      },
    );
  }
+
+
+ // void showProgressDialog(
+ //     BuildContext context, {
+ //       String title = "Please wait...",
+ //       String message = "Processing your request",
+ //     })
+ // {
+ //   showDialog(
+ //     context: context,
+ //     barrierDismissible: false,
+ //     barrierColor: Colors.black54,
+ //     builder: (_) {
+ //       return Dialog(
+ //         backgroundColor: Colors.white,
+ //         elevation: 8,
+ //         shape: RoundedRectangleBorder(
+ //           borderRadius: BorderRadius.circular(20),
+ //         ),
+ //         child: Padding(
+ //           padding: const EdgeInsets.symmetric(
+ //             horizontal: 24,
+ //             vertical: 28,
+ //           ),
+ //           child: Column(
+ //             mainAxisSize: MainAxisSize.min,
+ //             children: [
+ //               Image.asset(
+ //                 "assets/images/ecollect_white.png",
+ //                 height: 55,
+ //                 fit: BoxFit.contain,
+ //               ),
+ //
+ //               const SizedBox(height: 24),
+ //
+ //               const SizedBox(
+ //                 width: 32,
+ //                 height: 32,
+ //                 child: CircularProgressIndicator(
+ //                   strokeWidth: 3,
+ //                   color: home1,
+ //                 ),
+ //               ),
+ //
+ //               const SizedBox(height: 18),
+ //
+ //               Text(
+ //                 title,
+ //                 style: const TextStyle(
+ //                   fontSize: 16,
+ //                   fontWeight: FontWeight.w600,
+ //                   color: Colors.black87,
+ //                 ),
+ //                 textAlign: TextAlign.center,
+ //               ),
+ //
+ //               const SizedBox(height: 6),
+ //
+ //               Text(
+ //                 message,
+ //                 style: TextStyle(
+ //                   fontSize: 13,
+ //                   color: Colors.grey.shade600,
+ //                 ),
+ //                 textAlign: TextAlign.center,
+ //               ),
+ //             ],
+ //           ),
+ //         ),
+ //       );
+ //     },
+ //   );
+ // }
 
 String extractOtp(List<TextEditingController> otpController){
   var otpValue = "";

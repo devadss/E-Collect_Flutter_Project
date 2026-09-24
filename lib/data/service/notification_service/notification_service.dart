@@ -110,7 +110,7 @@ class NotificationService {
   }
 
   bool isAuthenticated = false;
-
+  String baseUrl = "";
   Future<void> addFcmToken(
       String token,
       String bToken,
@@ -118,8 +118,12 @@ class NotificationService {
       BuildContext context,
       String navPage,
       String mobnum) async {
-   // final url = Uri.parse('${baseUrl}api/AgentRegisterToken');
-      final url = Uri.parse('${eCollectBaseUrl}api/device/register');
+    if(mobnum == "22"){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+      final url = Uri.parse('${baseUrl}api/device/register');
 
     final body = {
       "customerId": agentID,

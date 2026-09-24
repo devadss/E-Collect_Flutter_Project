@@ -1,11 +1,12 @@
 
-
-
-String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
-//const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
+const String liveUrl = "https://api.collect.org.in/";
+const String uatUrl = "https://dev.collect.org.in/";
+const String uatAccountMobileNumber = "9526615167";
 const String terms = 'https://collect.org.in/terms-of-conditions.html';
 const String privacy = 'https://collect.org.in/privacy-policy.html';
 
+//String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
+//const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
 
 class SharedPrefKeys {
   static const String selectedBusinessCategory = "SELECTED_BUSINESS_CAT";

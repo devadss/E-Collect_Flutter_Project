@@ -1,4 +1,4 @@
-import 'package:e_Collect/presentation/merchant/pages/group_home_page.dart';
+import 'package:e_Collect/presentation/merchant/pages/group_home_page.dart' hide home1;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/utils.dart';
@@ -11,7 +11,7 @@ import '../../loan/non_integrated/non_integrated_loan_page.dart';
 import '../../profile/profile_home_page.dart';
 import '../history/ecollect_transaction_report.dart';
 import '../pages/all-groups.dart';
-import '../pages/payment_link_page.dart';
+import '../pages/payment_link_page.dart' hide home1;
 import '../pages/settlement_page.dart';
 
 class BottomNavBar extends StatefulWidget {
@@ -192,7 +192,8 @@ class _BottomNavBarState extends State<BottomNavBar> {
         NavItem(
           label: 'Home',
           icon: Icons.home,
-          page: ECollectHomepage(
+          page:
+          ECollectHomepage(
             eCollectUserName: eCollectUserName,
             eCollectMerchantID: eCollectMerchantId,
             eCollectToken: eCollectUserToken,
@@ -527,6 +528,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
   }
 }
 
+
 Future<bool> _showExitConfirmationDialog(BuildContext context) async {
   final result = await showDialog<bool>(
     context: context,
@@ -538,134 +540,275 @@ Future<bool> _showExitConfirmationDialog(BuildContext context) async {
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 28),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.12),
-                blurRadius: 30,
-                offset: const Offset(0, 12),
+                color: Colors.black.withValues(alpha: 0.14),
+                blurRadius: 35,
+                offset: const Offset(0, 16),
               ),
             ],
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // -------------------------------------------------------------
-              // ICON
-              // -------------------------------------------------------------
-
-              Container(
-                height: 58,
-                width: 58,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFF1F6),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: const Icon(
-                  Icons.logout_rounded,
-                  size: 27,
-                  color: Color(0xFFEA307B),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              // -------------------------------------------------------------
-              // TITLE
-              // -------------------------------------------------------------
-
-              const Text(
-                'Exit e-Collect?',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.3,
-                  color: Color(0xFF111827),
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              // -------------------------------------------------------------
-              // DESCRIPTION
-              // -------------------------------------------------------------
-
-              const Text(
-                'Are you sure you want to exit the application?',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.5,
-                  fontWeight: FontWeight.w400,
-                  color: Color(0xFF6B7280),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // -------------------------------------------------------------
-              // EXIT BUTTON
-              // -------------------------------------------------------------
-
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.of(dialogContext).pop(true);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA307B),
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shadowColor: Colors.transparent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // =========================================================
+                // FINTECH HEADER
+                // =========================================================
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(
+                    22,
+                    18,
+                    22,
+                    18,
+                  ),
+                  decoration: BoxDecoration(
+                    color: home1.withValues(alpha: 0.045),
+                    border: Border(
+                      bottom: BorderSide(
+                        color: home1.withValues(alpha: 0.07),
+                        width: 1,
+                      ),
                     ),
                   ),
-                  child: const Text(
-                    'Exit',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: home1.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                        child: Icon(
+                          Icons.account_balance_wallet_outlined,
+                          size: 20,
+                          color: home1,
+                        ),
+                      ),
+
+                      const SizedBox(width: 11),
+
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "e-Collect",
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF263238),
+                              ),
+                            ),
+                            SizedBox(height: 2),
+                            Text(
+                              "Secure Payment Platform",
+                              style: TextStyle(
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF9CA3AF),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      // Secure indicator
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: home1.withValues(alpha: 0.07),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.lock_outline_rounded,
+                              size: 10,
+                              color: home1,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              "SECURE",
+                              style: TextStyle(
+                                fontSize: 7.5,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.6,
+                                color: home1,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 8),
-
-              // -------------------------------------------------------------
-              // CANCEL BUTTON
-              // -------------------------------------------------------------
-
-              SizedBox(
-                width: double.infinity,
-                height: 48,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.of(dialogContext).pop(false);
-                  },
-                  style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF6B7280),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
+                // =========================================================
+                // CONTENT
+                // =========================================================
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    24,
+                    27,
+                    24,
+                    21,
                   ),
-                  child: const Text(
-                    'Cancel',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // ===================================================
+                      // EXIT ICON
+                      // ===================================================
+                      Container(
+                        height: 64,
+                        width: 64,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFFFFF4F7),
+                          border: Border.all(
+                            color: const Color(0xFFFDE0E8),
+                            width: 1,
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.logout_rounded,
+                          size: 28,
+                          color: Color(0xFFEA307B),
+                        ),
+                      ),
+
+                      const SizedBox(height: 19),
+
+                      // ===================================================
+                      // TITLE
+                      // ===================================================
+                      const Text(
+                        'Exit e-Collect?',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.3,
+                          color: Color(0xFF111827),
+                        ),
+                      ),
+
+                      const SizedBox(height: 9),
+
+                      // ===================================================
+                      // DESCRIPTION
+                      // ===================================================
+                      const Text(
+                        'Are you sure you want to exit the application?',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          height: 1.5,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF6B7280),
+                        ),
+                      ),
+
+                      const SizedBox(height: 23),
+
+                      // ===================================================
+                      // EXIT BUTTON
+                      // ===================================================
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.of(dialogContext).pop(true);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFEA307B),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            shadowColor: Colors.transparent,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          child: const Text(
+                            'Exit Application',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.1,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      // ===================================================
+                      // CANCEL BUTTON
+                      // ===================================================
+                      SizedBox(
+                        width: double.infinity,
+                        height: 46,
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(dialogContext).pop(false);
+                          },
+                          style: TextButton.styleFrom(
+                            foregroundColor: const Color(0xFF6B7280),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          child: const Text(
+                            'Cancel',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 4),
+
+                      // ===================================================
+                      // FOOTER
+                      // ===================================================
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.verified_user_outlined,
+                            size: 12,
+                            color: Colors.grey.shade400,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            "Your session remains secure",
+                            style: TextStyle(
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.grey.shade400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );
@@ -674,3 +817,152 @@ Future<bool> _showExitConfirmationDialog(BuildContext context) async {
 
   return result ?? false;
 }
+
+
+// Future<bool> _showExitConfirmationDialog(BuildContext context) async {
+//   final result = await showDialog<bool>(
+//     context: context,
+//     barrierDismissible: true,
+//     barrierColor: Colors.black.withValues(alpha: 0.45),
+//     builder: (dialogContext) {
+//       return Dialog(
+//         backgroundColor: Colors.transparent,
+//         elevation: 0,
+//         insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+//         child: Container(
+//           padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+//           decoration: BoxDecoration(
+//             color: Colors.white,
+//             borderRadius: BorderRadius.circular(28),
+//             boxShadow: [
+//               BoxShadow(
+//                 color: Colors.black.withValues(alpha: 0.12),
+//                 blurRadius: 30,
+//                 offset: const Offset(0, 12),
+//               ),
+//             ],
+//           ),
+//           child: Column(
+//             mainAxisSize: MainAxisSize.min,
+//             children: [
+//               // -------------------------------------------------------------
+//               // ICON
+//               // -------------------------------------------------------------
+//
+//               Container(
+//                 height: 58,
+//                 width: 58,
+//                 decoration: BoxDecoration(
+//                   color: const Color(0xFFFFF1F6),
+//                   borderRadius: BorderRadius.circular(18),
+//                 ),
+//                 child: const Icon(
+//                   Icons.logout_rounded,
+//                   size: 27,
+//                   color: Color(0xFFEA307B),
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 20),
+//
+//               // -------------------------------------------------------------
+//               // TITLE
+//               // -------------------------------------------------------------
+//
+//               const Text(
+//                 'Exit e-Collect?',
+//                 textAlign: TextAlign.center,
+//                 style: TextStyle(
+//                   fontSize: 21,
+//                   fontWeight: FontWeight.w700,
+//                   letterSpacing: -0.3,
+//                   color: Color(0xFF111827),
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 8),
+//
+//               // -------------------------------------------------------------
+//               // DESCRIPTION
+//               // -------------------------------------------------------------
+//
+//               const Text(
+//                 'Are you sure you want to exit the application?',
+//                 textAlign: TextAlign.center,
+//                 style: TextStyle(
+//                   fontSize: 14,
+//                   height: 1.5,
+//                   fontWeight: FontWeight.w400,
+//                   color: Color(0xFF6B7280),
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 24),
+//
+//               // -------------------------------------------------------------
+//               // EXIT BUTTON
+//               // -------------------------------------------------------------
+//
+//               SizedBox(
+//                 width: double.infinity,
+//                 height: 50,
+//                 child: ElevatedButton(
+//                   onPressed: () {
+//                     Navigator.of(dialogContext).pop(true);
+//                   },
+//                   style: ElevatedButton.styleFrom(
+//                     backgroundColor: const Color(0xFFEA307B),
+//                     foregroundColor: Colors.white,
+//                     elevation: 0,
+//                     shadowColor: Colors.transparent,
+//                     shape: RoundedRectangleBorder(
+//                       borderRadius: BorderRadius.circular(15),
+//                     ),
+//                   ),
+//                   child: const Text(
+//                     'Exit',
+//                     style: TextStyle(
+//                       fontSize: 14,
+//                       fontWeight: FontWeight.w600,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 8),
+//
+//               // -------------------------------------------------------------
+//               // CANCEL BUTTON
+//               // -------------------------------------------------------------
+//
+//               SizedBox(
+//                 width: double.infinity,
+//                 height: 48,
+//                 child: TextButton(
+//                   onPressed: () {
+//                     Navigator.of(dialogContext).pop(false);
+//                   },
+//                   style: TextButton.styleFrom(
+//                     foregroundColor: const Color(0xFF6B7280),
+//                     shape: RoundedRectangleBorder(
+//                       borderRadius: BorderRadius.circular(15),
+//                     ),
+//                   ),
+//                   child: const Text(
+//                     'Cancel',
+//                     style: TextStyle(
+//                       fontSize: 14,
+//                       fontWeight: FontWeight.w600,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     },
+//   );
+//
+//   return result ?? false;
+// }

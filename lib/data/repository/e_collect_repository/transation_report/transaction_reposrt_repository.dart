@@ -7,19 +7,25 @@ import '../../../../domain/model/e_collect/transaction_report/transaction_ok_rep
 import '../../../../domain/model/e_collect/transaction_report/transaction_report.dart';
 
 class TransactionReportRepository {
-  final String baseURl = eCollectBaseUrl;
+  String baseUrl = "";
+ // final String baseURl = eCollectBaseUrl;
   final String transactionReportEndpoint =
       "api/Payment/transaction-history?merchantId=";
 
   Future<TransactionReport> getTransactionReportByMerchantId(
       String merchantID, String eCollectToken) async {
-    final uri = Uri.parse("$baseURl$transactionReportEndpoint$merchantID");
+    if(merchantID == "22"){
+        baseUrl = uatUrl;
+      }else{
+        baseUrl = liveUrl;
+    }
+    final uri = Uri.parse("$baseUrl$transactionReportEndpoint$merchantID");
     final request = await http.get(uri, headers: {
       'Authorization': "Bearer $eCollectToken",
       "Content-Type": "application/json"
     });
 
-    print("$baseURl$transactionReportEndpoint$merchantID");
+    print("$baseUrl$transactionReportEndpoint$merchantID");
     print("Bearer $eCollectToken");
     print("TransactionReport status code ${request.statusCode}");
     print("TransactionReport ${request.body}");
@@ -33,14 +39,19 @@ class TransactionReportRepository {
 
   Future<TransactionReport> getTransactionReportByMerchantIdDateStatus(
       String merchantID, String fromDate, String toDate, String status,String eCollectToken) async {
+    if(merchantID == "22"){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
     final uri = Uri.parse(
-        "${baseURl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status");
+        "${baseUrl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status");
     final request =
         await http.get(uri, headers: { 'Authorization': "Bearer $eCollectToken","Content-Type": "application/json"});
 
     print("TransactionReport ${request.body}");
     print(
-        "${baseURl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status");
+        "${baseUrl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status");
     if (request.statusCode == 200) {
       return TransactionSuccessModel(
           TransactionOkReport.fromJson(jsonDecode(request.body)));

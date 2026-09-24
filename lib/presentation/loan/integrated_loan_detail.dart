@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:location_finder/location_finder.dart';
 import 'package:palette_generator_master/palette_generator_master.dart';
 import '../../core/alerts.dart';
+import '../../core/constants.dart';
 import '../../core/utils.dart' as utl;
 import '../../data/e_collect_bloc/payment_bloc/payment_bloc.dart';
 import '../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
@@ -465,7 +466,8 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                 // LOAN INFORMATION
                 _buildLoanInformation(),
                 const SizedBox(height: 12),
-                customerVisitWidget(),
+                widget.ecollectMerchantModelData.eCollectAgentNumber != uatAccountMobileNumber?
+                customerVisitWidget():SizedBox.shrink(),
                 const SizedBox(height: 26),
 
                 // COLLECTION TITLE
@@ -842,49 +844,227 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
   // CUSTOMER HEADER
   // ============================================================
 
+  // Widget _buildCustomerHeader() {
+  //   final loan = widget.integratedLoanDetailModel;
+  //
+  //   return Container(
+  //     width: double.infinity,
+  //     padding: const EdgeInsets.all(20),
+  //     decoration: BoxDecoration(
+  //       color: Colors.white,
+  //       borderRadius: BorderRadius.circular(20),
+  //       border: Border.all(
+  //         color: const Color(0xFFE9ECF2),
+  //       ),
+  //       boxShadow: [
+  //         BoxShadow(
+  //           color: Colors.black.withValues(alpha: 0.03),
+  //           blurRadius: 16,
+  //           offset: const Offset(0, 5),
+  //         ),
+  //       ],
+  //     ),
+  //     child: Column(
+  //       children: [
+  //         Row(
+  //           crossAxisAlignment: CrossAxisAlignment.center,
+  //           children: [
+  //             // Avatar
+  //             Container(
+  //               width: 58,
+  //               height: 58,
+  //               decoration: BoxDecoration(
+  //                 color: home1.withValues(alpha: 0.3),
+  //                 borderRadius: BorderRadius.circular(17),
+  //               ),
+  //               child: const Icon(
+  //                 Icons.person_rounded,
+  //                 color: home1,
+  //                 size: 30,
+  //               ),
+  //             ),
+  //
+  //             const SizedBox(width: 14),
+  //
+  //             // Customer details
+  //             Expanded(
+  //               child: Column(
+  //                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                 children: [
+  //                   Text(
+  //                     loan.name,
+  //                     maxLines: 1,
+  //                     overflow: TextOverflow.ellipsis,
+  //                     style: const TextStyle(
+  //                       fontSize: 18,
+  //                       fontWeight: FontWeight.w700,
+  //                       color: Color(0xFF172033),
+  //                       letterSpacing: -0.2,
+  //                     ),
+  //                   ),
+  //
+  //                   const SizedBox(height: 5),
+  //
+  //                   Row(
+  //                     children: [
+  //                       const Icon(
+  //                         Icons.badge_outlined,
+  //                         size: 14,
+  //                         color: Color(0xFF8A93A5),
+  //                       ),
+  //                       const SizedBox(width: 5),
+  //                       Flexible(
+  //                         child: Text(
+  //                           loan.custNo,
+  //                           maxLines: 1,
+  //                           overflow: TextOverflow.ellipsis,
+  //                           style: const TextStyle(
+  //                             fontSize: 12,
+  //                             color: Color(0xFF697386),
+  //                             fontWeight: FontWeight.w500,
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //
+  //             const SizedBox(width: 10),
+  //
+  //             // Status
+  //             Container(
+  //               padding: const EdgeInsets.symmetric(
+  //                 horizontal: 10,
+  //                 vertical: 7,
+  //               ),
+  //               decoration: BoxDecoration(
+  //                 color: const Color(0xFFEAF8F0),
+  //                 borderRadius: BorderRadius.circular(20),
+  //                 border: Border.all(
+  //                   color: const Color(0xFFD4F0DF),
+  //                 ),
+  //               ),
+  //               child: const Row(
+  //                 mainAxisSize: MainAxisSize.min,
+  //                 children: [
+  //                   Icon(
+  //                     Icons.check_circle_rounded,
+  //                     size: 14,
+  //                     color: Color(0xFF159957),
+  //                   ),
+  //                   SizedBox(width: 5),
+  //                   Text(
+  //                     "Active",
+  //                     style: TextStyle(
+  //                       fontSize: 10,
+  //                       fontWeight: FontWeight.w700,
+  //                       color: Color(0xFF159957),
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //
+  //         const SizedBox(height: 18),
+  //
+  //         // Customer ID strip
+  //         Container(
+  //           width: double.infinity,
+  //           padding: const EdgeInsets.symmetric(
+  //             horizontal: 13,
+  //             vertical: 11,
+  //           ),
+  //           decoration: BoxDecoration(
+  //             color: const Color(0xFFF8F9FC),
+  //             borderRadius: BorderRadius.circular(12),
+  //           ),
+  //           child: Row(
+  //             children: [
+  //               const Text(
+  //                 "CUSTOMER ID",
+  //                 style: TextStyle(
+  //                   fontSize: 9,
+  //                   fontWeight: FontWeight.w700,
+  //                   letterSpacing: 0.7,
+  //                   color: Color(0xFF8A93A5),
+  //                 ),
+  //               ),
+  //               const Spacer(),
+  //               Flexible(
+  //                 child: Text(
+  //                   loan.custNo,
+  //                   maxLines: 1,
+  //                   overflow: TextOverflow.ellipsis,
+  //                   style: const TextStyle(
+  //                     fontSize: 12,
+  //                     fontWeight: FontWeight.w700,
+  //                     color: Color(0xFF30394A),
+  //                   ),
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
   Widget _buildCustomerHeader() {
     final loan = widget.integratedLoanDetailModel;
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFE9ECF2),
+          color: const Color(0xFFE7E9EF),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 16,
-            offset: const Offset(0, 5),
+            color: Colors.black.withValues(alpha: 0.025),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Top identity section
           Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Avatar
+              // Small identity icon
               Container(
-                width: 58,
-                height: 58,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
-                  color: home1.withValues(alpha: 0.3),
-                  borderRadius: BorderRadius.circular(17),
+                  gradient: const LinearGradient(
+                    colors: [
+                      Color(0xFFEA307B),
+                      Color(0xFF470952),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(13),
                 ),
                 child: const Icon(
-                  Icons.person_rounded,
-                  color: home1,
-                  size: 30,
+                  Icons.person_outline_rounded,
+                  color: Colors.white,
+                  size: 23,
                 ),
               ),
 
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
 
-              // Customer details
+              // Name + account number
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -894,21 +1074,21 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 18,
+                        fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF172033),
+                        color: Color(0xFF171A24),
                         letterSpacing: -0.2,
                       ),
                     ),
 
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 4),
 
                     Row(
                       children: [
                         const Icon(
-                          Icons.badge_outlined,
-                          size: 14,
-                          color: Color(0xFF8A93A5),
+                          Icons.credit_card_outlined,
+                          size: 13,
+                          color: Color(0xFF8A91A0),
                         ),
                         const SizedBox(width: 5),
                         Flexible(
@@ -918,8 +1098,8 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF697386),
                               fontWeight: FontWeight.w500,
+                              color: Color(0xFF737B8C),
                             ),
                           ),
                         ),
@@ -929,28 +1109,25 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                 ),
               ),
 
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
 
-              // Status
+              // Active indicator
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 7,
+                  horizontal: 9,
+                  vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF8F0),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: const Color(0xFFD4F0DF),
-                  ),
+                  color: const Color(0xFFF0FAF4),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      Icons.check_circle_rounded,
-                      size: 14,
-                      color: Color(0xFF159957),
+                      Icons.circle,
+                      size: 7,
+                      color: Color(0xFF19A463),
                     ),
                     SizedBox(width: 5),
                     Text(
@@ -958,7 +1135,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF159957),
+                        color: Color(0xFF16834F),
                       ),
                     ),
                   ],
@@ -967,44 +1144,74 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
             ],
           ),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
 
-          // Customer ID strip
+          // Divider
           Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 13,
-              vertical: 11,
-            ),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF8F9FC),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: [
-                const Text(
-                  "CUSTOMER ID",
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.7,
-                    color: Color(0xFF8A93A5),
-                  ),
+            height: 1,
+            color: const Color(0xFFF0F1F4),
+          ),
+
+          const SizedBox(height: 14),
+
+          // Account information
+          Row(
+            children: [
+              Expanded(
+                child: _buildHeaderInfo(
+                  label: "CUSTOMER ID",
+                  value: loan.custNo,
                 ),
-                const Spacer(),
-                Flexible(
-                  child: Text(
-                    loan.custNo,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF30394A),
-                    ),
-                  ),
+              ),
+
+              Container(
+                width: 1,
+                height: 32,
+                color: const Color(0xFFE9EBF0),
+              ),
+
+              Expanded(
+                child: _buildHeaderInfo(
+                  label: "ACCOUNT STATUS",
+                  value: "Active",
+                  valueColor: const Color(0xFF16834F),
                 ),
-              ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeaderInfo({
+    required String label,
+    required String value,
+    Color? valueColor,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 9,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.7,
+              color: Color(0xFF9299A8),
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: valueColor ?? const Color(0xFF303746),
             ),
           ),
         ],
@@ -1012,106 +1219,11 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
     );
   }
 
-
- /* Widget _buildCustomerHeader() {
-    final loan = widget.integratedLoanDetailModel;
-
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0xFFE7EAF0),
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: const Color(0xFFEAF0FF),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(
-              Icons.person_outline_rounded,
-              color: Color(0xFF3157D5),
-              size: 28,
-            ),
-          ),
-
-          const SizedBox(width: 14),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment:
-              CrossAxisAlignment.start,
-              children: [
-                Text(
-                  loan.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF172033),
-                  ),
-                ),
-
-                const SizedBox(height: 5),
-
-                Text(
-                  "Customer ID: ${loan.custNo}",
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF697386),
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 9,
-              vertical: 6,
-            ),
-            decoration: BoxDecoration(
-              color: const Color(0xFFEAF8F0),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.verified_rounded,
-                  size: 13,
-                  color: Color(0xFF159957),
-                ),
-                SizedBox(width: 4),
-                Text(
-                  "ACTIVE",
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF159957),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }*/
-
   // ============================================================
   // OUTSTANDING CARD
   // ============================================================
 
-  Widget _buildOutstandingCard() {
+ /* Widget _buildOutstandingCard() {
     final loan = widget.integratedLoanDetailModel;
 
     return Container(
@@ -1287,133 +1399,409 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ],
       ),
     );
-  }
-
-
-/*  Widget _buildOutstandingCard() {
+  }*/
+ /* Widget _buildOutstandingCard() {
     final loan = widget.integratedLoanDetailModel;
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(
-        20,
-        20,
-        20,
-        18,
-      ),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: home1.withValues(alpha: 0.79),
-        borderRadius: BorderRadius.circular(16),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: const Color(0xFFE8EAF0),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.025),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Column(
-        crossAxisAlignment:
-        CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Header
           Row(
-            mainAxisAlignment:
-            MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                "TOTAL OUTSTANDING",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF5E8),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.account_balance_wallet_outlined,
+                  size: 20,
+                  color: Color(0xFFE39A27),
                 ),
               ),
 
+              const SizedBox(width: 11),
+
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Outstanding Balance",
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF171A24),
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      "Remaining balance on this loan",
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF8B92A1),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Due status
               Container(
-                padding:
-                const EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 9,
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white
-                      .withValues(alpha: 0.10),
-                  borderRadius:
-                  BorderRadius.circular(7),
+                  color: const Color(0xFFFFF7E8),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
-                  "DUE",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                  ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.circle,
+                      size: 6,
+                      color: Color(0xFFE39A27),
+                    ),
+                    SizedBox(width: 5),
+                    Text(
+                      "Due",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFFD28717),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
 
-          const SizedBox(height: 8),
+          const SizedBox(height: 22),
 
+          // Amount
           Text(
             "₹ ${formatAmount(totalOutstanding.toStringAsFixed(2))}",
             style: const TextStyle(
-              color: Colors.white,
               fontSize: 32,
               fontWeight: FontWeight.w800,
-              letterSpacing: -0.8,
+              letterSpacing: -1,
+              color: Color(0xFF171A24),
             ),
           ),
 
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
 
-          Text(
-            "Current amount payable on this loan",
+          const Text(
+            "Total outstanding amount",
             style: TextStyle(
-              color: Colors.white
-                  .withValues(alpha: 0.9),
-              fontSize: 12,
+              fontSize: 11,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF8B92A1),
             ),
           ),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
 
+          // Breakdown
           Container(
-            height: 1,
-            color:
-            Colors.white.withValues(alpha: 0.10),
-          ),
-
-          const SizedBox(height: 14),
-
-          Row(
-            children: [
-              Expanded(
-                child: _buildOutstandingMiniItem(
-                  "Principal",
-                  formatAmount(loan.principalAmountBalance.toStringAsFixed(2)),
-                ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 13,
+            ),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFAFAFC),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: const Color(0xFFF0F1F4),
               ),
-
-              _buildVerticalDivider(),
-
-              Expanded(
-                child: _buildOutstandingMiniItem(
-                  "Interest",
-                  formatAmount(loan.interestAmountBalance.toStringAsFixed(2)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildOutstandingMiniItem(
+                    "Principal",
+                    formatAmount(
+                      loan.principalAmountBalance
+                          .toStringAsFixed(2),
+                    ),
+                  ),
                 ),
-              ),
 
-              _buildVerticalDivider(),
+                _buildVerticalDivider(),
 
-              Expanded(
-                child: _buildOutstandingMiniItem(
-                  "Penal",
-                  formatAmount(loan.penalInterestAmountBalance.toStringAsFixed(2)),
+                Expanded(
+                  child: _buildOutstandingMiniItem(
+                    "Interest",
+                    formatAmount(
+                      loan.interestAmountBalance
+                          .toStringAsFixed(2),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+
+                _buildVerticalDivider(),
+
+                Expanded(
+                  child: _buildOutstandingMiniItem(
+                    "Penalty",
+                    formatAmount(
+                      loan.penalInterestAmountBalance
+                          .toStringAsFixed(2),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }*/
+  Widget _buildOutstandingCard() {
+    final loan = widget.integratedLoanDetailModel;
 
-  Widget _buildOutstandingMiniItem( String label, String value, { bool isWarning = false, }) { return Column( mainAxisSize: MainAxisSize.min, children: [ Text( label, style: const TextStyle( fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFF8A93A5), ), ), const SizedBox(height: 5), Text( value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: TextStyle( fontSize: 13, fontWeight: FontWeight.w700, color: isWarning ? const Color(0xFFD48816) : const Color(0xFF30394A), ), ), ], ); }
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFFE7E9EF),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.025),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 13),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF5E8),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(
+                    Icons.account_balance_wallet_outlined,
+                    size: 19,
+                    color: Color(0xFFE39A27),
+                  ),
+                ),
+
+                const SizedBox(width: 10),
+
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Outstanding Balance",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF171A24),
+                        ),
+                      ),
+                      SizedBox(height: 2),
+                      Text(
+                        "Remaining loan balance",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: Color(0xFF8B92A1),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF7E8),
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.circle,
+                        size: 5,
+                        color: Color(0xFFE39A27),
+                      ),
+                      SizedBox(width: 4),
+                      Text(
+                        "Due",
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFD28717),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const Divider(
+            height: 1,
+            thickness: 1,
+            color: Color(0xFFF0F1F4),
+          ),
+
+          // Main amount
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                const Expanded(
+                  child: Text(
+                    "TOTAL OUTSTANDING",
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.7,
+                      color: Color(0xFF9299A8),
+                    ),
+                  ),
+                ),
+
+                Text(
+                  "₹ ${formatAmount(totalOutstanding.toStringAsFixed(2))}",
+                  style: const TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.7,
+                    color: Color(0xFF171A24),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Breakdown
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 11,
+            ),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFAFAFC),
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(16),
+                bottomRight: Radius.circular(16),
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildCompactAmount(
+                    "Principal",
+                    formatAmount(
+                      loan.principalAmountBalance.toStringAsFixed(2),
+                    ),
+                  ),
+                ),
+
+                _buildVerticalDivider(),
+
+                Expanded(
+                  child: _buildCompactAmount(
+                    "Interest",
+                    formatAmount(
+                      loan.interestAmountBalance.toStringAsFixed(2),
+                    ),
+                  ),
+                ),
+
+                _buildVerticalDivider(),
+
+                Expanded(
+                  child: _buildCompactAmount(
+                    "Penalty",
+                    formatAmount(
+                      loan.penalInterestAmountBalance.toStringAsFixed(2),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCompactAmount(
+      String label,
+      String value,
+      ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 9,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF8B92A1),
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          "₹ $value",
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF303746),
+          ),
+        ),
+      ],
+    );
+  }
+
+
+ // Widget _buildOutstandingMiniItem( String label, String value, { bool isWarning = false, }) { return Column( mainAxisSize: MainAxisSize.min, children: [ Text( label, style: const TextStyle( fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFF8A93A5), ), ), const SizedBox(height: 5), Text( value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: TextStyle( fontSize: 13, fontWeight: FontWeight.w700, color: isWarning ? const Color(0xFFD48816) : const Color(0xFF30394A), ), ), ], ); }
 
   Widget _buildVerticalDivider() {
     return Container(
@@ -1429,8 +1817,258 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
   // ============================================================
   // PAYMENT BREAKDOWN
   // ============================================================
-
   Widget _buildPaymentBreakdown() {
+    final loan = widget.integratedLoanDetailModel;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: const Color(0xFFE7E9EF),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.025),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: home1.withValues(alpha: 0.09),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.receipt_long_outlined,
+                  size: 20,
+                  color: home1,
+                ),
+              ),
+
+              const SizedBox(width: 11),
+
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Payment Breakdown",
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF171A24),
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      "Received and remaining amounts",
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Color(0xFF8B92A1),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 17),
+
+          // Column headings
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 13,
+              vertical: 9,
+            ),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF8F9FC),
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: const Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    "COMPONENT",
+                    style: TextStyle(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.7,
+                      color: Color(0xFF9299A8),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    "RECEIVED",
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.7,
+                      color: Color(0xFF9299A8),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    "OUTSTANDING",
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.7,
+                      color: Color(0xFF9299A8),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 4),
+
+          // Principal
+          _buildPaymentRow(
+            title: "Principal",
+            icon: Icons.payments_outlined,
+            received: formatAmount(
+              loan.principalAmountReceived.toString(),
+            ),
+            outstanding: formatAmount(
+              loan.principalAmountBalance.toString(),
+            ),
+          ),
+
+          _buildPaymentDivider(),
+
+          // Interest
+          _buildPaymentRow(
+            title: "Interest",
+            icon: Icons.percent_rounded,
+            received: formatAmount(
+              loan.interestAmountReceived.toString(),
+            ),
+            outstanding: formatAmount(
+              loan.interestAmountBalance.toString(),
+            ),
+          ),
+
+          _buildPaymentDivider(),
+
+          // Penal Interest
+          _buildPaymentRow(
+            title: "Penal Interest",
+            icon: Icons.warning_amber_rounded,
+            received: formatAmount(
+              loan.penalInterestAmountReceived.toString(),
+            ),
+            outstanding: formatAmount(
+              loan.penalInterestAmountBalance.toString(),
+            ),
+            isWarning: true,
+          ),
+        ],
+      ),
+    );
+  }
+  Widget _buildPaymentRow({
+    required String title,
+    required IconData icon,
+    required String received,
+    required String outstanding,
+    bool isWarning = false,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 4,
+        vertical: 11,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 2,
+            child: Row(
+              children: [
+                Icon(
+                  icon,
+                  size: 17,
+                  color: isWarning
+                      ? const Color(0xFFE39A27)
+                      : const Color(0xFF697386),
+                ),
+
+                const SizedBox(width: 8),
+
+                Flexible(
+                  child: Text(
+                    title,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF303746),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          Expanded(
+            child: Text(
+              "₹ $received",
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF4B5565),
+              ),
+            ),
+          ),
+
+          Expanded(
+            child: Text(
+              "₹ $outstanding",
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: isWarning
+                    ? const Color(0xFFD28717)
+                    : const Color(0xFF171A24),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentDivider() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 4),
+      child: Divider(
+        height: 1,
+        thickness: 1,
+        color: Color(0xFFF0F1F4),
+      ),
+    );
+  }
+/*  Widget _buildPaymentBreakdown() {
     final loan = widget.integratedLoanDetailModel;
 
     return Container(
@@ -1541,137 +2179,138 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ],
       ),
     );
-  }
+  }*/
 
-  Widget _buildPaymentGroup({
-    required String title,
-    required IconData icon,
-    required String receivedLabel,
-    required String receivedValue,
-    required String balanceLabel,
-    required String balanceValue,
-    bool isWarning = false,
-  }) {
-    final accentColor = isWarning
-        ? const Color(0xFFE59A23)
-        : const Color(0xFF4169E1);
+  // Widget _buildPaymentGroup({
+  //   required String title,
+  //   required IconData icon,
+  //   required String receivedLabel,
+  //   required String receivedValue,
+  //   required String balanceLabel,
+  //   required String balanceValue,
+  //   bool isWarning = false,
+  // })
+  // {
+  //   final accentColor = isWarning
+  //       ? const Color(0xFFE59A23)
+  //       : const Color(0xFF4169E1);
+  //
+  //   final backgroundColor = isWarning
+  //       ? const Color(0xFFFFF8EC)
+  //       : const Color(0xFFF8F9FC);
+  //
+  //   return Container(
+  //     padding: const EdgeInsets.all(15),
+  //     decoration: BoxDecoration(
+  //       color: backgroundColor,
+  //       borderRadius: BorderRadius.circular(15),
+  //       border: Border.all(
+  //         color: isWarning
+  //             ? const Color(0xFFF7E5C2)
+  //             : const Color(0xFFEEF0F5),
+  //       ),
+  //     ),
+  //     child: Column(
+  //       children: [
+  //         Row(
+  //           children: [
+  //             Container(
+  //               height: 32,
+  //               width: 32,
+  //               decoration: BoxDecoration(
+  //                 color: isWarning
+  //                     ? const Color(0xFFFFEBC7)
+  //                     : const Color(0xFFEAF0FF),
+  //                 borderRadius: BorderRadius.circular(9),
+  //               ),
+  //               child: Icon(
+  //                 icon,
+  //                 size: 17,
+  //                 color: accentColor,
+  //               ),
+  //             ),
+  //             const SizedBox(width: 10),
+  //             Text(
+  //               title,
+  //               style: const TextStyle(
+  //                 fontSize: 13,
+  //                 fontWeight: FontWeight.w700,
+  //                 color: Color(0xFF30394A),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //
+  //         const SizedBox(height: 14),
+  //
+  //         Row(
+  //           children: [
+  //             Expanded(
+  //               child: _buildAmountItem(
+  //                 label: receivedLabel,
+  //                 value: receivedValue,
+  //               ),
+  //             ),
+  //             Container(
+  //               height: 32,
+  //               width: 1,
+  //               color: const Color(0xFFE1E4EA),
+  //             ),
+  //             Expanded(
+  //               child: _buildAmountItem(
+  //                 label: balanceLabel,
+  //                 value: balanceValue,
+  //                 isBalance: true,
+  //                 isWarning: isWarning,
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
-    final backgroundColor = isWarning
-        ? const Color(0xFFFFF8EC)
-        : const Color(0xFFF8F9FC);
-
-    return Container(
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(
-          color: isWarning
-              ? const Color(0xFFF7E5C2)
-              : const Color(0xFFEEF0F5),
-        ),
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Container(
-                height: 32,
-                width: 32,
-                decoration: BoxDecoration(
-                  color: isWarning
-                      ? const Color(0xFFFFEBC7)
-                      : const Color(0xFFEAF0FF),
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                child: Icon(
-                  icon,
-                  size: 17,
-                  color: accentColor,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF30394A),
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 14),
-
-          Row(
-            children: [
-              Expanded(
-                child: _buildAmountItem(
-                  label: receivedLabel,
-                  value: receivedValue,
-                ),
-              ),
-              Container(
-                height: 32,
-                width: 1,
-                color: const Color(0xFFE1E4EA),
-              ),
-              Expanded(
-                child: _buildAmountItem(
-                  label: balanceLabel,
-                  value: balanceValue,
-                  isBalance: true,
-                  isWarning: isWarning,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAmountItem({
-    required String label,
-    required String value,
-    bool isBalance = false,
-    bool isWarning = false,
-  }) {
-    return Padding(
-      padding: EdgeInsets.only(
-        left: isBalance ? 15 : 0,
-        right: isBalance ? 0 : 15,
-      ),
-      child: Column(
-        crossAxisAlignment:
-        isBalance ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF8A93A5),
-            ),
-          ),
-          const SizedBox(height: 5),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: isWarning
-                  ? const Color(0xFFD48816)
-                  : isBalance
-                  ? const Color(0xFF172033)
-                  : const Color(0xFF263247),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget _buildAmountItem({
+  //   required String label,
+  //   required String value,
+  //   bool isBalance = false,
+  //   bool isWarning = false,
+  // }) {
+  //   return Padding(
+  //     padding: EdgeInsets.only(
+  //       left: isBalance ? 15 : 0,
+  //       right: isBalance ? 0 : 15,
+  //     ),
+  //     child: Column(
+  //       crossAxisAlignment:
+  //       isBalance ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+  //       children: [
+  //         Text(
+  //           label,
+  //           style: const TextStyle(
+  //             fontSize: 11,
+  //             fontWeight: FontWeight.w500,
+  //             color: Color(0xFF8A93A5),
+  //           ),
+  //         ),
+  //         const SizedBox(height: 5),
+  //         Text(
+  //           value,
+  //           style: TextStyle(
+  //             fontSize: 15,
+  //             fontWeight: FontWeight.w700,
+  //             color: isWarning
+  //                 ? const Color(0xFFD48816)
+  //                 : isBalance
+  //                 ? const Color(0xFF172033)
+  //                 : const Color(0xFF263247),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
 
 /*  Widget _buildPaymentBreakdown() {
@@ -1829,8 +2468,199 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
   // ============================================================
   // LOAN INFORMATION
   // ============================================================
-
   Widget _buildLoanInformation() {
+    final loan = widget.integratedLoanDetailModel;
+
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: const Color(0xFFE7E9EF),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.025),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+            child: Row(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: home1.withValues(alpha: 0.09),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(
+                    Icons.description_outlined,
+                    size: 20,
+                    color: home1,
+                  ),
+                ),
+
+                const SizedBox(width: 11),
+
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Loan Information",
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF171A24),
+                        ),
+                      ),
+                      SizedBox(height: 2),
+                      Text(
+                        "Details of this loan",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: Color(0xFF8B92A1),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const Divider(
+            height: 1,
+            thickness: 1,
+            color: Color(0xFFF0F1F4),
+          ),
+
+          // Loan Amount
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 15),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "LOAN AMOUNT",
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.7,
+                          color: Color(0xFF9299A8),
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        "Sanctioned amount",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: Color(0xFF8B92A1),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                Text(
+                  "₹ ${formatAmount(loan.loanAmount)}",
+                  style: const TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                    color: Color(0xFF171A24),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Information area
+          Container(
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 15),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFAFAFC),
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(18),
+                bottomRight: Radius.circular(18),
+              ),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildLoanInfoItem(
+                        label: "Loan Number",
+                        value: loan.loanNumber,
+                      ),
+                    ),
+                    const SizedBox(width: 30),
+                    Expanded(
+                      child: _buildLoanInfoItem(
+                        label: "Loan Type",
+                        value: loan.loanType,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildLoanInfoItem(
+                        label: "Loan Date",
+                        value: loan.loanDate,
+                      ),
+                    ),
+                    const SizedBox(width: 30),
+                    Expanded(
+                      child: _buildLoanInfoItem(
+                        label: "Loan Period",
+                        value: loan.loanPeriod,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildLoanInfoItem(
+                        label: "Interest Rate",
+                        value: loan.loanInterest,
+                      ),
+                    ),
+                    const Expanded(
+                      child: SizedBox(),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+/*  Widget _buildLoanInformation() {
     final loan = widget.integratedLoanDetailModel;
 
     return Container(
@@ -1999,8 +2829,8 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ],
       ),
     );
-  }
-
+  }*/
+/*
   Widget _buildLoanInfoItem({
     required IconData icon,
     required String label,
@@ -2055,8 +2885,41 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         ],
       ),
     );
-  }
+  }*/
+  Widget _buildLoanInfoItem({
+    required String label,
+    required String value,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label.toUpperCase(),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 8,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.6,
+            color: Color(0xFF9299A8),
+          ),
+        ),
 
+        const SizedBox(height: 4),
+
+        Text(
+          value,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF303746),
+          ),
+        ),
+      ],
+    );
+  }
 
 /*  Widget _buildLoanInformation() {
     final loan =
@@ -2148,7 +3011,6 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
   // ============================================================
   // PAYMENT METHOD
   // ============================================================
-
   Widget _buildPaymentMethod({
     required IconData icon,
     required String title,
@@ -2157,91 +3019,113 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
     bool isPrimary = false,
     bool isCash = false,
   }) {
+    final Color accentColor = isCash
+        ? const Color(0xFFE18A00)
+        : home1;
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.all(15),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 13,
+          ),
           decoration: BoxDecoration(
             color: isPrimary
-                ? home1.withValues(alpha: 0.3)
+                ? home1.withValues(alpha: 0.045)
                 : Colors.white,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isPrimary
-                  ? home1
-                  : const Color(0xFFE2E6ED),
+                  ? home1.withValues(alpha: 0.55)
+                  : const Color(0xFFE5E8EE),
+              width: isPrimary ? 1.2 : 1,
             ),
           ),
           child: Row(
             children: [
+              // Payment icon
               Container(
-                width: 44,
-                height: 44,
+                width: 42,
+                height: 42,
                 decoration: BoxDecoration(
                   color: isPrimary
-                      ?  home1
-                      .withValues(alpha: 0.12)
+                      ? home1.withValues(alpha: 0.10)
                       : isCash
-                      ? const Color(0xFFFFF4E5)
-                      : const Color(0xFFEAF0FF),
-                  borderRadius:
-                  BorderRadius.circular(11),
+                      ? const Color(0xFFFFF5E8)
+                      : const Color(0xFFF1F4FA),
+                  borderRadius: BorderRadius.circular(11),
                 ),
                 child: Icon(
                   icon,
-                  color: isPrimary
-                      ? Colors.white
-                      : isCash
-                      ? const Color(0xFFE18A00)
-                      : const Color(0xFF3157D5),
-                  size: 23,
+                  size: 21,
+                  color: accentColor,
                 ),
               ),
 
-              const SizedBox(width: 13),
+              const SizedBox(width: 12),
 
+              // Text
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
-                      style: TextStyle(
-                        fontSize: 14,
+                      style: const TextStyle(
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: isPrimary
-                            ? Colors.black
-                            : const Color(0xFF172033),
+                        color: Color(0xFF171A24),
                       ),
                     ),
 
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
 
                     Text(
                       subtitle,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: isPrimary
-                            ? Colors.black.withValues(
-                          alpha: 0.70,
-                        )
-                            : const Color(0xFF7A8496),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF7D8696),
                       ),
                     ),
                   ],
                 ),
               ),
 
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 15,
-                color: isPrimary
-                    ? Colors.white
-                    : const Color(0xFF9AA3B2),
+              const SizedBox(width: 10),
+
+              // Selection indicator
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isPrimary
+                      ? home1
+                      : Colors.transparent,
+                  border: Border.all(
+                    color: isPrimary
+                        ? home1
+                        : const Color(0xFFC9CED8),
+                    width: 1.5,
+                  ),
+                ),
+                child: isPrimary
+                    ? const Icon(
+                  Icons.check_rounded,
+                  size: 14,
+                  color: Colors.white,
+                )
+                    : null,
               ),
             ],
           ),
@@ -2249,6 +3133,106 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
       ),
     );
   }
+  // Widget _buildPaymentMethod({
+  //   required IconData icon,
+  //   required String title,
+  //   required String subtitle,
+  //   required VoidCallback onTap,
+  //   bool isPrimary = false,
+  //   bool isCash = false,
+  // }) {
+  //   return Material(
+  //     color: Colors.transparent,
+  //     child: InkWell(
+  //       onTap: onTap,
+  //       borderRadius: BorderRadius.circular(14),
+  //       child: Container(
+  //         padding: const EdgeInsets.all(15),
+  //         decoration: BoxDecoration(
+  //           color: isPrimary
+  //               ? home1.withValues(alpha: 0.3)
+  //               : Colors.white,
+  //           borderRadius: BorderRadius.circular(14),
+  //           border: Border.all(
+  //             color: isPrimary
+  //                 ? home1
+  //                 : const Color(0xFFE2E6ED),
+  //           ),
+  //         ),
+  //         child: Row(
+  //           children: [
+  //             Container(
+  //               width: 44,
+  //               height: 44,
+  //               decoration: BoxDecoration(
+  //                 color: isPrimary
+  //                     ?  home1
+  //                     .withValues(alpha: 0.12)
+  //                     : isCash
+  //                     ? const Color(0xFFFFF4E5)
+  //                     : const Color(0xFFEAF0FF),
+  //                 borderRadius:
+  //                 BorderRadius.circular(11),
+  //               ),
+  //               child: Icon(
+  //                 icon,
+  //                 color: isPrimary
+  //                     ? Colors.white
+  //                     : isCash
+  //                     ? const Color(0xFFE18A00)
+  //                     : const Color(0xFF3157D5),
+  //                 size: 23,
+  //               ),
+  //             ),
+  //
+  //             const SizedBox(width: 13),
+  //
+  //             Expanded(
+  //               child: Column(
+  //                 crossAxisAlignment:
+  //                 CrossAxisAlignment.start,
+  //                 children: [
+  //                   Text(
+  //                     title,
+  //                     style: TextStyle(
+  //                       fontSize: 14,
+  //                       fontWeight: FontWeight.w700,
+  //                       color: isPrimary
+  //                           ? Colors.black
+  //                           : const Color(0xFF172033),
+  //                     ),
+  //                   ),
+  //
+  //                   const SizedBox(height: 4),
+  //
+  //                   Text(
+  //                     subtitle,
+  //                     style: TextStyle(
+  //                       fontSize: 11,
+  //                       color: isPrimary
+  //                           ? Colors.black.withValues(
+  //                         alpha: 0.70,
+  //                       )
+  //                           : const Color(0xFF7A8496),
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //
+  //             Icon(
+  //               Icons.arrow_forward_ios_rounded,
+  //               size: 15,
+  //               color: isPrimary
+  //                   ? Colors.white
+  //                   : const Color(0xFF9AA3B2),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // LOCATION
@@ -2310,8 +3294,290 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
   // ============================================================
   // AMOUNT SHEET
   // ============================================================
-
   void _showAmountSheet({
+    required String title,
+    required String buttonText,
+    required String method,
+  }) {
+    resetCollectionAmount();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
+          ),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(
+              20,
+              10,
+              20,
+              20,
+            ),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(22),
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Drag handle
+                Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD9DEE7),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+
+                // Header
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF172033),
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          const Text(
+                            "Enter the amount to collect",
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF7A8496),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    InkWell(
+                      onTap: () {
+                        Navigator.pop(sheetContext);
+                      },
+                      borderRadius: BorderRadius.circular(20),
+                      child: const Padding(
+                        padding: EdgeInsets.all(6),
+                        child: Icon(
+                          Icons.close_rounded,
+                          size: 20,
+                          color: Color(0xFF697386),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 24),
+
+                // Amount input
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 18,
+                    horizontal: 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF9FAFC),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: const Color(0xFFE4E7EC),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      const Text(
+                        "AMOUNT TO COLLECT",
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.8,
+                          color: Color(0xFF8A93A3),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      IntrinsicWidth(
+                        child: TextField(
+                          controller: editAmountController,
+                          autofocus: true,
+                          textAlign: TextAlign.center,
+                          keyboardType:
+                          const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          style: const TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF172033),
+                          ),
+                          decoration: const InputDecoration(
+                            prefixText: "₹ ",
+                            prefixStyle: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.w700,
+                              color: home1,
+                            ),
+                            hintText: "0.00",
+                            hintStyle: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFFC5CBD5),
+                            ),
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.zero,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                // Outstanding reference
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 13,
+                    vertical: 11,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF7F8FA),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.account_balance_wallet_outlined,
+                        size: 17,
+                        color: Color(0xFF7A8496),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      const Expanded(
+                        child: Text(
+                          "Outstanding amount",
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF697386),
+                          ),
+                        ),
+                      ),
+
+                      Text(
+                        "₹ ${formatAmount(formattedOutstanding)}",
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF172033),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+
+                // Divider
+                const Divider(
+                  height: 1,
+                  color: Color(0xFFE8EBF0),
+                ),
+
+                const SizedBox(height: 16),
+
+                // Continue button
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      final amount = double.tryParse(
+                        editAmountController.text.trim(),
+                      );
+
+                      if (amount == null || amount <= 0) {
+                        showAlertDialog(
+                          "Please enter a valid collection amount.",
+                          context,
+                        );
+                        return;
+                      }
+
+                      if (amount > totalOutstanding) {
+                        showAlertDialog(
+                          "Collection amount cannot exceed the outstanding amount.",
+                          context,
+                        );
+                        return;
+                      }
+
+                      Navigator.pop(sheetContext);
+
+                      if (method == "QR") {
+                        _processQrPayment();
+                      } else if (method == "Link") {
+                        _processLinkPayment();
+                      } else {
+                        paymentConfirmation(
+                          context,
+                          widget
+                              .ecollectMerchantModelData
+                              .eCollectMerchantName!,
+                          widget
+                              .integratedLoanDetailModel
+                              .loanNumber,
+                          widget
+                              .integratedLoanDetailModel
+                              .custNo,
+                          editAmountController.text,
+                        );
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: home1,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(
+                      buttonText,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+/*  void _showAmountSheet({
     required String title,
     required String buttonText,
     required String method,
@@ -2542,7 +3808,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         );
       },
     );
-  }
+  }*/
 
   // ============================================================
   // PAYMENT REQUEST

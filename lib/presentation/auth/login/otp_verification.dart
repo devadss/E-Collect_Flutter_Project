@@ -415,6 +415,7 @@ class _OtpRequestVerificationPageState
                                     .add(
                                   EventMobOtpResend(
                                     widget.userId,
+                                    widget.mobileNumber
                                   ),
                                 );
 

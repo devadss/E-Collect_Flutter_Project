@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'colors.dart';
+import '../presentation/merchant/pages/payment_link_page.dart';
+import 'colors.dart' hide home1;
 
 void showToast({required String message, required Color color}) {
   Fluttertoast.showToast(
@@ -9,12 +10,108 @@ void showToast({required String message, required Color color}) {
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 1,
       backgroundColor: color,
-      textColor: white,
+      textColor: Colors.white,
       fontSize: 16.0);
 }
 
 
-Future<dynamic> showAlertDialog(String message, BuildContext context) {
+Future<dynamic> showAlertDialog(
+    String message,
+    BuildContext context,
+    ) {
+  return showDialog(
+    context: context,
+    barrierColor: Colors.black.withValues(alpha: 0.45),
+    builder: (dialogContext) {
+      return Dialog(
+        backgroundColor: Colors.white,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(17),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Alert icon
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: home1.withValues(alpha: 0.07),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.info_outline_rounded,
+                  size: 21,
+                  color: home1,
+                ),
+              ),
+
+              const SizedBox(height: 11),
+
+              const Text(
+                "Please note",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: textPrimary,
+                ),
+              ),
+
+              const SizedBox(height: 6),
+
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w500,
+                  color: textSecondary,
+                  height: 1.4,
+                ),
+              ),
+
+              const SizedBox(height: 15),
+
+              SizedBox(
+                width: double.infinity,
+                height: 40,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(dialogContext).pop();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: home1,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    "OK",
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+
+
+/*Future<dynamic> showAlertDialog(String message, BuildContext context) {
   return showDialog(
       context: context,
       builder: (context) {
@@ -31,7 +128,7 @@ Future<dynamic> showAlertDialog(String message, BuildContext context) {
           ],
         );
       });
-}
+}*/
 
 Future<void> showAlert(
     String title, String message, BuildContext context)

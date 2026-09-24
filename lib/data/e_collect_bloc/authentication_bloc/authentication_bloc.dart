@@ -29,7 +29,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     on<EventMobOtpResend>((event, emit) async {
       emit(MobLoginResendOtpLoaderState());
       final AuthenticationModel data =
-          await authenticationRepository.mobOtpResendRepository(event.id);
+          await authenticationRepository.mobOtpResendRepository(event.id, event.mobNum);
       if (data is OtpRequestSuccessModel) {
         emit(MobLoginResendOtpSuccessState(data));
       } else if (data is OtpRequestFailureModel) {
@@ -109,7 +109,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     });
     ///*********************TOKEN_VERIFICATION******************************
     on<TokenVerificationEvent>((event, emit) async {
-      var data = await authenticationRepository.tokenVerificationRepository(event.token);
+      var data = await authenticationRepository.tokenVerificationRepository(event.token, event.mobileNumber);
       if(data is TokenVerificationSuccessModel){
         emit(TokenVerificationSuccessState(data));
       }else if(data is TokenVerificationFailureModel){
@@ -118,7 +118,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     });
     ///*********************TOKEN_REGENERATION******************************
     on<TokenRegenerationEvent>((event, emit) async {
-      var data = await authenticationRepository.tokenRegenerationRepository(event.token, event.refreshToken);
+      var data = await authenticationRepository.tokenRegenerationRepository(event.token, event.refreshToken, event.mobNum);
       if(data is TokenRegenerationSuccessModel){
         emit(TokenRegenerationSuccessState(data));
       }else if(data is TokenRegenerationFailureModel){

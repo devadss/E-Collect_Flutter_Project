@@ -9,13 +9,19 @@ import '../../../../domain/model/e_collect/payment/response/payment_qr_response.
 import '../../../../domain/model/e_collect/payment/response/payment_response_fail.dart';
 import '../../../../domain/model/e_collect/payment/response/payment_response_success.dart';
 class PaymentRepository {
-  final String baseURL = eCollectBaseUrl;
+  String baseUrl = "";
+  //final String baseURL = eCollectBaseUrl;
   final String qrEndpoint = "api/payment/UpiIntent";
   final String linkEndpoint = "api/payment/PaymentLink";
   final String cashEndpoint = "api/payment/Cash_Collection";
   Future<PaymentResponse> qrPaymentApiIntentCall(QrPaymentRequestModel qrPaymentRequestModel, String eCollectToken) async {
-
-    final uri = Uri.parse("$baseURL$qrEndpoint");
+    if(qrPaymentRequestModel.merchantId == 22){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("qrPaymentApiIntentCall requested url = $baseUrl");
+    final uri = Uri.parse("$baseUrl$qrEndpoint");
     final data = await http.post(uri,
 
     body: jsonEncode(qrPaymentRequestModel),
@@ -37,7 +43,13 @@ class PaymentRepository {
   }
 
   Future<PaymentResponse> linkPaymentApiIntentCall(QrPaymentRequestModel qrPaymentRequestModel,String eCollectToken) async {
-    final uri = Uri.parse("$baseURL$linkEndpoint");
+    if(qrPaymentRequestModel.merchantId == 22){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("linkPaymentApiIntentCall requested url = $baseUrl");
+    final uri = Uri.parse("$baseUrl$linkEndpoint");
     final data = await http.post(uri,
 
         body: jsonEncode(qrPaymentRequestModel),
@@ -58,7 +70,13 @@ class PaymentRepository {
   }
 
   Future<PaymentResponse> cashPaymentApiIntentCall(QrPaymentRequestModel qrPaymentRequestModel,String eCollectToken) async {
-    final uri = Uri.parse("$baseURL$cashEndpoint");
+    if(qrPaymentRequestModel.merchantId == 22){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("cashPaymentApiIntentCall requested url = $baseUrl");
+    final uri = Uri.parse("$baseUrl$cashEndpoint");
     final data = await http.post(uri,
 
         body: jsonEncode(qrPaymentRequestModel),

@@ -15,7 +15,8 @@ class EventMobOtpRequest extends AuthenticationEvent{
 ///*********************OTP-RESEND******************************
 class EventMobOtpResend extends AuthenticationEvent{
   final int id;
-  const EventMobOtpResend(this.id);
+  final String mobNum;
+  const EventMobOtpResend(this.id, this.mobNum);
 }
 ///********************OTP-VERIFICATION*******************************
 class EventMobOtpVerification extends AuthenticationEvent{
@@ -42,13 +43,15 @@ class BasicRegistrationEvent extends AuthenticationEvent{
 ///**********************TOKEN_VERIFICATION*****************************
 class TokenVerificationEvent extends AuthenticationEvent{
   final String token;
-  const TokenVerificationEvent(this.token);
+  final String mobileNumber;
+  const TokenVerificationEvent(this.token, this.mobileNumber);
 }
 ///**********************TOKEN_REGENERATION*****************************
 class TokenRegenerationEvent extends AuthenticationEvent{
   final String token;
   final String refreshToken;
-  const TokenRegenerationEvent(this.token, this.refreshToken);
+  final String mobNum;
+  const TokenRegenerationEvent(this.token, this.refreshToken, this.mobNum);
 }
 ///**********************IFSC*****************************
 class IfscBranchEvent extends AuthenticationEvent{

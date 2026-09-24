@@ -31,14 +31,25 @@ class AuthenticationRepository {
   final String _fcmUnregisterEndPoint = "api/device/unregister";
   final String _ifscBranchApiUrl = "https://ifsc.razorpay.com/";
   final Map<String, String> contentType = {"Content-Type": "application/json"};
+  String baseUrl = "";
+
+
 
   ///*********************LOGIN******************************
   Future<void> mobLoginRepository() async {}
 
   ///*********************REQUEST-OTP******************************
   Future<AuthenticationModel> mobOtpRequestRepository(
-      String mobileNumber) async {
-    final Uri uri = Uri.parse("$eCollectBaseUrl$_requestOtpEndPoint");
+      String mobileNumber)
+  async {
+
+    if(mobileNumber == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("requested url = $baseUrl");
+    final Uri uri = Uri.parse("$baseUrl$_requestOtpEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({"mobileNumber": mobileNumber}), headers: contentType);
     print(request.body);
@@ -50,8 +61,14 @@ class AuthenticationRepository {
   }
 
   ///*********************RESEND-OTP******************************
-  Future<AuthenticationModel> mobOtpResendRepository(int id) async {
-    final Uri uri = Uri.parse("$eCollectBaseUrl$_resendOtpEndPoint");
+  Future<AuthenticationModel> mobOtpResendRepository(int id, String mobNumber) async {
+    if(mobNumber == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("requested url = $baseUrl");
+    final Uri uri = Uri.parse("$baseUrl$_resendOtpEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({"userId": id}), headers: contentType);
     print(request.body);
@@ -64,8 +81,15 @@ class AuthenticationRepository {
 
   ///*********************OTP_VERIFICATION******************************
   Future<AuthenticationModel> mobOtpVerificationRepository(
-      String mobileNumber, int id, String otp) async {
-    final Uri uri = Uri.parse("$eCollectBaseUrl$_verifyOtpEndPoint");
+      String mobileNumber, int id, String otp)
+  async {
+    if(mobileNumber == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("requested url = $baseUrl");
+    final Uri uri = Uri.parse("$baseUrl$_verifyOtpEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode(
             {"userId": id, "mobileNumber": mobileNumber, "otp": otp}),
@@ -81,8 +105,15 @@ class AuthenticationRepository {
 
   ///*********************MERCHANT-ONBOARDING******************************
   Future<AuthenticationModel> merchantOnboardingRepository(
-      MerchantRegistrationRequestModel merchantRegistrationRequestModel) async {
-    final uri = Uri.parse("$eCollectBaseUrl$_onBoardingEndPoint");
+      MerchantRegistrationRequestModel merchantRegistrationRequestModel)
+  async {
+    if(merchantRegistrationRequestModel.registeredPhone == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("requested url = $baseUrl");
+    final uri = Uri.parse("$baseUrl$_onBoardingEndPoint");
     final request = await http.post(uri,
         body: jsonEncode(merchantRegistrationRequestModel),
         headers: {"Content-Type": "application/json"});
@@ -102,7 +133,13 @@ class AuthenticationRepository {
   ///*********************BASIC-REGISTRATION******************************
   Future<AuthenticationModel> basicRegistrationRepository(
       BasicUserRegisterModel basicUserRegisterModel) async {
-    final Uri uri = Uri.parse("$eCollectBaseUrl$_basicRegistrationEndPoint");
+    if(basicUserRegisterModel.phone == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("requested url = $baseUrl");
+    final Uri uri = Uri.parse("$baseUrl$_basicRegistrationEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode(basicUserRegisterModel), headers: contentType);
     print(request.body);
@@ -115,8 +152,14 @@ class AuthenticationRepository {
 
   ///*********************TOKEN-VERIFICATION******************************
   Future<AuthenticationModel> tokenVerificationRepository(
-      String tokenValue) async {
-    final Uri uri = Uri.parse("$eCollectBaseUrl$_tokenValidationEndPoint");
+      String tokenValue, String mobileNumber) async {
+    if(mobileNumber == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("TOKEN-VERIFICATION requested url = $baseUrl");
+    final Uri uri = Uri.parse("$baseUrl$_tokenValidationEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({"token": tokenValue}), headers: contentType);
     return request.statusCode == 200
@@ -127,8 +170,15 @@ class AuthenticationRepository {
   }
   ///*********************TOKEN-REGENERATION******************************
   Future<AuthenticationModel> tokenRegenerationRepository(
-      String tokenValue, String refToken) async {
-    final Uri uri = Uri.parse("$eCollectBaseUrl$_tokenRegenerationEndPoint");
+      String tokenValue, String refToken, String mobileNumber) async {
+    if(mobileNumber == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("TOKEN-REGENERATION requested url = $baseUrl");
+
+    final Uri uri = Uri.parse("$baseUrl$_tokenRegenerationEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({"token": tokenValue}), headers: contentType);
     return request.statusCode == 200
@@ -152,7 +202,13 @@ class AuthenticationRepository {
   ///*********************FCM_UNREGISTER******************************
   Future<AuthenticationModel> fcmUnregisterRepository(
       String merchantID, String mobNumber, String fcmToken, String eCollectToken) async {
-    final Uri uri = Uri.parse("$eCollectBaseUrl$_fcmUnregisterEndPoint");
+    if(mobNumber == uatAccountMobileNumber){
+      baseUrl = uatUrl;
+    }else{
+      baseUrl = liveUrl;
+    }
+    print("FCM_UNREGISTER requested url = $baseUrl");
+    final Uri uri = Uri.parse("$baseUrl$_fcmUnregisterEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({
           "customerId": merchantID,
@@ -165,13 +221,7 @@ class AuthenticationRepository {
           'Authorization': "Bearer $eCollectToken",
       "Content-Type": "application/json", });
     print("FcmUnregisterEvent : ${request.body}");
-// print({
-//   "customerId": merchantID,
-//   "mobileNumber": mobNumber,
-//   "deviceType": "Android",
-//   "appVersion": "22.0.1",
-//   "deviceToken": fcmToken
-// });
+
     return request.statusCode == 200
         ? FcmUnregisterSuccess(
         UnregisterDeviceSuccessResponse.fromJson(jsonDecode(request.body)))

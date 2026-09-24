@@ -79,56 +79,144 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
         _rdListingUrl!, widget.eCollectAgentID, widget.eCollectBranchID));
   }
 
+  // Widget _buildSearchField() {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+  //     child: TextField(
+  //       controller: searchController,
+  //       style: const TextStyle(fontSize: 14),
+  //       decoration: InputDecoration(
+  //         hintText: "Search customers...",
+  //         hintStyle: TextStyle(color: Colors.grey.shade500),
+  //
+  //         /// 🔍 Prefix Icon
+  //         prefixIcon: Icon(Icons.search, color: home1.withValues(alpha: 0.5)),
+  //
+  //         /// ❌ Clear Button (modern UX)
+  //         suffixIcon: searchController.text.isNotEmpty
+  //             ? IconButton(
+  //                 icon: const Icon(Icons.close, size: 18),
+  //                 onPressed: () {
+  //                   searchController.clear();
+  //                 },
+  //               )
+  //             : null,
+  //
+  //         filled: true,
+  //         fillColor: Colors.white,
+  //
+  //         contentPadding:
+  //             const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+  //
+  //         border: OutlineInputBorder(
+  //           borderRadius: BorderRadius.circular(16), // pill shape
+  //           borderSide: BorderSide.none,
+  //         ),
+  //
+  //         enabledBorder: OutlineInputBorder(
+  //           borderRadius: BorderRadius.circular(16),
+  //           borderSide: BorderSide(color: Colors.grey.shade300),
+  //         ),
+  //
+  //         focusedBorder: OutlineInputBorder(
+  //           borderRadius: BorderRadius.circular(30),
+  //           borderSide: BorderSide(
+  //             color: home1.withValues(alpha: 0.4),
+  //             width: 1,
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
+
   Widget _buildSearchField() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
       child: TextField(
         controller: searchController,
-        style: const TextStyle(fontSize: 14),
+        style: const TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+          color: Color(0xFF252932),
+        ),
+        cursorColor: home1,
+        textInputAction: TextInputAction.search,
         decoration: InputDecoration(
-          hintText: "Search customers...",
-          hintStyle: TextStyle(color: Colors.grey.shade500),
+          hintText: "Search by customer name or account",
+          hintStyle: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF9AA0AA),
+          ),
 
-          /// 🔍 Prefix Icon
-          prefixIcon: Icon(Icons.search, color: home1.withValues(alpha: 0.5)),
+          prefixIcon: Padding(
+            padding: const EdgeInsets.only(left: 12, right: 8),
+            child: Icon(
+              Icons.search_rounded,
+              size: 19,
+              color: home1.withValues(alpha: 0.65),
+            ),
+          ),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: 44,
+            minHeight: 44,
+          ),
 
-          /// ❌ Clear Button (modern UX)
           suffixIcon: searchController.text.isNotEmpty
-              ? IconButton(
-                  icon: const Icon(Icons.close, size: 18),
-                  onPressed: () {
-                    searchController.clear();
-                  },
-                )
+              ? Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: IconButton(
+              splashRadius: 18,
+              icon: const Icon(
+                Icons.close_rounded,
+                size: 17,
+                color: Color(0xFF737985),
+              ),
+              onPressed: () {
+                searchController.clear();
+                setState(() {});
+              },
+            ),
+          )
               : null,
 
           filled: true,
           fillColor: Colors.white,
 
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 12,
+          ),
 
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16), // pill shape
-            borderSide: BorderSide.none,
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(
+              color: Color(0xFFE5E7EB),
+              width: 1,
+            ),
           ),
 
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(
+              color: Color(0xFFE5E7EB),
+              width: 1,
+            ),
           ),
 
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(
-              color: home1.withValues(alpha: 0.4),
-              width: 1,
+              color: home1.withValues(alpha: 0.45),
+              width: 1.2,
             ),
           ),
         ),
       ),
     );
   }
+
 
   Widget _buildCustomerList(List<Customer> customers) {
     return Expanded(
@@ -161,7 +249,7 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
     );
   }
 
-  Widget _buildCustomerItem(Customer customer) {
+ /* Widget _buildCustomerItem(Customer customer) {
     final accountNumber = customer.depGlobalAccNo;
 
     final initials = customer.custName
@@ -452,7 +540,374 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
         ),
       ),
     );
+  }*/
+
+  Widget _buildCustomerItem(Customer customer) {
+    final accountNumber = customer.depGlobalAccNo;
+
+    final initials = customer.custName
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((e) => e.isNotEmpty)
+        .take(2)
+        .map((e) => e[0].toUpperCase())
+        .join();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: 4,
+      ),
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          splashColor: home1.withValues(alpha: 0.04),
+          highlightColor: home1.withValues(alpha: 0.02),
+
+          // Card tap = customer details
+          onTap: () => _navigateToCustomerDetails(customer),
+
+          child: Ink(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: const Color(0xFFE8E9ED),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(13),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+
+                  // =====================================================
+                  // CUSTOMER HEADER
+                  // =====================================================
+
+                  Row(
+                    children: [
+
+                      // Avatar
+                      Container(
+                        width: 38,
+                        height: 38,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: home1.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                        child: Text(
+                          initials.isNotEmpty ? initials : "?",
+                          style: TextStyle(
+                            color: home1,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(width: 10),
+
+                      // Customer name
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                          children: [
+
+                            Text(
+                              customer.custName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF181A20),
+                              ),
+                            ),
+
+                            const SizedBox(height: 3),
+
+                            const Text(
+                              'Customer account',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF8A909B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      // Active
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEAF8F1),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+
+                            Icon(
+                              Icons.circle,
+                              size: 5,
+                              color: Color(0xFF159957),
+                            ),
+
+                            SizedBox(width: 4),
+
+                            Text(
+                              'Active',
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF159957),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // =====================================================
+                  // ACCOUNT NUMBER
+                  // =====================================================
+
+                  Row(
+                    children: [
+
+                      // Account icon
+                      Container(
+                        width: 29,
+                        height: 29,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF5F6F8),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        alignment: Alignment.center,
+                        child: const Icon(
+                          Icons.account_balance_wallet_outlined,
+                          size: 14,
+                          color: Color(0xFF7D8490),
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                          children: [
+
+                            const Text(
+                              'ACCOUNT NUMBER',
+                              style: TextStyle(
+                                fontSize: 8.5,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.5,
+                                color: Color(0xFF969CA7),
+                              ),
+                            ),
+
+                            const SizedBox(height: 2),
+
+                            Text(
+                              accountNumber,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF3C414A),
+                                letterSpacing: 0.3,
+                                fontFamily: Platform.isIOS
+                                    ? 'Courier'
+                                    : 'monospace',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      // Copy button
+                      Material(
+                        color: const Color(0xFFF5F6F8),
+                        borderRadius: BorderRadius.circular(8),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: () {
+                            Clipboard.setData(
+                              ClipboardData(
+                                text: accountNumber,
+                              ),
+                            );
+
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Account number copied',
+                                ),
+                                duration:
+                                Duration(seconds: 1),
+                              ),
+                            );
+                          },
+                          child: const SizedBox(
+                            width: 30,
+                            height: 30,
+                            child: Icon(
+                              Icons.copy_outlined,
+                              size: 14,
+                              color: Color(0xFF697386),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // =====================================================
+                  // DIVIDER
+                  // =====================================================
+
+                  Container(
+                    height: 1,
+                    color: const Color(0xFFF0F1F3),
+                  ),
+
+                  const SizedBox(height: 9),
+
+                  // =====================================================
+                  // ACCOUNT METADATA
+                  // =====================================================
+
+                  Row(
+                    children: [
+
+                      Expanded(
+                        child: _buildCompactMeta(
+                          "Customer ID",
+                          customer.custId,
+                        ),
+                      ),
+
+                      Container(
+                        width: 1,
+                        height: 22,
+                        color: const Color(0xFFE6E8EC),
+                      ),
+
+                      Expanded(
+                        child: Padding(
+                          padding:
+                          const EdgeInsets.only(left: 12),
+                          child: _buildCompactMeta(
+                            "Account Type",
+                            "Savings",
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // =====================================================
+                  // COLLECT ACTION
+                  // =====================================================
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius:
+                          BorderRadius.circular(9),
+                          onTap: () {
+                            _navigateToCustomerDetails(
+                              customer,
+                            );
+                          },
+                          child: Container(
+                            padding:
+                            const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 7,
+                            ),
+                            decoration: BoxDecoration(
+                              color: home1.withValues(
+                                alpha: 0.07,
+                              ),
+                              borderRadius:
+                              BorderRadius.circular(9),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+
+                                Icon(
+                                  Icons.payments_outlined,
+                                  size: 14,
+                                  color: home1,
+                                ),
+
+                                const SizedBox(width: 6),
+
+                                Text(
+                                  "Collect Payment",
+                                  style: TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: home1,
+                                  ),
+                                ),
+
+                                const SizedBox(width: 5),
+
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 14,
+                                  color: home1,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
+
+
 
 
 
@@ -480,6 +935,41 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
       ),
     );
   }
+
+  Widget _buildCompactMeta(
+      String label,
+      String? value,
+      ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 8.5,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF9A9FA8),
+          ),
+        ),
+
+        const SizedBox(height: 2),
+
+        Text(
+          value?.isNotEmpty == true ? value! : "—",
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF454A53),
+          ),
+        ),
+      ],
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {

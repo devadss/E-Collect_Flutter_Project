@@ -105,6 +105,41 @@ class _LoanListState extends State<LoanList> {
     );
   }
 
+  Widget _buildCompactMeta(
+      String label,
+      String? value,
+      ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 8.5,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF9A9FA8),
+          ),
+        ),
+
+        const SizedBox(height: 2),
+
+        Text(
+          value?.isNotEmpty == true ? value! : "—",
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF454A53),
+          ),
+        ),
+      ],
+    );
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -188,367 +223,361 @@ class _LoanListState extends State<LoanList> {
                 if (state is LoanCustomerListSuccessState) {
                   var data = state.loanCustomerListSuccessModel
                       .loanCustomerListSuccessModel.data;
-                  return Expanded(
-                    child: ListView.builder(
-                        itemCount: data.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return InkWell(
-                              onTap: () {
-                                fetchIntegratedLoanDetails(
-                                    data[index].lnGlobalAccNo.toString());
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 7,
+                  return
+                  Expanded(
+                  child: ListView.builder(
+                    itemCount: data.length,
+                    padding: const EdgeInsets.only(
+                      top: 4,
+                      bottom: 16,
+                    ),
+                    itemBuilder: (BuildContext context, int index) {
+                      final customer = data[index];
+
+                      final String customerName =
+                      customer.custName?.toString().trim().isNotEmpty == true
+                          ? customer.custName.toString().trim()
+                          : "Unknown Customer";
+
+                      final String initial =
+                      customerName.isNotEmpty
+                          ? customerName.substring(0, 1).toUpperCase()
+                          : "?";
+
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 4,
+                        ),
+                        child: Material(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(16),
+                            splashColor: home1.withValues(alpha: 0.04),
+                            highlightColor: home1.withValues(alpha: 0.02),
+
+                            // Card tap = details
+                            onTap: () {
+                              fetchIntegratedLoanDetails(
+                                customer.lnGlobalAccNo.toString(),
+                              );
+                            },
+
+                            child: Container(
+                              padding: const EdgeInsets.all(13),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: const Color(0xFFE8E9ED),
                                 ),
-                                child: Material(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(20),
-                                  child: InkWell(
-                                    borderRadius: BorderRadius.circular(20),
-                                    onTap: () {
-                                      fetchIntegratedLoanDetails(
-                                        data[index].lnGlobalAccNo.toString(),
-                                      );
-                                    },
-                                    splashColor: home1.withValues(alpha: 0.04),
-                                    highlightColor:
-                                        home1.withValues(alpha: 0.02),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(18),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(
-                                          color: const Color(0xFFE9ECF1),
+                              ),
+                              child: Column(
+                                children: [
+
+                                  // =====================================================
+                                  // CUSTOMER ROW
+                                  // =====================================================
+
+                                  Row(
+                                    children: [
+
+                                      // Avatar
+                                      Container(
+                                        width: 38,
+                                        height: 38,
+                                        decoration: BoxDecoration(
+                                          color: home1.withValues(alpha: 0.08),
+                                          borderRadius: BorderRadius.circular(11),
+                                        ),
+                                        alignment: Alignment.center,
+                                        child: customer.custName == null
+                                            ? _buildSkeleton(
+                                          width: 17,
+                                          height: 17,
+                                        )
+                                            : Text(
+                                          initial,
+                                          style: TextStyle(
+                                            color: home1,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w800,
+                                          ),
                                         ),
                                       ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          // ------------------------------------------------------------
-                                          // HEADER
-                                          // ------------------------------------------------------------
-                                          Row(
-                                            children: [
-                                              // Customer avatar
-                                              Container(
-                                                width: 42,
-                                                height: 42,
-                                                decoration: BoxDecoration(
-                                                  color: home1.withValues(
-                                                      alpha: 0.09),
-                                                  shape: BoxShape.circle,
-                                                ),
-                                                child: Center(
-                                                  child: data[index].custName ==
-                                                          null
-                                                      ? _buildSkeleton(
-                                                          width: 20,
-                                                          height: 20,
-                                                        )
-                                                      : Text(
-                                                          (data[index].custName ??
-                                                                  "?")
-                                                              .substring(0, 1)
-                                                              .toUpperCase(),
-                                                          style: TextStyle(
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight.w800,
-                                                            color: home1,
-                                                          ),
-                                                        ),
-                                                ),
+
+                                      const SizedBox(width: 10),
+
+                                      // Customer
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                          children: [
+
+                                            customer.custName == null
+                                                ? _buildSkeleton(
+                                              width: 120,
+                                              height: 14,
+                                            )
+                                                : Text(
+                                              customerName,
+                                              maxLines: 1,
+                                              overflow:
+                                              TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 13.5,
+                                                fontWeight:
+                                                FontWeight.w700,
+                                                color:
+                                                Color(0xFF181A20),
                                               ),
+                                            ),
 
-                                              const SizedBox(width: 11),
+                                            const SizedBox(height: 3),
 
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    data[index].custName == null
-                                                        ? _buildSkeleton(
-                                                            width: 130,
-                                                            height: 16,
-                                                          )
-                                                        : Text(
-                                                            data[index]
-                                                                    .custName ??
-                                                                "",
-                                                            maxLines: 1,
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 15,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700,
-                                                              color: Color(
-                                                                  0xFF151922),
-                                                            ),
-                                                          ),
-                                                    const SizedBox(height: 4),
-                                                    Text(
-                                                      data[index].schName ?? "",
-                                                      maxLines: 1,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      style: const TextStyle(
-                                                        fontSize: 11,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            Color(0xFF8A91A0),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
+                                            Text(
+                                              customer.schName ?? "Loan",
+                                              maxLines: 1,
+                                              overflow:
+                                              TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w500,
+                                                color: Color(0xFF8A909B),
                                               ),
-
-                                              // Status
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                  horizontal: 9,
-                                                  vertical: 5,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color:
-                                                      const Color(0xFFEAF8F1),
-                                                  borderRadius:
-                                                      BorderRadius.circular(20),
-                                                ),
-                                                child: const Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.circle,
-                                                      size: 6,
-                                                      color: Color(0xFF159957),
-                                                    ),
-                                                    SizedBox(width: 5),
-                                                    Text(
-                                                      "Active",
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                        color:
-                                                            Color(0xFF159957),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-
-                                          const SizedBox(height: 22),
-
-                                          // ------------------------------------------------------------
-                                          // ACCOUNT / BALANCE HERO
-                                          // ------------------------------------------------------------
-                                          Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.end,
-                                            children: [
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    const Text(
-                                                      "Loan Account",
-                                                      style: TextStyle(
-                                                        fontSize: 11,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        color:
-                                                            Color(0xFF8A91A0),
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 6),
-                                                    Text(
-                                                      data[index]
-                                                              .lnGlobalAccNo ??
-                                                          "—",
-                                                      style: const TextStyle(
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                        letterSpacing: 0.2,
-                                                        color:
-                                                            Color(0xFF171A21),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-
-                                              // Arrow
-                                              Container(
-                                                width: 34,
-                                                height: 34,
-                                                decoration: BoxDecoration(
-                                                  color:
-                                                      const Color(0xFFF5F6F8),
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                ),
-                                                child: const Icon(
-                                                  Icons
-                                                      .arrow_forward_ios_rounded,
-                                                  size: 13,
-                                                  color: Color(0xFF687080),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-
-                                          const SizedBox(height: 18),
-
-                                          // ------------------------------------------------------------
-                                          // ACCOUNT METADATA
-                                          // ------------------------------------------------------------
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: _buildFintechInfo(
-                                                  label: "Customer ID",
-                                                  value: data[index].custId,
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: _buildFintechInfo(
-                                                  label: "Scheme",
-                                                  value: data[index].schCode,
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: _buildFintechInfo(
-                                                  label: "Type",
-                                                  value: "Loan",
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-
-                                          const SizedBox(height: 18),
-
-                                          // ------------------------------------------------------------
-                                          // ACTIONS
-                                          // ------------------------------------------------------------
-                                          Row(
-                                            children: [
-                                              // Details
-                                              Expanded(
-                                                child: SizedBox(
-                                                  height: 44,
-                                                  child: OutlinedButton(
-                                                    onPressed: () {
-                                                      fetchIntegratedLoanDetails(
-                                                        data[index]
-                                                            .lnGlobalAccNo
-                                                            .toString(),
-                                                      );
-                                                    },
-                                                    style: OutlinedButton
-                                                        .styleFrom(
-                                                      foregroundColor:
-                                                          const Color(
-                                                              0xFF424956),
-                                                      side: const BorderSide(
-                                                        color:
-                                                            Color(0xFFE1E4E9),
-                                                      ),
-                                                      shape:
-                                                          RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(12),
-                                                      ),
-                                                    ),
-                                                    child: const Text(
-                                                      "Details",
-                                                      style: TextStyle(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-
-                                              const SizedBox(width: 10),
-
-                                              // Primary action
-                                              Expanded(
-                                                flex: 2,
-                                                child: SizedBox(
-                                                  height: 44,
-                                                  child: FilledButton(
-                                                    onPressed: () {
-                                                      fetchIntegratedLoanDetails(
-                                                        data[index]
-                                                            .lnGlobalAccNo
-                                                            .toString(),
-                                                      );
-                                                    },
-                                                    style:
-                                                        FilledButton.styleFrom(
-                                                      backgroundColor: home1,
-                                                      foregroundColor:
-                                                          Colors.white,
-                                                      elevation: 0,
-                                                      shape:
-                                                          RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(12),
-                                                      ),
-                                                    ),
-                                                    child: const Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Icon(
-                                                          Icons
-                                                              .payments_outlined,
-                                                          size: 17,
-                                                        ),
-                                                        SizedBox(width: 7),
-                                                        Text(
-                                                          "Collect Payment",
-                                                          style: TextStyle(
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                    ),
+
+                                      const SizedBox(width: 8),
+
+                                      // Active
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xFFEAF8F1),
+                                          borderRadius:
+                                          BorderRadius.circular(20),
+                                        ),
+                                        child: const Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+
+                                            Icon(
+                                              Icons.circle,
+                                              size: 5,
+                                              color: Color(0xFF159957),
+                                            ),
+
+                                            SizedBox(width: 4),
+
+                                            Text(
+                                              "Active",
+                                              style: TextStyle(
+                                                fontSize: 9,
+                                                fontWeight: FontWeight.w700,
+                                                color: Color(0xFF159957),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 10),
+
+                                  // =====================================================
+                                  // LOAN ACCOUNT
+                                  // =====================================================
+
+                                  Row(
+                                    children: [
+
+                                      const Icon(
+                                        Icons.account_balance_outlined,
+                                        size: 14,
+                                        color: Color(0xFF858B96),
+                                      ),
+
+                                      const SizedBox(width: 6),
+
+                                      const Text(
+                                        "Loan A/C",
+                                        style: TextStyle(
+                                          fontSize: 9.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xFF9298A3),
+                                        ),
+                                      ),
+
+                                      const SizedBox(width: 7),
+
+                                      Expanded(
+                                        child: Text(
+                                          customer.lnGlobalAccNo ?? "—",
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0xFF3C414A),
+                                            letterSpacing: 0.1,
+                                          ),
+                                        ),
+                                      ),
+
+                                      const Icon(
+                                        Icons.arrow_forward_ios_rounded,
+                                        size: 10,
+                                        color: Color(0xFFA0A5AE),
+                                      ),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 10),
+
+                                  // =====================================================
+                                  // METADATA
+                                  // =====================================================
+
+                                  Container(
+                                    height: 1,
+                                    color: const Color(0xFFF0F1F3),
+                                  ),
+
+                                  const SizedBox(height: 9),
+
+                                  Row(
+                                    children: [
+
+                                      // Customer ID
+                                      Expanded(
+                                        child: _buildCompactMeta(
+                                          "Customer ID",
+                                          customer.custId,
+                                        ),
+                                      ),
+
+                                      Container(
+                                        width: 1,
+                                        height: 22,
+                                        color: const Color(0xFFE6E8EC),
+                                      ),
+
+                                      // Scheme
+                                      Expanded(
+                                        child: Padding(
+                                          padding:
+                                          const EdgeInsets.only(left: 12),
+                                          child: _buildCompactMeta(
+                                            "Scheme",
+                                            customer.schCode,
+                                          ),
+                                        ),
+                                      ),
+
+                                      Container(
+                                        width: 1,
+                                        height: 22,
+                                        color: const Color(0xFFE6E8EC),
+                                      ),
+
+                                      // Type
+                                      Expanded(
+                                        child: Padding(
+                                          padding:
+                                          const EdgeInsets.only(left: 12),
+                                          child: _buildCompactMeta(
+                                            "Type",
+                                            "Loan",
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 10),
+
+
+// =====================================================
+// COLLECT ACTION
+// =====================================================
+
+                          Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                          Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                          borderRadius: BorderRadius.circular(9),
+                          onTap: () {
+                            fetchIntegratedLoanDetails(
+                              customer.lnGlobalAccNo.toString(),
+                            );
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 7,
+                            ),
+                            decoration: BoxDecoration(
+                              color: home1.withValues(alpha: 0.07),
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.payments_outlined,
+                                  size: 14,
+                                  color: home1,
+                                ),
+
+                                const SizedBox(width: 6),
+
+                                Text(
+                                  "Collect Payment",
+                                  style: TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: home1,
                                   ),
                                 ),
-                              ));
-                        }),
+
+                                const SizedBox(width: 5),
+
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 14,
+                                  color: home1,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      ],
+                      ),
+
+
+                      ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                   );
+
+
                 }
                 else if (state is LoanCustomerListFilteredState) {
                   final data =
@@ -556,365 +585,356 @@ class _LoanListState extends State<LoanList> {
 
                   return Expanded(
                     child: ListView.builder(
-                        itemCount: data.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return InkWell(
+                      itemCount: data.length,
+                      padding: const EdgeInsets.only(
+                        top: 4,
+                        bottom: 16,
+                      ),
+                      itemBuilder: (BuildContext context, int index) {
+                        final customer = data[index];
+
+                        final String customerName =
+                        customer.custName?.toString().trim().isNotEmpty == true
+                            ? customer.custName.toString().trim()
+                            : "Unknown Customer";
+
+                        final String initial =
+                        customerName.isNotEmpty
+                            ? customerName.substring(0, 1).toUpperCase()
+                            : "?";
+
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 4,
+                          ),
+                          child: Material(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(16),
+                              splashColor: home1.withValues(alpha: 0.04),
+                              highlightColor: home1.withValues(alpha: 0.02),
+
+                              // Card tap = details
                               onTap: () {
                                 fetchIntegratedLoanDetails(
-                                    data[index].lnGlobalAccNo.toString());
+                                  customer.lnGlobalAccNo.toString(),
+                                );
                               },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 7,
-                                ),
-                                child: Material(
+
+                              child: Container(
+                                padding: const EdgeInsets.all(13),
+                                decoration: BoxDecoration(
                                   color: Colors.white,
-                                  borderRadius: BorderRadius.circular(20),
-                                  child: InkWell(
-                                    borderRadius: BorderRadius.circular(20),
-                                    onTap: () {
-                                      fetchIntegratedLoanDetails(
-                                        data[index].lnGlobalAccNo.toString(),
-                                      );
-                                    },
-                                    splashColor: home1.withValues(alpha: 0.04),
-                                    highlightColor:
-                                    home1.withValues(alpha: 0.02),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(18),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(
-                                          color: const Color(0xFFE9ECF1),
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(
+                                    color: const Color(0xFFE8E9ED),
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+
+                                    // =====================================================
+                                    // CUSTOMER ROW
+                                    // =====================================================
+
+                                    Row(
+                                      children: [
+
+                                        // Avatar
+                                        Container(
+                                          width: 38,
+                                          height: 38,
+                                          decoration: BoxDecoration(
+                                            color: home1.withValues(alpha: 0.08),
+                                            borderRadius: BorderRadius.circular(11),
+                                          ),
+                                          alignment: Alignment.center,
+                                          child: customer.custName == null
+                                              ? _buildSkeleton(
+                                            width: 17,
+                                            height: 17,
+                                          )
+                                              : Text(
+                                            initial,
+                                            style: TextStyle(
+                                              color: home1,
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
                                         ),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          // ------------------------------------------------------------
-                                          // HEADER
-                                          // ------------------------------------------------------------
-                                          Row(
+
+                                        const SizedBox(width: 10),
+
+                                        // Customer
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                             children: [
-                                              // Customer avatar
-                                              Container(
-                                                width: 42,
-                                                height: 42,
-                                                decoration: BoxDecoration(
-                                                  color: home1.withValues(
-                                                      alpha: 0.09),
-                                                  shape: BoxShape.circle,
+
+                                              customer.custName == null
+                                                  ? _buildSkeleton(
+                                                width: 120,
+                                                height: 14,
+                                              )
+                                                  : Text(
+                                                customerName,
+                                                maxLines: 1,
+                                                overflow:
+                                                TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  fontSize: 13.5,
+                                                  fontWeight:
+                                                  FontWeight.w700,
+                                                  color:
+                                                  Color(0xFF181A20),
                                                 ),
-                                                child: Center(
-                                                  child: data[index].custName ==
-                                                      null
-                                                      ? _buildSkeleton(
-                                                    width: 20,
-                                                    height: 20,
-                                                  )
-                                                      : Text(
-                                                    (data[index].custName ??
-                                                        "?")
-                                                        .substring(0, 1)
-                                                        .toUpperCase(),
+                                              ),
+
+                                              const SizedBox(height: 3),
+
+                                              Text(
+                                                customer.schName ?? "Loan",
+                                                maxLines: 1,
+                                                overflow:
+                                                TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Color(0xFF8A909B),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+
+                                        const SizedBox(width: 8),
+
+                                        // Active
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 7,
+                                            vertical: 4,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFEAF8F1),
+                                            borderRadius:
+                                            BorderRadius.circular(20),
+                                          ),
+                                          child: const Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+
+                                              Icon(
+                                                Icons.circle,
+                                                size: 5,
+                                                color: Color(0xFF159957),
+                                              ),
+
+                                              SizedBox(width: 4),
+
+                                              Text(
+                                                "Active",
+                                                style: TextStyle(
+                                                  fontSize: 9,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Color(0xFF159957),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+
+                                    const SizedBox(height: 10),
+
+                                    // =====================================================
+                                    // LOAN ACCOUNT
+                                    // =====================================================
+
+                                    Row(
+                                      children: [
+
+                                        const Icon(
+                                          Icons.account_balance_outlined,
+                                          size: 14,
+                                          color: Color(0xFF858B96),
+                                        ),
+
+                                        const SizedBox(width: 6),
+
+                                        const Text(
+                                          "Loan A/C",
+                                          style: TextStyle(
+                                            fontSize: 9.5,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xFF9298A3),
+                                          ),
+                                        ),
+
+                                        const SizedBox(width: 7),
+
+                                        Expanded(
+                                          child: Text(
+                                            customer.lnGlobalAccNo ?? "—",
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w700,
+                                              color: Color(0xFF3C414A),
+                                              letterSpacing: 0.1,
+                                            ),
+                                          ),
+                                        ),
+
+                                        const Icon(
+                                          Icons.arrow_forward_ios_rounded,
+                                          size: 10,
+                                          color: Color(0xFFA0A5AE),
+                                        ),
+                                      ],
+                                    ),
+
+                                    const SizedBox(height: 10),
+
+                                    // =====================================================
+                                    // METADATA
+                                    // =====================================================
+
+                                    Container(
+                                      height: 1,
+                                      color: const Color(0xFFF0F1F3),
+                                    ),
+
+                                    const SizedBox(height: 9),
+
+                                    Row(
+                                      children: [
+
+                                        // Customer ID
+                                        Expanded(
+                                          child: _buildCompactMeta(
+                                            "Customer ID",
+                                            customer.custId,
+                                          ),
+                                        ),
+
+                                        Container(
+                                          width: 1,
+                                          height: 22,
+                                          color: const Color(0xFFE6E8EC),
+                                        ),
+
+                                        // Scheme
+                                        Expanded(
+                                          child: Padding(
+                                            padding:
+                                            const EdgeInsets.only(left: 12),
+                                            child: _buildCompactMeta(
+                                              "Scheme",
+                                              customer.schCode,
+                                            ),
+                                          ),
+                                        ),
+
+                                        Container(
+                                          width: 1,
+                                          height: 22,
+                                          color: const Color(0xFFE6E8EC),
+                                        ),
+
+                                        // Type
+                                        Expanded(
+                                          child: Padding(
+                                            padding:
+                                            const EdgeInsets.only(left: 12),
+                                            child: _buildCompactMeta(
+                                              "Type",
+                                              "Loan",
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+
+                                    const SizedBox(height: 10),
+
+
+// =====================================================
+// COLLECT ACTION
+// =====================================================
+
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        Material(
+                                          color: Colors.transparent,
+                                          child: InkWell(
+                                            borderRadius: BorderRadius.circular(9),
+                                            onTap: () {
+                                              fetchIntegratedLoanDetails(
+                                                customer.lnGlobalAccNo.toString(),
+                                              );
+                                            },
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(
+                                                horizontal: 10,
+                                                vertical: 7,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: home1.withValues(alpha: 0.07),
+                                                borderRadius: BorderRadius.circular(9),
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(
+                                                    Icons.payments_outlined,
+                                                    size: 14,
+                                                    color: home1,
+                                                  ),
+
+                                                  const SizedBox(width: 6),
+
+                                                  Text(
+                                                    "Collect Payment",
                                                     style: TextStyle(
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                      FontWeight.w800,
+                                                      fontSize: 10.5,
+                                                      fontWeight: FontWeight.w700,
                                                       color: home1,
                                                     ),
                                                   ),
-                                                ),
-                                              ),
 
-                                              const SizedBox(width: 11),
+                                                  const SizedBox(width: 5),
 
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                                  children: [
-                                                    data[index].custName == null
-                                                        ? _buildSkeleton(
-                                                      width: 130,
-                                                      height: 16,
-                                                    )
-                                                        : Text(
-                                                      data[index]
-                                                          .custName ??
-                                                          "",
-                                                      maxLines: 1,
-                                                      overflow:
-                                                      TextOverflow
-                                                          .ellipsis,
-                                                      style:
-                                                      const TextStyle(
-                                                        fontSize: 15,
-                                                        fontWeight:
-                                                        FontWeight
-                                                            .w700,
-                                                        color: Color(
-                                                            0xFF151922),
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 4),
-                                                    Text(
-                                                      data[index].schName ?? "",
-                                                      maxLines: 1,
-                                                      overflow:
-                                                      TextOverflow.ellipsis,
-                                                      style: const TextStyle(
-                                                        fontSize: 11,
-                                                        fontWeight:
-                                                        FontWeight.w500,
-                                                        color:
-                                                        Color(0xFF8A91A0),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-
-                                              // Status
-                                              Container(
-                                                padding:
-                                                const EdgeInsets.symmetric(
-                                                  horizontal: 9,
-                                                  vertical: 5,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color:
-                                                  const Color(0xFFEAF8F1),
-                                                  borderRadius:
-                                                  BorderRadius.circular(20),
-                                                ),
-                                                child: const Row(
-                                                  mainAxisSize:
-                                                  MainAxisSize.min,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.circle,
-                                                      size: 6,
-                                                      color: Color(0xFF159957),
-                                                    ),
-                                                    SizedBox(width: 5),
-                                                    Text(
-                                                      "Active",
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                        FontWeight.w700,
-                                                        color:
-                                                        Color(0xFF159957),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-
-                                          const SizedBox(height: 22),
-
-                                          // ------------------------------------------------------------
-                                          // ACCOUNT / BALANCE HERO
-                                          // ------------------------------------------------------------
-                                          Row(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                            children: [
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                                  children: [
-                                                    const Text(
-                                                      "Loan Account",
-                                                      style: TextStyle(
-                                                        fontSize: 11,
-                                                        fontWeight:
-                                                        FontWeight.w600,
-                                                        color:
-                                                        Color(0xFF8A91A0),
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 6),
-                                                    Text(
-                                                      data[index]
-                                                          .lnGlobalAccNo ??
-                                                          "—",
-                                                      style: const TextStyle(
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                        FontWeight.w700,
-                                                        letterSpacing: 0.2,
-                                                        color:
-                                                        Color(0xFF171A21),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-
-                                              // Arrow
-                                              Container(
-                                                width: 34,
-                                                height: 34,
-                                                decoration: BoxDecoration(
-                                                  color:
-                                                  const Color(0xFFF5F6F8),
-                                                  borderRadius:
-                                                  BorderRadius.circular(10),
-                                                ),
-                                                child: const Icon(
-                                                  Icons
-                                                      .arrow_forward_ios_rounded,
-                                                  size: 13,
-                                                  color: Color(0xFF687080),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-
-                                          const SizedBox(height: 18),
-
-                                          // ------------------------------------------------------------
-                                          // ACCOUNT METADATA
-                                          // ------------------------------------------------------------
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: _buildFintechInfo(
-                                                  label: "Customer ID",
-                                                  value: data[index].custId,
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: _buildFintechInfo(
-                                                  label: "Scheme",
-                                                  value: data[index].schCode,
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: _buildFintechInfo(
-                                                  label: "Type",
-                                                  value: "Loan",
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-
-                                          const SizedBox(height: 18),
-
-                                          // ------------------------------------------------------------
-                                          // ACTIONS
-                                          // ------------------------------------------------------------
-                                          Row(
-                                            children: [
-                                              // Details
-                                              Expanded(
-                                                child: SizedBox(
-                                                  height: 44,
-                                                  child: OutlinedButton(
-                                                    onPressed: () {
-                                                      fetchIntegratedLoanDetails(
-                                                        data[index]
-                                                            .lnGlobalAccNo
-                                                            .toString(),
-                                                      );
-                                                    },
-                                                    style: OutlinedButton
-                                                        .styleFrom(
-                                                      foregroundColor:
-                                                      const Color(
-                                                          0xFF424956),
-                                                      side: const BorderSide(
-                                                        color:
-                                                        Color(0xFFE1E4E9),
-                                                      ),
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        BorderRadius
-                                                            .circular(12),
-                                                      ),
-                                                    ),
-                                                    child: const Text(
-                                                      "Details",
-                                                      style: TextStyle(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                        FontWeight.w700,
-                                                      ),
-                                                    ),
+                                                  Icon(
+                                                    Icons.arrow_forward_rounded,
+                                                    size: 14,
+                                                    color: home1,
                                                   ),
-                                                ),
+                                                ],
                                               ),
-
-                                              const SizedBox(width: 10),
-
-                                              // Primary action
-                                              Expanded(
-                                                flex: 2,
-                                                child: SizedBox(
-                                                  height: 44,
-                                                  child: FilledButton(
-                                                    onPressed: () {
-                                                      fetchIntegratedLoanDetails(
-                                                        data[index]
-                                                            .lnGlobalAccNo
-                                                            .toString(),
-                                                      );
-                                                    },
-                                                    style:
-                                                    FilledButton.styleFrom(
-                                                      backgroundColor: home1,
-                                                      foregroundColor:
-                                                      Colors.white,
-                                                      elevation: 0,
-                                                      shape:
-                                                      RoundedRectangleBorder(
-                                                        borderRadius:
-                                                        BorderRadius
-                                                            .circular(12),
-                                                      ),
-                                                    ),
-                                                    child: const Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .center,
-                                                      children: [
-                                                        Icon(
-                                                          Icons
-                                                              .payments_outlined,
-                                                          size: 17,
-                                                        ),
-                                                        SizedBox(width: 7),
-                                                        Text(
-                                                          "Collect Payment",
-                                                          style: TextStyle(
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                            FontWeight.w700,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
+                                            ),
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
-                                  ),
+
+
+                                  ],
                                 ),
-                              ));
-                        }),
-                  );
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );;
                 }
                 else if (state is LoanCustomerListFailState) {
                   return Text("Error fetching data");

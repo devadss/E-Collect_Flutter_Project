@@ -147,6 +147,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
       return matchesName && matchesPaymentMode;
     }).toList();
   }
+
   void _openFilterSheet() {
     showModalBottomSheet(
       context: context,
@@ -157,93 +158,87 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
         return StatefulBuilder(
           builder: (context, setSheetState) {
             return Container(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.of(context).size.height * 0.88,
-              ),
+              height: MediaQuery.of(context).size.height * 0.86,
               decoration: const BoxDecoration(
-                color: Color(0xFFF7F8FA),
+                color: Color(0xFFF8F9FB),
                 borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(18),
+                  top: Radius.circular(28),
                 ),
               ),
               child: Column(
                 children: [
-                  // ======================================================
+                  // ============================================================
                   // HEADER
-                  // ======================================================
+                  // ============================================================
 
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(18),
-                      ),
-                      border: Border(
-                        bottom: BorderSide(
-                          color: Color(0xFFE5E8EC),
-                        ),
-                      ),
-                    ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
                     child: Column(
                       children: [
-                        // Drag handle
+                        // Handle
                         Container(
-                          width: 34,
-                          height: 3,
+                          width: 38,
+                          height: 4,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFD1D5DB),
-                            borderRadius: BorderRadius.circular(10),
+                            color: const Color(0xFFD8DCE2),
+                            borderRadius: BorderRadius.circular(20),
                           ),
                         ),
 
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 22),
 
                         Row(
                           children: [
                             Container(
-                              width: 38,
-                              height: 38,
+                              width: 46,
+                              height: 46,
                               decoration: BoxDecoration(
-                                color: home1.withValues(alpha: 0.08),
-                                borderRadius: BorderRadius.circular(8),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    home1.withValues(alpha: 0.16),
+                                    home1.withValues(alpha: 0.06),
+                                  ],
+                                ),
+                                borderRadius: BorderRadius.circular(15),
                               ),
                               child: Icon(
-                                Icons.filter_alt_outlined,
+                                Icons.tune_rounded,
                                 color: home1,
-                                size: 19,
+                                size: 22,
                               ),
                             ),
 
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 13),
 
                             const Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "Transaction Filters",
+                                    "Filter transactions",
                                     style: TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xFF17202A),
+                                      color: Color(0xFF111827),
+                                      letterSpacing: -0.3,
                                     ),
                                   ),
-                                  SizedBox(height: 2),
+                                  SizedBox(height: 3),
                                   Text(
-                                    "Narrow down your transaction records",
+                                    "Refine your transaction history",
                                     style: TextStyle(
-                                      fontSize: 10,
-                                      color: Color(0xFF7A8491),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                      color: Color(0xFF7B8491),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
 
-                            // Reset
-                            InkWell(
-                              borderRadius: BorderRadius.circular(7),
+                            GestureDetector(
                               onTap: () {
                                 setSheetState(() {
                                   selectedValue = "This Week";
@@ -267,22 +262,22 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                               },
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 9,
-                                  vertical: 7,
+                                  horizontal: 12,
+                                  vertical: 8,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFF3F4F6),
-                                  borderRadius: BorderRadius.circular(7),
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: const Color(0xFFE1E5E9),
+                                    color: const Color(0xFFE6E9EE),
                                   ),
                                 ),
                                 child: const Text(
                                   "Reset",
                                   style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 11,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF5F6873),
+                                    color: Color(0xFF5E6672),
                                   ),
                                 ),
                               ),
@@ -293,43 +288,43 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                     ),
                   ),
 
-                  // ======================================================
-                  // FILTER CONTENT
-                  // ======================================================
+                  // ============================================================
+                  // CONTENT
+                  // ============================================================
 
                   Expanded(
                     child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
                       padding: const EdgeInsets.fromLTRB(
-                        16,
-                        16,
-                        16,
                         20,
+                        2,
+                        20,
+                        24,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // ==================================================
+                          // ======================================================
                           // DATE RANGE
-                          // ==================================================
+                          // ======================================================
 
-                          _filterSectionTitle(
+                          _modernFilterTitle(
                             title: "Date range",
-                            subtitle: "Select the transaction period",
-                            icon: Icons.date_range_outlined,
+                            subtitle: "When did the transaction happen?",
                           ),
 
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
 
                           Wrap(
-                            spacing: 7,
-                            runSpacing: 7,
+                            spacing: 8,
+                            runSpacing: 8,
                             children: filterItems.map((item) {
-                              final bool isSelected =
+                              final bool selected =
                                   selectedValue == item;
 
-                              return _filterOption(
+                              return _modernFilterChip(
                                 label: item,
-                                selected: isSelected,
+                                selected: selected,
                                 onTap: () {
                                   setSheetState(() {
                                     selectedValue = item;
@@ -340,21 +335,17 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                             }).toList(),
                           ),
 
-                          const SizedBox(height: 7),
+                          const SizedBox(height: 10),
 
                           // Custom range
-                          _filterOption(
-                            label: "Custom Range",
-                            selected: selectedValue == "Custom Range",
-                            icon: Icons.calendar_month_outlined,
+                          GestureDetector(
                             onTap: () async {
                               final now = DateTime.now();
 
                               final picked =
                               await showDateRangePicker(
                                 context: sheetContext,
-                                firstDate:
-                                DateTime(now.year - 2),
+                                firstDate: DateTime(now.year - 2),
                                 lastDate: now,
                                 initialDateRange:
                                 customRange ??
@@ -367,8 +358,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                                     data: Theme.of(context).copyWith(
                                       colorScheme:
                                       ColorScheme.light(
-                                        primary:
-                                        home1,
+                                        primary: home1,
                                       ),
                                     ),
                                     child: child!,
@@ -398,78 +388,128 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                                 );
                               });
                             },
-                          ),
-
-                          if (selectedValue == "Custom Range" &&
-                              customRange != null) ...[
-                            const SizedBox(height: 9),
-
-                            Container(
+                            child: Container(
                               width: double.infinity,
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 10,
+                                horizontal: 15,
+                                vertical: 14,
                               ),
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius:
-                                BorderRadius.circular(8),
+                                BorderRadius.circular(15),
                                 border: Border.all(
-                                  color: home1.withValues(
-                                    alpha: 0.25,
-                                  ),
+                                  color: selectedValue ==
+                                      "Custom Range"
+                                      ? home1.withValues(alpha: 0.45)
+                                      : const Color(0xFFE5E8ED),
+                                  width: selectedValue ==
+                                      "Custom Range"
+                                      ? 1.3
+                                      : 1,
                                 ),
                               ),
                               child: Row(
                                 children: [
-                                  Icon(
-                                    Icons.event_outlined,
-                                    color: home1,
-                                    size: 17,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      "${_formatDate(customRange!.start)}"
-                                          "  —  "
-                                          "${_formatDate(customRange!.end)}",
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight:
-                                        FontWeight.w600,
-                                        color: home1,
-                                      ),
+                                  Container(
+                                    width: 36,
+                                    height: 36,
+                                    decoration: BoxDecoration(
+                                      color:
+                                      home1.withValues(alpha: 0.09),
+                                      borderRadius:
+                                      BorderRadius.circular(11),
                                     ),
+                                    child: Icon(
+                                      Icons.calendar_today_rounded,
+                                      size: 17,
+                                      color: home1,
+                                    ),
+                                  ),
+
+                                  const SizedBox(width: 12),
+
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          selectedValue ==
+                                              "Custom Range"
+                                              ? "Custom range"
+                                              : "Choose custom dates",
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight:
+                                            FontWeight.w600,
+                                            color:
+                                            Color(0xFF202733),
+                                          ),
+                                        ),
+
+                                        if (selectedValue ==
+                                            "Custom Range" &&
+                                            customRange != null) ...[
+                                          const SizedBox(height: 3),
+                                          Text(
+                                            "${_formatDate(customRange!.start)}  —  "
+                                                "${_formatDate(customRange!.end)}",
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              fontWeight:
+                                              FontWeight.w500,
+                                              color: home1,
+                                            ),
+                                          ),
+                                        ] else ...[
+                                          const SizedBox(height: 3),
+                                          const Text(
+                                            "Select a specific transaction period",
+                                            style: TextStyle(
+                                              fontSize: 10.5,
+                                              color:
+                                              Color(0xFF8A929D),
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+
+                                  const Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 22,
+                                    color: Color(0xFF9AA1AB),
                                   ),
                                 ],
                               ),
                             ),
-                          ],
-
-                          const SizedBox(height: 22),
-
-                          // ==================================================
-                          // STATUS
-                          // ==================================================
-
-                          _filterSectionTitle(
-                            title: "Transaction status",
-                            subtitle: "Filter by payment outcome",
-                            icon: Icons.verified_outlined,
                           ),
 
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 28),
+
+                          // ======================================================
+                          // STATUS
+                          // ======================================================
+
+                          _modernFilterTitle(
+                            title: "Transaction status",
+                            subtitle: "Filter by payment outcome",
+                          ),
+
+                          const SizedBox(height: 12),
 
                           Wrap(
-                            spacing: 7,
-                            runSpacing: 7,
+                            spacing: 8,
+                            runSpacing: 8,
                             children: statusFilters.map((status) {
-                              final bool isSelected =
+                              final bool selected =
                                   selectedStatusFilter == status;
 
-                              return _filterOption(
+                              return _modernFilterChip(
                                 label: status,
-                                selected: isSelected,
+                                selected: selected,
                                 onTap: () {
                                   setSheetState(() {
                                     selectedStatusFilter = status;
@@ -479,31 +519,31 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                             }).toList(),
                           ),
 
-                          const SizedBox(height: 22),
+                          const SizedBox(height: 28),
 
-                          // ==================================================
-                          // PAYMENT TYPE
-                          // ==================================================
+                          // ======================================================
+                          // PAYMENT METHOD
+                          // ======================================================
 
-                          _filterSectionTitle(
-                            title: "Transaction type",
-                            subtitle: "Select the payment channel",
-                            icon: Icons.account_balance_outlined,
+                          _modernFilterTitle(
+                            title: "Payment method",
+                            subtitle: "How was the payment made?",
                           ),
 
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
 
                           Wrap(
-                            spacing: 7,
-                            runSpacing: 7,
+                            spacing: 8,
+                            runSpacing: 8,
                             children:
                             paymentModeFilters.map((mode) {
-                              final bool isSelected =
-                                  selectedPaymentModeFilter == mode;
+                              final bool selected =
+                                  selectedPaymentModeFilter ==
+                                      mode;
 
-                              return _filterOption(
+                              return _modernFilterChip(
                                 label: mode,
-                                selected: isSelected,
+                                selected: selected,
                                 onTap: () {
                                   setSheetState(() {
                                     selectedPaymentModeFilter =
@@ -520,134 +560,143 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                     ),
                   ),
 
-                  // ==========================================================
-                  // APPLY FOOTER
-                  // ==========================================================
+                  // ============================================================
+                  // BOTTOM ACTION
+                  // ============================================================
 
                   Container(
                     padding: const EdgeInsets.fromLTRB(
-                      16,
-                      11,
-                      16,
+                      20,
                       14,
+                      20,
+                      18,
                     ),
                     decoration: const BoxDecoration(
                       color: Colors.white,
-                      border: Border(
-                        top: BorderSide(
-                          color: Color(0xFFE5E8EC),
-                        ),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(22),
                       ),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                "FILTERS",
-                                style: TextStyle(
-                                  fontSize: 8,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.7,
-                                  color: Color(0xFF8A939E),
-                                ),
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                "$selectedValue • "
-                                    "$selectedStatusFilter",
-                                maxLines: 1,
-                                overflow:
-                                TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF313942),
-                                ),
-                              ),
-                            ],
-                          ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0x10000000),
+                          blurRadius: 18,
+                          offset: Offset(0, -5),
                         ),
-
-                        const SizedBox(width: 12),
-
-                        SizedBox(
-                          height: 43,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.pop(sheetContext);
-
-                              if (!mounted) return;
-
-                              final range = _resolveDateRange();
-
-                              if (range == null) return;
-
-                              context
-                                  .read<PaymentTransactionBloc>()
-                                  .add(
-                                GetTransactionByMerchantDateWithStatus(
-                                  widget.eCollectMerchantID,
-                                  range.start
-                                      .toIso8601String()
-                                      .replaceRange(
-                                    10,
-                                    null,
-                                    "",
-                                  ),
-                                  range.end
-                                      .toIso8601String()
-                                      .replaceRange(
-                                    10,
-                                    null,
-                                    "",
-                                  ),
-                                  selectedStatusFilter ==
-                                      "All"
-                                      ? ""
-                                      : selectedStatusFilter,
-                                  widget.eCollectToken,
-                                ),
-                              );
-                            },
-                            style:
-                            ElevatedButton.styleFrom(
-                              elevation: 0,
-                              backgroundColor: home1,
-                              foregroundColor: Colors.white,
-                              padding:
-                              const EdgeInsets.symmetric(
-                                horizontal: 18,
-                              ),
-                              shape:
-                              RoundedRectangleBorder(
-                                borderRadius:
-                                BorderRadius.circular(7),
-                              ),
-                            ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
+                      ],
+                    ),
+                    child: SafeArea(
+                      top: false,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
                               children: [
-                                Icon(
-                                  Icons.filter_alt_rounded,
-                                  size: 16,
-                                ),
-                                SizedBox(width: 7),
-                                Text(
-                                  "Apply Filters",
+                                const Text(
+                                  "CURRENT FILTER",
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 9,
                                     fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.8,
+                                    color: Color(0xFF9AA1AB),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 4),
+
+                                Text(
+                                  "$selectedValue  •  "
+                                      "$selectedStatusFilter",
+                                  maxLines: 1,
+                                  overflow:
+                                  TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF252B34),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                      ],
+
+                          const SizedBox(width: 16),
+
+                          SizedBox(
+                            height: 50,
+                            child: ElevatedButton(
+                              onPressed: () {
+                                Navigator.pop(sheetContext);
+
+                                if (!mounted) return;
+
+                                final range =
+                                _resolveDateRange();
+
+                                if (range == null) return;
+
+                                context
+                                    .read<PaymentTransactionBloc>()
+                                    .add(
+                                  GetTransactionByMerchantDateWithStatus(
+                                    widget.eCollectMerchantID,
+                                    range.start
+                                        .toIso8601String()
+                                        .replaceRange(
+                                      10,
+                                      null,
+                                      "",
+                                    ),
+                                    range.end
+                                        .toIso8601String()
+                                        .replaceRange(
+                                      10,
+                                      null,
+                                      "",
+                                    ),
+                                    selectedStatusFilter == "All"
+                                        ? ""
+                                        : selectedStatusFilter,
+                                    widget.eCollectToken,
+                                  ),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                elevation: 0,
+                                backgroundColor: home1,
+                                foregroundColor: Colors.white,
+                                padding:
+                                const EdgeInsets.symmetric(
+                                  horizontal: 22,
+                                ),
+                                shape:
+                                RoundedRectangleBorder(
+                                  borderRadius:
+                                  BorderRadius.circular(15),
+                                ),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.check_rounded,
+                                    size: 18,
+                                  ),
+                                  SizedBox(width: 7),
+                                  Text(
+                                    "Apply filters",
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -659,132 +708,771 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
     );
   }
 
-// ================================================================
-// FILTER SECTION TITLE
-// ================================================================
-
-  Widget _filterSectionTitle({
+// ============================================================================
+// MODERN SECTION TITLE
+// ============================================================================
+  Widget _modernFilterTitle({
     required String title,
     required String subtitle,
-    required IconData icon,
   }) {
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 30,
-          height: 30,
-          decoration: BoxDecoration(
-            color: const Color(0xFFEFF3F8),
-            borderRadius: BorderRadius.circular(7),
-          ),
-          child: Icon(
-            icon,
-            size: 15,
-            color: const Color(0xFF465568),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF0F172A),
+            letterSpacing: -0.25,
           ),
         ),
-
-        const SizedBox(width: 9),
-
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF202832),
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                fontSize: 9,
-                color: Color(0xFF8A939E),
-              ),
-            ),
-          ],
+        const SizedBox(height: 4),
+        Text(
+          subtitle,
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF64748B),
+            letterSpacing: 0.1,
+          ),
         ),
       ],
     );
   }
+  // Widget _modernFilterTitle({
+  //   required String title,
+  //   required String subtitle,
+  // }) {
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Text(
+  //         title,
+  //         style: const TextStyle(
+  //           fontSize: 14,
+  //           fontWeight: FontWeight.w700,
+  //           color: Color(0xFF202733),
+  //           letterSpacing: -0.1,
+  //         ),
+  //       ),
+  //       const SizedBox(height: 3),
+  //       Text(
+  //         subtitle,
+  //         style: const TextStyle(
+  //           fontSize: 11,
+  //           color: Color(0xFF8A929D),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+
+// ============================================================================
+// MODERN FILTER CHIP
+// ============================================================================
+
+  Widget _modernFilterChip({
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 12,
+        ),
+        decoration: BoxDecoration(
+          color: selected
+              ? home1.withValues(alpha: 0.10)
+              : Colors.white,
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(
+            color: selected
+                ? home1.withValues(alpha: 0.55)
+                : const Color(0xFFE4E7EC),
+            width: selected ? 1.2 : 1,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (selected) ...[
+              Container(
+                width: 17,
+                height: 17,
+                decoration: BoxDecoration(
+                  color: home1,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.check_rounded,
+                  color: Colors.white,
+                  size: 11,
+                ),
+              ),
+              const SizedBox(width: 7),
+            ],
+
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight:
+                selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected
+                    ? home1
+                    : const Color(0xFF4E5662),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+  // void _openFilterSheet() {
+  //   showModalBottomSheet(
+  //     context: context,
+  //     backgroundColor: Colors.transparent,
+  //     isScrollControlled: true,
+  //     useSafeArea: true,
+  //     builder: (sheetContext) {
+  //       return StatefulBuilder(
+  //         builder: (context, setSheetState) {
+  //           return Container(
+  //             constraints: BoxConstraints(
+  //               maxHeight: MediaQuery.of(context).size.height * 0.88,
+  //             ),
+  //             decoration: const BoxDecoration(
+  //               color: Color(0xFFF7F8FA),
+  //               borderRadius: BorderRadius.vertical(
+  //                 top: Radius.circular(18),
+  //               ),
+  //             ),
+  //             child: Column(
+  //               children: [
+  //                 // ======================================================
+  //                 // HEADER
+  //                 // ======================================================
+  //
+  //                 Container(
+  //                   padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
+  //                   decoration: const BoxDecoration(
+  //                     color: Colors.white,
+  //                     borderRadius: BorderRadius.vertical(
+  //                       top: Radius.circular(18),
+  //                     ),
+  //                     border: Border(
+  //                       bottom: BorderSide(
+  //                         color: Color(0xFFE5E8EC),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   child: Column(
+  //                     children: [
+  //                       // Drag handle
+  //                       Container(
+  //                         width: 34,
+  //                         height: 3,
+  //                         decoration: BoxDecoration(
+  //                           color: const Color(0xFFD1D5DB),
+  //                           borderRadius: BorderRadius.circular(10),
+  //                         ),
+  //                       ),
+  //
+  //                       const SizedBox(height: 14),
+  //
+  //                       Row(
+  //                         children: [
+  //                           Container(
+  //                             width: 38,
+  //                             height: 38,
+  //                             decoration: BoxDecoration(
+  //                               color: home1.withValues(alpha: 0.08),
+  //                               borderRadius: BorderRadius.circular(8),
+  //                             ),
+  //                             child: Icon(
+  //                               Icons.filter_alt_outlined,
+  //                               color: home1,
+  //                               size: 19,
+  //                             ),
+  //                           ),
+  //
+  //                           const SizedBox(width: 10),
+  //
+  //                           const Expanded(
+  //                             child: Column(
+  //                               crossAxisAlignment: CrossAxisAlignment.start,
+  //                               children: [
+  //                                 Text(
+  //                                   "Transaction Filters",
+  //                                   style: TextStyle(
+  //                                     fontSize: 16,
+  //                                     fontWeight: FontWeight.w700,
+  //                                     color: Color(0xFF17202A),
+  //                                   ),
+  //                                 ),
+  //                                 SizedBox(height: 2),
+  //                                 Text(
+  //                                   "Narrow down your transaction records",
+  //                                   style: TextStyle(
+  //                                     fontSize: 10,
+  //                                     color: Color(0xFF7A8491),
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //
+  //                           // Reset
+  //                           InkWell(
+  //                             borderRadius: BorderRadius.circular(7),
+  //                             onTap: () {
+  //                               setSheetState(() {
+  //                                 selectedValue = "This Week";
+  //                                 selectedStatusFilter = "All";
+  //                                 selectedPaymentModeFilter = "All";
+  //                                 customRange = null;
+  //                               });
+  //
+  //                               setState(() {
+  //                                 selectedPaymentModeFilter = "All";
+  //                               });
+  //
+  //                               context
+  //                                   .read<PaymentTransactionBloc>()
+  //                                   .add(
+  //                                 GetTransactionByMerchant(
+  //                                   widget.eCollectMerchantID,
+  //                                   widget.eCollectToken,
+  //                                 ),
+  //                               );
+  //                             },
+  //                             child: Container(
+  //                               padding: const EdgeInsets.symmetric(
+  //                                 horizontal: 9,
+  //                                 vertical: 7,
+  //                               ),
+  //                               decoration: BoxDecoration(
+  //                                 color: const Color(0xFFF3F4F6),
+  //                                 borderRadius: BorderRadius.circular(7),
+  //                                 border: Border.all(
+  //                                   color: const Color(0xFFE1E5E9),
+  //                                 ),
+  //                               ),
+  //                               child: const Text(
+  //                                 "Reset",
+  //                                 style: TextStyle(
+  //                                   fontSize: 10,
+  //                                   fontWeight: FontWeight.w600,
+  //                                   color: Color(0xFF5F6873),
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //
+  //                 // ======================================================
+  //                 // FILTER CONTENT
+  //                 // ======================================================
+  //
+  //                 Expanded(
+  //                   child: SingleChildScrollView(
+  //                     padding: const EdgeInsets.fromLTRB(
+  //                       16,
+  //                       16,
+  //                       16,
+  //                       20,
+  //                     ),
+  //                     child: Column(
+  //                       crossAxisAlignment: CrossAxisAlignment.start,
+  //                       children: [
+  //                         // ==================================================
+  //                         // DATE RANGE
+  //                         // ==================================================
+  //
+  //                         _filterSectionTitle(
+  //                           title: "Date range",
+  //                           subtitle: "Select the transaction period",
+  //                           icon: Icons.date_range_outlined,
+  //                         ),
+  //
+  //                         const SizedBox(height: 10),
+  //
+  //                         Wrap(
+  //                           spacing: 7,
+  //                           runSpacing: 7,
+  //                           children: filterItems.map((item) {
+  //                             final bool isSelected =
+  //                                 selectedValue == item;
+  //
+  //                             return _filterOption(
+  //                               label: item,
+  //                               selected: isSelected,
+  //                               onTap: () {
+  //                                 setSheetState(() {
+  //                                   selectedValue = item;
+  //                                   customRange = null;
+  //                                 });
+  //                               },
+  //                             );
+  //                           }).toList(),
+  //                         ),
+  //
+  //                         const SizedBox(height: 7),
+  //
+  //                         // Custom range
+  //                         _filterOption(
+  //                           label: "Custom Range",
+  //                           selected: selectedValue == "Custom Range",
+  //                           icon: Icons.calendar_month_outlined,
+  //                           onTap: () async {
+  //                             final now = DateTime.now();
+  //
+  //                             final picked =
+  //                             await showDateRangePicker(
+  //                               context: sheetContext,
+  //                               firstDate:
+  //                               DateTime(now.year - 2),
+  //                               lastDate: now,
+  //                               initialDateRange:
+  //                               customRange ??
+  //                                   DateTimeRange(
+  //                                     start: now,
+  //                                     end: now,
+  //                                   ),
+  //                               builder: (context, child) {
+  //                                 return Theme(
+  //                                   data: Theme.of(context).copyWith(
+  //                                     colorScheme:
+  //                                     ColorScheme.light(
+  //                                       primary:
+  //                                       home1,
+  //                                     ),
+  //                                   ),
+  //                                   child: child!,
+  //                                 );
+  //                               },
+  //                             );
+  //
+  //                             if (picked == null) return;
+  //
+  //                             setSheetState(() {
+  //                               selectedValue = "Custom Range";
+  //
+  //                               customRange = DateTimeRange(
+  //                                 start: DateTime(
+  //                                   picked.start.year,
+  //                                   picked.start.month,
+  //                                   picked.start.day,
+  //                                 ),
+  //                                 end: DateTime(
+  //                                   picked.end.year,
+  //                                   picked.end.month,
+  //                                   picked.end.day,
+  //                                   23,
+  //                                   59,
+  //                                   59,
+  //                                 ),
+  //                               );
+  //                             });
+  //                           },
+  //                         ),
+  //
+  //                         if (selectedValue == "Custom Range" &&
+  //                             customRange != null) ...[
+  //                           const SizedBox(height: 9),
+  //
+  //                           Container(
+  //                             width: double.infinity,
+  //                             padding: const EdgeInsets.symmetric(
+  //                               horizontal: 12,
+  //                               vertical: 10,
+  //                             ),
+  //                             decoration: BoxDecoration(
+  //                               color: Colors.white,
+  //                               borderRadius:
+  //                               BorderRadius.circular(8),
+  //                               border: Border.all(
+  //                                 color: home1.withValues(
+  //                                   alpha: 0.25,
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                             child: Row(
+  //                               children: [
+  //                                 Icon(
+  //                                   Icons.event_outlined,
+  //                                   color: home1,
+  //                                   size: 17,
+  //                                 ),
+  //                                 const SizedBox(width: 8),
+  //                                 Expanded(
+  //                                   child: Text(
+  //                                     "${_formatDate(customRange!.start)}"
+  //                                         "  —  "
+  //                                         "${_formatDate(customRange!.end)}",
+  //                                     style: TextStyle(
+  //                                       fontSize: 11,
+  //                                       fontWeight:
+  //                                       FontWeight.w600,
+  //                                       color: home1,
+  //                                     ),
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                         ],
+  //
+  //                         const SizedBox(height: 22),
+  //
+  //                         // ==================================================
+  //                         // STATUS
+  //                         // ==================================================
+  //
+  //                         _filterSectionTitle(
+  //                           title: "Transaction status",
+  //                           subtitle: "Filter by payment outcome",
+  //                           icon: Icons.verified_outlined,
+  //                         ),
+  //
+  //                         const SizedBox(height: 10),
+  //
+  //                         Wrap(
+  //                           spacing: 7,
+  //                           runSpacing: 7,
+  //                           children: statusFilters.map((status) {
+  //                             final bool isSelected =
+  //                                 selectedStatusFilter == status;
+  //
+  //                             return _filterOption(
+  //                               label: status,
+  //                               selected: isSelected,
+  //                               onTap: () {
+  //                                 setSheetState(() {
+  //                                   selectedStatusFilter = status;
+  //                                 });
+  //                               },
+  //                             );
+  //                           }).toList(),
+  //                         ),
+  //
+  //                         const SizedBox(height: 22),
+  //
+  //                         // ==================================================
+  //                         // PAYMENT TYPE
+  //                         // ==================================================
+  //
+  //                         _filterSectionTitle(
+  //                           title: "Transaction type",
+  //                           subtitle: "Select the payment channel",
+  //                           icon: Icons.account_balance_outlined,
+  //                         ),
+  //
+  //                         const SizedBox(height: 10),
+  //
+  //                         Wrap(
+  //                           spacing: 7,
+  //                           runSpacing: 7,
+  //                           children:
+  //                           paymentModeFilters.map((mode) {
+  //                             final bool isSelected =
+  //                                 selectedPaymentModeFilter == mode;
+  //
+  //                             return _filterOption(
+  //                               label: mode,
+  //                               selected: isSelected,
+  //                               onTap: () {
+  //                                 setSheetState(() {
+  //                                   selectedPaymentModeFilter =
+  //                                       mode;
+  //                                 });
+  //                               },
+  //                             );
+  //                           }).toList(),
+  //                         ),
+  //
+  //                         const SizedBox(height: 20),
+  //                       ],
+  //                     ),
+  //                   ),
+  //                 ),
+  //
+  //                 // ==========================================================
+  //                 // APPLY FOOTER
+  //                 // ==========================================================
+  //
+  //                 Container(
+  //                   padding: const EdgeInsets.fromLTRB(
+  //                     16,
+  //                     11,
+  //                     16,
+  //                     14,
+  //                   ),
+  //                   decoration: const BoxDecoration(
+  //                     color: Colors.white,
+  //                     border: Border(
+  //                       top: BorderSide(
+  //                         color: Color(0xFFE5E8EC),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   child: Row(
+  //                     children: [
+  //                       Expanded(
+  //                         child: Column(
+  //                           crossAxisAlignment:
+  //                           CrossAxisAlignment.start,
+  //                           children: [
+  //                             const Text(
+  //                               "FILTERS",
+  //                               style: TextStyle(
+  //                                 fontSize: 8,
+  //                                 fontWeight: FontWeight.w700,
+  //                                 letterSpacing: 0.7,
+  //                                 color: Color(0xFF8A939E),
+  //                               ),
+  //                             ),
+  //                             const SizedBox(height: 3),
+  //                             Text(
+  //                               "$selectedValue • "
+  //                                   "$selectedStatusFilter",
+  //                               maxLines: 1,
+  //                               overflow:
+  //                               TextOverflow.ellipsis,
+  //                               style: const TextStyle(
+  //                                 fontSize: 10,
+  //                                 fontWeight: FontWeight.w600,
+  //                                 color: Color(0xFF313942),
+  //                               ),
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //
+  //                       const SizedBox(width: 12),
+  //
+  //                       SizedBox(
+  //                         height: 43,
+  //                         child: ElevatedButton(
+  //                           onPressed: () {
+  //                             Navigator.pop(sheetContext);
+  //
+  //                             if (!mounted) return;
+  //
+  //                             final range = _resolveDateRange();
+  //
+  //                             if (range == null) return;
+  //
+  //                             context
+  //                                 .read<PaymentTransactionBloc>()
+  //                                 .add(
+  //                               GetTransactionByMerchantDateWithStatus(
+  //                                 widget.eCollectMerchantID,
+  //                                 range.start
+  //                                     .toIso8601String()
+  //                                     .replaceRange(
+  //                                   10,
+  //                                   null,
+  //                                   "",
+  //                                 ),
+  //                                 range.end
+  //                                     .toIso8601String()
+  //                                     .replaceRange(
+  //                                   10,
+  //                                   null,
+  //                                   "",
+  //                                 ),
+  //                                 selectedStatusFilter ==
+  //                                     "All"
+  //                                     ? ""
+  //                                     : selectedStatusFilter,
+  //                                 widget.eCollectToken,
+  //                               ),
+  //                             );
+  //                           },
+  //                           style:
+  //                           ElevatedButton.styleFrom(
+  //                             elevation: 0,
+  //                             backgroundColor: home1,
+  //                             foregroundColor: Colors.white,
+  //                             padding:
+  //                             const EdgeInsets.symmetric(
+  //                               horizontal: 18,
+  //                             ),
+  //                             shape:
+  //                             RoundedRectangleBorder(
+  //                               borderRadius:
+  //                               BorderRadius.circular(7),
+  //                             ),
+  //                           ),
+  //                           child: const Row(
+  //                             mainAxisSize: MainAxisSize.min,
+  //                             children: [
+  //                               Icon(
+  //                                 Icons.filter_alt_rounded,
+  //                                 size: 16,
+  //                               ),
+  //                               SizedBox(width: 7),
+  //                               Text(
+  //                                 "Apply Filters",
+  //                                 style: TextStyle(
+  //                                   fontSize: 11,
+  //                                   fontWeight: FontWeight.w700,
+  //                                 ),
+  //                               ),
+  //                             ],
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     },
+  //   );
+  // }
+
+// ================================================================
+// FILTER SECTION TITLE
+// ================================================================
+
+  // Widget _filterSectionTitle({
+  //   required String title,
+  //   required String subtitle,
+  //   required IconData icon,
+  // }) {
+  //   return Row(
+  //     children: [
+  //       Container(
+  //         width: 30,
+  //         height: 30,
+  //         decoration: BoxDecoration(
+  //           color: const Color(0xFFEFF3F8),
+  //           borderRadius: BorderRadius.circular(7),
+  //         ),
+  //         child: Icon(
+  //           icon,
+  //           size: 15,
+  //           color: const Color(0xFF465568),
+  //         ),
+  //       ),
+  //
+  //       const SizedBox(width: 9),
+  //
+  //       Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           Text(
+  //             title,
+  //             style: const TextStyle(
+  //               fontSize: 12,
+  //               fontWeight: FontWeight.w700,
+  //               color: Color(0xFF202832),
+  //             ),
+  //           ),
+  //           const SizedBox(height: 2),
+  //           Text(
+  //             subtitle,
+  //             style: const TextStyle(
+  //               fontSize: 9,
+  //               color: Color(0xFF8A939E),
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     ],
+  //   );
+  // }
 
 // ================================================================
 // FILTER OPTION
 // ================================================================
 
-  Widget _filterOption({
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-    IconData? icon,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(7),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 11,
-            vertical: 9,
-          ),
-          decoration: BoxDecoration(
-            color: selected
-                ? home1.withValues(alpha: 0.08)
-                : Colors.white,
-            borderRadius: BorderRadius.circular(7),
-            border: Border.all(
-              color: selected
-                  ? home1.withValues(alpha: 0.65)
-                  : const Color(0xFFE1E5E9),
-              width: selected ? 1.1 : 1,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  size: 14,
-                  color: selected
-                      ? home1
-                      : const Color(0xFF78828E),
-                ),
-                const SizedBox(width: 6),
-              ],
-
-              if (selected) ...[
-                Icon(
-                  Icons.check_rounded,
-                  size: 14,
-                  color: home1,
-                ),
-                const SizedBox(width: 5),
-              ],
-
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 10.5,
-                  fontWeight: selected
-                      ? FontWeight.w700
-                      : FontWeight.w500,
-                  color: selected
-                      ? home1
-                      : const Color(0xFF59636F),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _filterOption({
+  //   required String label,
+  //   required bool selected,
+  //   required VoidCallback onTap,
+  //   IconData? icon,
+  // }) {
+  //   return Material(
+  //     color: Colors.transparent,
+  //     child: InkWell(
+  //       borderRadius: BorderRadius.circular(7),
+  //       onTap: onTap,
+  //       child: AnimatedContainer(
+  //         duration: const Duration(milliseconds: 160),
+  //         padding: const EdgeInsets.symmetric(
+  //           horizontal: 11,
+  //           vertical: 9,
+  //         ),
+  //         decoration: BoxDecoration(
+  //           color: selected
+  //               ? home1.withValues(alpha: 0.08)
+  //               : Colors.white,
+  //           borderRadius: BorderRadius.circular(7),
+  //           border: Border.all(
+  //             color: selected
+  //                 ? home1.withValues(alpha: 0.65)
+  //                 : const Color(0xFFE1E5E9),
+  //             width: selected ? 1.1 : 1,
+  //           ),
+  //         ),
+  //         child: Row(
+  //           mainAxisSize: MainAxisSize.min,
+  //           children: [
+  //             if (icon != null) ...[
+  //               Icon(
+  //                 icon,
+  //                 size: 14,
+  //                 color: selected
+  //                     ? home1
+  //                     : const Color(0xFF78828E),
+  //               ),
+  //               const SizedBox(width: 6),
+  //             ],
+  //
+  //             if (selected) ...[
+  //               Icon(
+  //                 Icons.check_rounded,
+  //                 size: 14,
+  //                 color: home1,
+  //               ),
+  //               const SizedBox(width: 5),
+  //             ],
+  //
+  //             Text(
+  //               label,
+  //               style: TextStyle(
+  //                 fontSize: 10.5,
+  //                 fontWeight: selected
+  //                     ? FontWeight.w700
+  //                     : FontWeight.w500,
+  //                 color: selected
+  //                     ? home1
+  //                     : const Color(0xFF59636F),
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 /*  void _openFilterSheet() {
     showModalBottomSheet(
       context: context,
@@ -1641,6 +2329,391 @@ else{
     final bool isPending = status.startsWith("pending");
     final bool isSuccess = status.startsWith("success");
 
+    // Keep your existing business behaviour:
+    // PENDING is displayed as Cancelled.
+    final String displayStatus =
+    status == "pending" ? "Cancelled" : (transaction.status?.toString() ?? "Unknown");
+
+    final Color statusColor = isPending
+        ? const Color(0xFFDC2626)
+        : isSuccess
+        ? const Color(0xFF16A34A)
+        : const Color(0xFFDC2626);
+
+    final Color statusBackground = isPending
+        ? const Color(0xFFFEF2F2)
+        : isSuccess
+        ? const Color(0xFFF0FDF4)
+        : const Color(0xFFFEF2F2);
+
+    final String customerName =
+    transaction.customerName?.toString().trim().isNotEmpty == true
+        ? transaction.customerName.toString().trim()
+        : "Unknown Customer";
+
+    final String initial = customerName.isNotEmpty
+        ? customerName[0].toUpperCase()
+        : "?";
+
+    final String orderId =
+    transaction.orderId?.toString().trim().isNotEmpty == true
+        ? transaction.orderId.toString()
+        : "N/A";
+
+    final String paymentMode =
+        transaction.paymentMode?.toString().toUpperCase() ?? "N/A";
+
+    final String paymentChannel =
+        transaction.paymentChannel?.toString().toUpperCase() ?? "N/A";
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: const Color(0xFFE8E9ED),
+        ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => EcollectTransactionDetail(
+                  paymentTransaction: PaymentTransaction(
+                    id: transaction.id,
+                    orderId: transaction.orderId,
+                    transactionId: transaction.transactionId,
+                    paymentGatewayTransactionId:
+                    transaction.paymentGatewayTransactionId,
+                    amount: transaction.amount,
+                    currency: transaction.currency,
+                    description: transaction.description,
+                    customerName: transaction.customerName,
+                    customerEmail: transaction.customerEmail,
+                    customerPhone: transaction.customerPhone,
+                    paymentMode: transaction.paymentMode,
+                    paymentChannel: transaction.paymentChannel,
+                    status: transaction.status == "PENDING"
+                        ? "Cancelled"
+                        : transaction.status,
+                    responseCode: transaction.responseCode,
+                    responseMessage: transaction.responseMessage,
+                    createdAt: transaction.createdAt,
+                    completedAt: transaction.completedAt,
+                    merchantId: transaction.merchantId,
+                    merchantName: transaction.merchantName,
+                  ),
+                ),
+              ),
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+
+                // =========================================================
+                // CUSTOMER + AMOUNT
+                // =========================================================
+
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+
+                    // Avatar
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: home1.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        initial,
+                        style: GoogleFonts.inter(
+                          color: home1,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(width: 11),
+
+                    // Customer
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+
+                          Text(
+                            customerName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(
+                              color: const Color(0xFF18181B),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+
+                          const SizedBox(height: 5),
+
+                          Text(
+                            "Customer",
+                            style: GoogleFonts.inter(
+                              color: const Color(0xFF9A9EA6),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    // Amount
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+
+                        Text(
+                          "₹${transaction.amount}",
+                          style: GoogleFonts.inter(
+                            color: const Color(0xFF18181B),
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.3,
+                          ),
+                        ),
+
+                        const SizedBox(height: 5),
+
+                        Text(
+                          "Amount",
+                          style: GoogleFonts.inter(
+                            color: const Color(0xFF9A9EA6),
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 15),
+
+                // =========================================================
+                // STATUS
+                // =========================================================
+
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 11,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: statusBackground,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+
+                      Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(
+                          color: statusColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      Text(
+                        displayStatus,
+                        style: GoogleFonts.inter(
+                          color: statusColor,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+
+                      const Spacer(),
+
+                      Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 11,
+                        color: statusColor.withValues(alpha: 0.6),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+                // =========================================================
+                // TRANSACTION DETAILS
+                // =========================================================
+
+                Row(
+                  children: [
+
+                    Expanded(
+                      child: _transactionInfoItem(
+                        icon: Icons.receipt_long_outlined,
+                        label: "Transaction ID",
+                        value: "#$orderId",
+                      ),
+                    ),
+
+                    const SizedBox(width: 16),
+
+                    Expanded(
+                      child: _transactionInfoItem(
+                        icon: Icons.schedule_outlined,
+                        label: "Date & Time",
+                        value: DateFormat(
+                          'dd MMM yyyy, hh:mm a',
+                        ).format(transaction.createdAt),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+
+                // =========================================================
+                // SEPARATOR
+                // =========================================================
+
+                Container(
+                  height: 1,
+                  color: const Color(0xFFF0F1F3),
+                ),
+
+                const SizedBox(height: 13),
+
+                // =========================================================
+                // PAYMENT INFORMATION
+                // =========================================================
+
+                Row(
+                  children: [
+
+                    Expanded(
+                      child: _transactionInfoItem(
+                        icon: Icons.account_balance_wallet_outlined,
+                        label: "Payment Mode",
+                        value: paymentMode,
+                      ),
+                    ),
+
+                    Container(
+                      width: 1,
+                      height: 30,
+                      color: const Color(0xFFE8E9ED),
+                    ),
+
+                    const SizedBox(width: 14),
+
+                    Expanded(
+                      child: _transactionInfoItem(
+                        icon: Icons.swap_horiz_rounded,
+                        label: "Channel",
+                        value: paymentChannel,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _transactionInfoItem({
+    required IconData icon,
+    required String label,
+    required String value,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+            color: const Color(0xFFF6F7F9),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          alignment: Alignment.center,
+          child: Icon(
+            icon,
+            size: 15,
+            color: const Color(0xFF737780),
+          ),
+        ),
+
+        const SizedBox(width: 8),
+
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  color: const Color(0xFF9A9EA6),
+                  fontSize: 9.5,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+
+              const SizedBox(height: 3),
+
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  color: const Color(0xFF3F4248),
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+
+/*  Widget _transactionCard(
+      BuildContext context,
+      dynamic transaction,
+      )
+  {
+    final status = transaction.status?.toString().toLowerCase() ?? '';
+
+    final bool isPending = status.startsWith("pending");
+    final bool isSuccess = status.startsWith("success");
+
     final Color statusColor = isPending
         ? const Color(0xFFD97706)
         : isSuccess
@@ -1709,7 +2782,7 @@ else{
                     customerPhone: transaction.customerPhone,
                     paymentMode: transaction.paymentMode,
                     paymentChannel: transaction.paymentChannel,
-                    status: transaction.status,
+                    status: transaction.status == "PENDING"?"Cancelled":transaction.status,
                     responseCode: transaction.responseCode,
                     responseMessage: transaction.responseMessage,
                     createdAt: transaction.createdAt,
@@ -1866,7 +2939,7 @@ else{
                               ),
                               const SizedBox(width: 5),
                               Text(
-                                transactionStatus,
+                                transactionStatus.toLowerCase()=="pending"?"Cancelled":transactionStatus,
                                 style: GoogleFonts.inter(
                                   color: statusColor,
                                   fontSize: 9.5,
@@ -1958,7 +3031,7 @@ else{
         ),
       ),
     );
-  }
+  }*/
 
 
 
@@ -2290,30 +3363,30 @@ else{
 // ═════════════════════════════════════════════════════
 // TRANSACTION META
 // ═════════════════════════════════════════════════════
-  Widget _transactionMeta(
-    String text,
-    IconData icon,
-  ) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          icon,
-          size: 14,
-          color: const Color(0xFF71717A),
-        ),
-        const SizedBox(width: 5),
-        Text(
-          text,
-          style: const TextStyle(
-            fontSize: 10,
-            color: Color(0xFF52525B),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
-    );
-  }
+//   Widget _transactionMeta(
+//     String text,
+//     IconData icon,
+//   ) {
+//     return Row(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         Icon(
+//           icon,
+//           size: 14,
+//           color: const Color(0xFF71717A),
+//         ),
+//         const SizedBox(width: 5),
+//         Text(
+//           text,
+//           style: const TextStyle(
+//             fontSize: 10,
+//             color: Color(0xFF52525B),
+//             fontWeight: FontWeight.w700,
+//           ),
+//         ),
+//       ],
+//     );
+//   }
   // Widget _transactionMeta(
   //     String text,
   //     IconData icon,
@@ -2341,42 +3414,94 @@ else{
 // ═════════════════════════════════════════════════════
 // EMPTY STATE
 // ═════════════════════════════════════════════════════
-
   Widget _emptyState() {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(30),
+        padding: const EdgeInsets.symmetric(horizontal: 32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // Premium transaction icon
             Container(
-              height: 76,
-              width: 76,
+              width: 72,
+              height: 72,
               decoration: BoxDecoration(
-                color: home1.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
+                color: home1.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: home1.withValues(alpha: 0.10),
+                  width: 1,
+                ),
               ),
-              child: Icon(
-                Icons.receipt_long_outlined,
-                size: 34,
-                color: home1,
+              child: Center(
+                child: Icon(
+                  Icons.receipt_long_rounded,
+                  size: 30,
+                  color: home1.withValues(alpha: 0.75),
+                ),
               ),
             ),
-            const SizedBox(height: 18),
+
+            const SizedBox(height: 20),
+
             const Text(
-              "No transactions found",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 7),
-            Text(
-              "Try changing your filters or search.",
+              "No transactions yet",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade500,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.2,
+                color: Color(0xFF171717),
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Text(
+              "There are no transactions matching\n"
+                  "your current filters.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.5,
+                fontWeight: FontWeight.w400,
+                color: Colors.grey.shade600,
+              ),
+            ),
+
+            const SizedBox(height: 18),
+
+            // Small fintech-style hint
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 7,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.grey.shade50,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: Colors.grey.shade200,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.tune_rounded,
+                    size: 14,
+                    color: Colors.grey.shade500,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    "Adjust your filters",
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -2384,6 +3509,48 @@ else{
       ),
     );
   }
+  // Widget _emptyState() {
+  //   return Center(
+  //     child: Padding(
+  //       padding: const EdgeInsets.all(30),
+  //       child: Column(
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [
+  //           Container(
+  //             height: 76,
+  //             width: 76,
+  //             decoration: BoxDecoration(
+  //               color: home1.withValues(alpha: 0.08),
+  //               shape: BoxShape.circle,
+  //             ),
+  //             child: Icon(
+  //               Icons.receipt_long_outlined,
+  //               size: 34,
+  //               color: home1,
+  //             ),
+  //           ),
+  //           const SizedBox(height: 18),
+  //           const Text(
+  //             "No transactions found",
+  //             style: TextStyle(
+  //               fontSize: 16,
+  //               fontWeight: FontWeight.w800,
+  //             ),
+  //           ),
+  //           const SizedBox(height: 7),
+  //           Text(
+  //             "Try changing your filters or search.",
+  //             textAlign: TextAlign.center,
+  //             style: TextStyle(
+  //               fontSize: 12,
+  //               color: Colors.grey.shade500,
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
 // ═════════════════════════════════════════════════════
 // CLEAR FILTERS

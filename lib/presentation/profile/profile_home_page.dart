@@ -367,13 +367,13 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                     // FINANCIAL PROFILE
                     // =================================================
 
-                    _sectionLabel("FINANCIAL PROFILE"),
+                  //  _sectionLabel("FINANCIAL PROFILE"),
 
                     const SizedBox(height: 9),
 
-                    _buildFinancialCard(),
+                   // _buildFinancialCard(),
 
-                    const SizedBox(height: 22),
+                  //  const SizedBox(height: 22),
 
                     // =================================================
                     // SERVICES
@@ -1107,89 +1107,41 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   // SERVICES
   // ============================================================
 
+// ============================================================
+// SERVICES
+// ============================================================
+
   Widget _buildServices() {
-    final products =
-        widget.profileData.enabledProducts ?? <String>[];
+    final products = widget.profileData.enabledProducts ?? <String>[];
 
-    final List<Widget> services = [];
-
-    if (products.contains("RD")) {
-      services.add(
-        Expanded(
-          child: _serviceCard(
-            title: "RD",
-            subtitle: "Recurring Deposit",
-            icon: Icons.savings_outlined,
-            color: blue,
-            serviceCount: 4,
-          ),
-        ),
-      );
-    }
-
-    if (products.contains("RDCL")) {
-      if (services.isNotEmpty) {
-        services.add(const SizedBox(width: 10));
-      }
-
-      services.add(
-        Expanded(
-          child: _serviceCard(
-            title: "RDCL",
-            subtitle: "RD Collection",
-            icon: Icons.payments_outlined,
-            color: primary,
-            serviceCount: 4,
-          ),
-        ),
-      );
-    }
-
-    if (products.contains("LOAN")) {
-      if (services.isNotEmpty) {
-        services.add(const SizedBox(width: 10));
-      }
-
-      services.add(
-        Expanded(
-          child: _serviceCard(
-            title: "LOAN",
-            subtitle: "Loan Collection",
-            icon: Icons.account_balance_wallet_outlined,
-            color: purple,
-            serviceCount: 4,
-          ),
-        ),
-      );
-    }
+    final services = _buildServiceList(products);
 
     if (services.isEmpty) {
       return _emptyServicesCard();
     }
 
-    // Keep the row safe for 2 services.
-    // If 3 services exist, make them horizontally scrollable.
     return SizedBox(
-      height: 157,
-      child: ListView(
+      height: 168,
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
-        children: _buildServiceList(products),
+        padding: const EdgeInsets.only(right: 4),
+        itemCount: services.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (_, index) => services[index],
       ),
     );
   }
 
-  // ============================================================
-  // SERVICE LIST
-  // ============================================================
+// ============================================================
+// SERVICE LIST
+// ============================================================
 
-  List<Widget> _buildServiceList(
-      List<String> products,
-      ) {
-    final List<Widget> result = [];
+  List<Widget> _buildServiceList(List<String> products) {
+    final List<Widget> services = [];
 
     if (products.contains("RD")) {
-      result.add(
+      services.add(
         _serviceCard(
           title: "RD",
           subtitle: "Recurring Deposit",
@@ -1201,11 +1153,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
     }
 
     if (products.contains("RDCL")) {
-      if (result.isNotEmpty) {
-        result.add(const SizedBox(width: 10));
-      }
-
-      result.add(
+      services.add(
         _serviceCard(
           title: "RDCL",
           subtitle: "RD Collection",
@@ -1217,11 +1165,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
     }
 
     if (products.contains("LOAN")) {
-      if (result.isNotEmpty) {
-        result.add(const SizedBox(width: 10));
-      }
-
-      result.add(
+      services.add(
         _serviceCard(
           title: "LOAN",
           subtitle: "Loan Collection",
@@ -1232,12 +1176,12 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
       );
     }
 
-    return result;
+    return services;
   }
 
-  // ============================================================
-  // SERVICE CARD
-  // ============================================================
+// ============================================================
+// SERVICE CARD
+// ============================================================
 
   Widget _serviceCard({
     required String title,
@@ -1247,89 +1191,385 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
     required int serviceCount,
   }) {
     return SizedBox(
-      width: 155,
+      width: 175,
       child: _fintechCard(
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment:
-            CrossAxisAlignment.start,
-            children: [
-              // =================================================
-              // ICON
-              // =================================================
+        child: Stack(
+          children: [
+            // -----------------------------------------------
+            // SUBTLE TOP RIGHT GLOW
+            // -----------------------------------------------
 
-              Container(
-                width: 38,
-                height: 38,
+            Positioned(
+              top: -30,
+              right: -30,
+              child: Container(
+                width: 90,
+                height: 90,
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  icon,
-                  color: color,
-                  size: 19,
+                  shape: BoxShape.circle,
+                  color: color.withValues(alpha: 0.055),
                 ),
               ),
+            ),
 
-              const Spacer(),
-
-              // =================================================
-              // TITLE
-              // =================================================
-
-              Text(
-                title,
-                style: GoogleFonts.poppins(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                  color: textDark,
-                  letterSpacing: -0.2,
-                ),
-              ),
-
-              const SizedBox(height: 2),
-
-              Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.inter(
-                  fontSize: 9.5,
-                  fontWeight: FontWeight.w500,
-                  color: textLight,
-                ),
-              ),
-
-              const SizedBox(height: 9),
-
-              Row(
+            Padding(
+              padding: const EdgeInsets.all(15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "$serviceCount services",
-                    style: GoogleFonts.inter(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w700,
-                      color: color,
-                    ),
+                  // -----------------------------------------
+                  // TOP ROW
+                  // -----------------------------------------
+
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 43,
+                        height: 43,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              color.withValues(alpha: 0.16),
+                              color.withValues(alpha: 0.06),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(13),
+                          border: Border.all(
+                            color: color.withValues(alpha: 0.10),
+                          ),
+                        ),
+                        child: Icon(
+                          icon,
+                          color: color,
+                          size: 21,
+                        ),
+                      ),
+
+                      const Spacer(),
+
+                      // Small arrow button
+                      Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.07),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 15,
+                          color: color,
+                        ),
+                      ),
+                    ],
                   ),
 
                   const Spacer(),
 
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 14,
-                    color: color,
+                  // -----------------------------------------
+                  // TITLE
+                  // -----------------------------------------
+
+                  Text(
+                    title,
+                    style: GoogleFonts.poppins(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: textDark,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+
+                  const SizedBox(height: 2),
+
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w500,
+                      color: textLight,
+                    ),
+                  ),
+
+                  const SizedBox(height: 11),
+
+                  // -----------------------------------------
+                  // BOTTOM INFO
+                  // -----------------------------------------
+
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                        child: Text(
+                          "$serviceCount services",
+                          style: GoogleFonts.inter(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                            color: color,
+                          ),
+                        ),
+                      ),
+
+                      const Spacer(),
+
+                      Text(
+                        "View",
+                        style: GoogleFonts.inter(
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w700,
+                          color: textLight,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
+
+
+  //
+  // Widget _buildServices() {
+  //   final products =
+  //       widget.profileData.enabledProducts ?? <String>[];
+  //
+  //   final List<Widget> services = [];
+  //
+  //   if (products.contains("RD")) {
+  //     services.add(
+  //       Expanded(
+  //         child: _serviceCard(
+  //           title: "RD",
+  //           subtitle: "Recurring Deposit",
+  //           icon: Icons.savings_outlined,
+  //           color: blue,
+  //           serviceCount: 4,
+  //         ),
+  //       ),
+  //     );
+  //   }
+  //
+  //   if (products.contains("RDCL")) {
+  //     if (services.isNotEmpty) {
+  //       services.add(const SizedBox(width: 10));
+  //     }
+  //
+  //     services.add(
+  //       Expanded(
+  //         child: _serviceCard(
+  //           title: "RDCL",
+  //           subtitle: "RD Collection",
+  //           icon: Icons.payments_outlined,
+  //           color: primary,
+  //           serviceCount: 4,
+  //         ),
+  //       ),
+  //     );
+  //   }
+  //
+  //   if (products.contains("LOAN")) {
+  //     if (services.isNotEmpty) {
+  //       services.add(const SizedBox(width: 10));
+  //     }
+  //
+  //     services.add(
+  //       Expanded(
+  //         child: _serviceCard(
+  //           title: "LOAN",
+  //           subtitle: "Loan Collection",
+  //           icon: Icons.account_balance_wallet_outlined,
+  //           color: purple,
+  //           serviceCount: 4,
+  //         ),
+  //       ),
+  //     );
+  //   }
+  //
+  //   if (services.isEmpty) {
+  //     return _emptyServicesCard();
+  //   }
+  //
+  //   // Keep the row safe for 2 services.
+  //   // If 3 services exist, make them horizontally scrollable.
+  //   return SizedBox(
+  //     height: 157,
+  //     child: ListView(
+  //       scrollDirection: Axis.horizontal,
+  //       physics: const BouncingScrollPhysics(),
+  //       children: _buildServiceList(products),
+  //     ),
+  //   );
+  // }
+  //
+  // // ============================================================
+  // // SERVICE LIST
+  // // ============================================================
+  //
+  // List<Widget> _buildServiceList(
+  //     List<String> products,
+  //     )
+  // {
+  //   final List<Widget> result = [];
+  //
+  //   if (products.contains("RD")) {
+  //     result.add(
+  //       _serviceCard(
+  //         title: "RD",
+  //         subtitle: "Recurring Deposit",
+  //         icon: Icons.savings_outlined,
+  //         color: blue,
+  //         serviceCount: 4,
+  //       ),
+  //     );
+  //   }
+  //
+  //   if (products.contains("RDCL")) {
+  //     if (result.isNotEmpty) {
+  //       result.add(const SizedBox(width: 10));
+  //     }
+  //
+  //     result.add(
+  //       _serviceCard(
+  //         title: "RDCL",
+  //         subtitle: "RD Collection",
+  //         icon: Icons.payments_outlined,
+  //         color: primary,
+  //         serviceCount: 4,
+  //       ),
+  //     );
+  //   }
+  //
+  //   if (products.contains("LOAN")) {
+  //     if (result.isNotEmpty) {
+  //       result.add(const SizedBox(width: 10));
+  //     }
+  //
+  //     result.add(
+  //       _serviceCard(
+  //         title: "LOAN",
+  //         subtitle: "Loan Collection",
+  //         icon: Icons.account_balance_wallet_outlined,
+  //         color: purple,
+  //         serviceCount: 4,
+  //       ),
+  //     );
+  //   }
+  //
+  //   return result;
+  // }
+  //
+  // // ============================================================
+  // // SERVICE CARD
+  // // ============================================================
+  //
+  // Widget _serviceCard({
+  //   required String title,
+  //   required String subtitle,
+  //   required IconData icon,
+  //   required Color color,
+  //   required int serviceCount,
+  // }) {
+  //   return SizedBox(
+  //     width: 155,
+  //     child: _fintechCard(
+  //       child: Padding(
+  //         padding: const EdgeInsets.all(14),
+  //         child: Column(
+  //           crossAxisAlignment:
+  //           CrossAxisAlignment.start,
+  //           children: [
+  //             // =================================================
+  //             // ICON
+  //             // =================================================
+  //
+  //             Container(
+  //               width: 38,
+  //               height: 38,
+  //               decoration: BoxDecoration(
+  //                 color: color.withValues(alpha: 0.08),
+  //                 borderRadius: BorderRadius.circular(10),
+  //               ),
+  //               child: Icon(
+  //                 icon,
+  //                 color: color,
+  //                 size: 19,
+  //               ),
+  //             ),
+  //
+  //             const Spacer(),
+  //
+  //             // =================================================
+  //             // TITLE
+  //             // =================================================
+  //
+  //             Text(
+  //               title,
+  //               style: GoogleFonts.poppins(
+  //                 fontSize: 15,
+  //                 fontWeight: FontWeight.w800,
+  //                 color: textDark,
+  //                 letterSpacing: -0.2,
+  //               ),
+  //             ),
+  //
+  //             const SizedBox(height: 2),
+  //
+  //             Text(
+  //               subtitle,
+  //               maxLines: 1,
+  //               overflow: TextOverflow.ellipsis,
+  //               style: GoogleFonts.inter(
+  //                 fontSize: 9.5,
+  //                 fontWeight: FontWeight.w500,
+  //                 color: textLight,
+  //               ),
+  //             ),
+  //
+  //             const SizedBox(height: 9),
+  //
+  //             Row(
+  //               children: [
+  //                 Text(
+  //                   "$serviceCount services",
+  //                   style: GoogleFonts.inter(
+  //                     fontSize: 9,
+  //                     fontWeight: FontWeight.w700,
+  //                     color: color,
+  //                   ),
+  //                 ),
+  //
+  //                 const Spacer(),
+  //
+  //                 Icon(
+  //                   Icons.arrow_forward_rounded,
+  //                   size: 14,
+  //                   color: color,
+  //                 ),
+  //               ],
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // EMPTY SERVICES
@@ -1365,68 +1605,108 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   // ACCOUNT CARD
   // ============================================================
 
+// ============================================================
+// ACCOUNT CARD
+// ============================================================
+
   Widget _buildAccountCard() {
     final profile = widget.profileData;
 
     return _fintechCard(
-      child: Column(
-        children: [
-          // =====================================================
-          // ACCOUNT HEADER
-          // =====================================================
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(15, 15, 15, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // =====================================================
+            // HEADER
+            // =====================================================
 
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              16,
-              15,
-              16,
-              13,
-            ),
-            child: Row(
+            Row(
               children: [
                 Container(
-                  width: 36,
-                  height: 36,
+                  width: 40,
+                  height: 40,
                   decoration: BoxDecoration(
-                    color: navy.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(10),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        navy.withValues(alpha: 0.11),
+                        navy.withValues(alpha: 0.04),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(
-                    Icons.badge_outlined,
-                    size: 18,
+                    Icons.account_circle_outlined,
+                    size: 20,
                     color: navySoft,
                   ),
                 ),
 
-                const SizedBox(width: 10),
+                const SizedBox(width: 11),
 
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Account information",
+                        style: GoogleFonts.poppins(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: textDark,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+
+                      const SizedBox(height: 2),
+
+                      Text(
+                        "Your registered account details",
+                        style: GoogleFonts.inter(
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w500,
+                          color: textLight,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Optional action
                 InkWell(
                   onTap: _testVoice,
-                  child: Text(
-                    "Account information",
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: textDark,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF7F8FA),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.more_horiz_rounded,
+                      size: 17,
+                      color: textMedium,
                     ),
                   ),
                 ),
               ],
             ),
-          ),
 
-          const Divider(
-            height: 1,
-            color: border,
-          ),
+            const SizedBox(height: 16),
 
-          // =====================================================
-          // FIRST ROW
-          // =====================================================
+            // =====================================================
+            // CONTACT DETAILS
+            // =====================================================
 
-          Padding(
-            padding: const EdgeInsets.all(15),
-            child: Row(
+            _accountSectionTitle("CONTACT DETAILS"),
+
+            const SizedBox(height: 8),
+
+            Row(
               children: [
                 Expanded(
                   child: _accountInfo(
@@ -1436,7 +1716,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                   ),
                 ),
 
-                const SizedBox(width: 15),
+                const SizedBox(width: 10),
 
                 Expanded(
                   child: _accountInfo(
@@ -1447,22 +1727,18 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                 ),
               ],
             ),
-          ),
 
-          const Divider(
-            height: 1,
-            indent: 15,
-            endIndent: 15,
-            color: border,
-          ),
+            const SizedBox(height: 12),
 
-          // =====================================================
-          // SECOND ROW
-          // =====================================================
+            // =====================================================
+            // WORK DETAILS
+            // =====================================================
 
-          Padding(
-            padding: const EdgeInsets.all(15),
-            child: Row(
+            _accountSectionTitle("WORK DETAILS"),
+
+            const SizedBox(height: 8),
+
+            Row(
               children: [
                 Expanded(
                   child: _accountInfo(
@@ -1472,7 +1748,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                   ),
                 ),
 
-                const SizedBox(width: 15),
+                const SizedBox(width: 10),
 
                 Expanded(
                   child: _accountInfo(
@@ -1483,22 +1759,10 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                 ),
               ],
             ),
-          ),
 
-          const Divider(
-            height: 1,
-            indent: 15,
-            endIndent: 15,
-            color: border,
-          ),
+            const SizedBox(height: 10),
 
-          // =====================================================
-          // THIRD ROW
-          // =====================================================
-
-          Padding(
-            padding: const EdgeInsets.all(15),
-            child: Row(
+            Row(
               children: [
                 Expanded(
                   child: _accountInfo(
@@ -1508,7 +1772,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                   ),
                 ),
 
-                const SizedBox(width: 15),
+                const SizedBox(width: 10),
 
                 Expanded(
                   child: _accountInfo(
@@ -1519,25 +1783,133 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                 ),
               ],
             ),
-          ),
 
-          const Divider(
-            height: 1,
-            indent: 15,
-            endIndent: 15,
-            color: border,
-          ),
+            const SizedBox(height: 10),
 
-          // =====================================================
-          // AGENT CODE
-          // =====================================================
+            // =====================================================
+            // AGENT CODE
+            // =====================================================
 
-          Padding(
-            padding: const EdgeInsets.all(15),
-            child: _accountInfo(
+            _accountInfo(
               icon: Icons.numbers_rounded,
               label: "Agent Code",
               value: profile.agentCode,
+              highlighted: true,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+// ============================================================
+// SECTION TITLE
+// ============================================================
+
+  Widget _accountSectionTitle(String title) {
+    return Text(
+      title,
+      style: GoogleFonts.inter(
+        fontSize: 8,
+        fontWeight: FontWeight.w800,
+        color: textLight,
+        letterSpacing: 0.8,
+      ),
+    );
+  }
+
+// ============================================================
+// ACCOUNT INFO
+// ============================================================
+
+  Widget _accountInfo({
+    required IconData icon,
+    required String label,
+    required String? value,
+    bool highlighted = false,
+  }) {
+    final String displayValue =
+    value?.trim().isNotEmpty == true ? value!.trim() : "—";
+
+    return Container(
+      constraints: const BoxConstraints(
+        minHeight: 58,
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 9,
+      ),
+      decoration: BoxDecoration(
+        color: highlighted
+            ? navy.withValues(alpha: 0.035)
+            : const Color(0xFFF9FAFB),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: highlighted
+              ? navy.withValues(alpha: 0.08)
+              : const Color(0xFFF0F1F3),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // -----------------------------------------------------
+          // ICON
+          // -----------------------------------------------------
+
+          Container(
+            width: 31,
+            height: 31,
+            decoration: BoxDecoration(
+              color: highlighted
+                  ? navy.withValues(alpha: 0.08)
+                  : Colors.white,
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: Icon(
+              icon,
+              size: 15,
+              color: highlighted ? navySoft : textMedium,
+            ),
+          ),
+
+          const SizedBox(width: 9),
+
+          // -----------------------------------------------------
+          // TEXT
+          // -----------------------------------------------------
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  label.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 7,
+                    fontWeight: FontWeight.w800,
+                    color: textLight,
+                    letterSpacing: 0.55,
+                  ),
+                ),
+
+                const SizedBox(height: 3),
+
+                Text(
+                  displayValue,
+                  maxLines: highlighted ? 1 : 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                    color: textDark,
+                    height: 1.25,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -1545,75 +1917,258 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
     );
   }
 
-  // ============================================================
-  // ACCOUNT INFO
-  // ============================================================
 
-  Widget _accountInfo({
-    required IconData icon,
-    required String label,
-    required String? value,
-  }) {
-    final String displayValue =
-    value?.trim().isNotEmpty == true
-        ? value!.trim()
-        : "—";
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 30,
-          height: 30,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF7F8FA),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(
-            icon,
-            size: 15,
-            color: textMedium,
-          ),
-        ),
-
-        const SizedBox(width: 8),
-
-        Expanded(
-          child: Column(
-            crossAxisAlignment:
-            CrossAxisAlignment.start,
-            children: [
-              Text(
-                label.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.inter(
-                  fontSize: 7.5,
-                  fontWeight: FontWeight.w700,
-                  color: textLight,
-                  letterSpacing: 0.5,
-                ),
-              ),
-
-              const SizedBox(height: 4),
-
-              Text(
-                displayValue,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.inter(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  color: textDark,
-                  height: 1.3,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
+  //
+  // Widget _buildAccountCard() {
+  //   final profile = widget.profileData;
+  //
+  //   return _fintechCard(
+  //     child: Column(
+  //       children: [
+  //         // =====================================================
+  //         // ACCOUNT HEADER
+  //         // =====================================================
+  //
+  //         Padding(
+  //           padding: const EdgeInsets.fromLTRB(
+  //             16,
+  //             15,
+  //             16,
+  //             13,
+  //           ),
+  //           child: Row(
+  //             children: [
+  //               Container(
+  //                 width: 36,
+  //                 height: 36,
+  //                 decoration: BoxDecoration(
+  //                   color: navy.withValues(alpha: 0.06),
+  //                   borderRadius: BorderRadius.circular(10),
+  //                 ),
+  //                 child: const Icon(
+  //                   Icons.badge_outlined,
+  //                   size: 18,
+  //                   color: navySoft,
+  //                 ),
+  //               ),
+  //
+  //               const SizedBox(width: 10),
+  //
+  //               InkWell(
+  //                 onTap: _testVoice,
+  //                 child: Text(
+  //                   "Account information",
+  //                   style: GoogleFonts.inter(
+  //                     fontSize: 13,
+  //                     fontWeight: FontWeight.w700,
+  //                     color: textDark,
+  //                   ),
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //
+  //         const Divider(
+  //           height: 1,
+  //           color: border,
+  //         ),
+  //
+  //         // =====================================================
+  //         // FIRST ROW
+  //         // =====================================================
+  //
+  //         Padding(
+  //           padding: const EdgeInsets.all(15),
+  //           child: Row(
+  //             children: [
+  //               Expanded(
+  //                 child: _accountInfo(
+  //                   icon: Icons.phone_outlined,
+  //                   label: "Mobile",
+  //                   value: profile.mobileNumber,
+  //                 ),
+  //               ),
+  //
+  //               const SizedBox(width: 15),
+  //
+  //               Expanded(
+  //                 child: _accountInfo(
+  //                   icon: Icons.mail_outline_rounded,
+  //                   label: "Email",
+  //                   value: profile.email,
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //
+  //         const Divider(
+  //           height: 1,
+  //           indent: 15,
+  //           endIndent: 15,
+  //           color: border,
+  //         ),
+  //
+  //         // =====================================================
+  //         // SECOND ROW
+  //         // =====================================================
+  //
+  //         Padding(
+  //           padding: const EdgeInsets.all(15),
+  //           child: Row(
+  //             children: [
+  //               Expanded(
+  //                 child: _accountInfo(
+  //                   icon: Icons.work_outline_rounded,
+  //                   label: "Role",
+  //                   value: profile.role,
+  //                 ),
+  //               ),
+  //
+  //               const SizedBox(width: 15),
+  //
+  //               Expanded(
+  //                 child: _accountInfo(
+  //                   icon: Icons.badge_outlined,
+  //                   label: "Agent ID",
+  //                   value: profile.userId,
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //
+  //         const Divider(
+  //           height: 1,
+  //           indent: 15,
+  //           endIndent: 15,
+  //           color: border,
+  //         ),
+  //
+  //         // =====================================================
+  //         // THIRD ROW
+  //         // =====================================================
+  //
+  //         Padding(
+  //           padding: const EdgeInsets.all(15),
+  //           child: Row(
+  //             children: [
+  //               Expanded(
+  //                 child: _accountInfo(
+  //                   icon: Icons.account_balance_outlined,
+  //                   label: "Branch",
+  //                   value: profile.branchName,
+  //                 ),
+  //               ),
+  //
+  //               const SizedBox(width: 15),
+  //
+  //               Expanded(
+  //                 child: _accountInfo(
+  //                   icon: Icons.tag_rounded,
+  //                   label: "Branch Code",
+  //                   value: profile.branchCode,
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //
+  //         const Divider(
+  //           height: 1,
+  //           indent: 15,
+  //           endIndent: 15,
+  //           color: border,
+  //         ),
+  //
+  //         // =====================================================
+  //         // AGENT CODE
+  //         // =====================================================
+  //
+  //         Padding(
+  //           padding: const EdgeInsets.all(15),
+  //           child: _accountInfo(
+  //             icon: Icons.numbers_rounded,
+  //             label: "Agent Code",
+  //             value: profile.agentCode,
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+  //
+  // // ============================================================
+  // // ACCOUNT INFO
+  // // ============================================================
+  //
+  // Widget _accountInfo({
+  //   required IconData icon,
+  //   required String label,
+  //   required String? value,
+  // })
+  // {
+  //   final String displayValue =
+  //   value?.trim().isNotEmpty == true
+  //       ? value!.trim()
+  //       : "—";
+  //
+  //   return Row(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Container(
+  //         width: 30,
+  //         height: 30,
+  //         decoration: BoxDecoration(
+  //           color: const Color(0xFFF7F8FA),
+  //           borderRadius: BorderRadius.circular(8),
+  //         ),
+  //         child: Icon(
+  //           icon,
+  //           size: 15,
+  //           color: textMedium,
+  //         ),
+  //       ),
+  //
+  //       const SizedBox(width: 8),
+  //
+  //       Expanded(
+  //         child: Column(
+  //           crossAxisAlignment:
+  //           CrossAxisAlignment.start,
+  //           children: [
+  //             Text(
+  //               label.toUpperCase(),
+  //               maxLines: 1,
+  //               overflow: TextOverflow.ellipsis,
+  //               style: GoogleFonts.inter(
+  //                 fontSize: 7.5,
+  //                 fontWeight: FontWeight.w700,
+  //                 color: textLight,
+  //                 letterSpacing: 0.5,
+  //               ),
+  //             ),
+  //
+  //             const SizedBox(height: 4),
+  //
+  //             Text(
+  //               displayValue,
+  //               maxLines: 2,
+  //               overflow: TextOverflow.ellipsis,
+  //               style: GoogleFonts.inter(
+  //                 fontSize: 11.5,
+  //                 fontWeight: FontWeight.w600,
+  //                 color: textDark,
+  //                 height: 1.3,
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 
   // ============================================================
   // MINI INFO
