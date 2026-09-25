@@ -1300,7 +1300,202 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
       ),
     ),
 
-    /*    Padding(
+
+          BlocListener<PaymentBloc, PaymentState>(
+            listener: (BuildContext context, PaymentState state) {
+              if (state is QrPaymentLoaderState) {
+                showProgressDialog(context);
+              }
+              if (state is QrPaymentSuccessState) {
+                Navigator.pop(context);
+                paymentOrderID = state.qrPaymentSuccess.paymentResponseSuccess.orderId;
+                selectedMethod == "Link"
+                    ? Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (BuildContext context) =>
+                            PaymentLinkRequestUi(
+                              customerMobileNumber: "",
+                              paymentLink: state.qrPaymentSuccess
+                                  .paymentResponseSuccess.paymentUrl,
+                            )))
+                    :
+
+
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => NewQrCodePage(
+                      paymentSessionId: state.qrPaymentSuccess
+                          .paymentResponseSuccess.paymentUrl,
+                      amount: amountController.text,
+                      custName: widget.rdclDetailModel.customeName!,
+                      custPhone: "custNumber",
+                      custId: widget.rdclDetailModel.custId!, orderID: paymentOrderID!,
+                      merchantID: widget.rdclDetailModel.eCollectAgentMerchantID!, token: widget.rdclDetailModel.eCollectToken!,
+                    ),
+                  ),
+                );
+              } else if (state is QrPaymentFailState) {
+                Navigator.pop(context);
+                Navigator.pop(context);
+                showAlertDialog(
+                    state.qrPaymentFail.paymentFailResponse.message, context);
+                //print(state.qrPaymentFail.paymentFailResponse.message);
+              } else if (state is CashPaymentSuccessState) {
+                Navigator.pop(context);
+                Navigator.pop(context);
+                paymentOrderID = state.cashPaymentSuccess.cashPaymentSuccessResponse.transactionId;
+                _showSuccessMessage(state.cashPaymentSuccess.cashPaymentSuccessResponse.message);
+                // showAlert(
+                //     state.cashPaymentSuccess.cashPaymentSuccessResponse
+                //         .status ==
+                //         "Y"
+                //         ? "SUCCESS"
+                //         : "FAILED",
+                //     state.cashPaymentSuccess.cashPaymentSuccessResponse.message,
+                //     context);
+              } else if (state is CashPaymentFailState) {
+                Navigator.pop(context);
+              }
+            },
+            child: SizedBox(),
+          ),
+
+        ],
+      ),
+    );
+  }
+
+
+  Widget _label(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 9,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.9,
+        color: Colors.grey.shade500,
+      ),
+    );
+  }
+
+  Widget _financialColumn({
+    required String label,
+    required String value,
+    double valueSize = 14,
+    bool alignEnd = false,
+    bool alignCenter = false,
+  }) {
+    CrossAxisAlignment alignment;
+
+    if (alignEnd) {
+      alignment = CrossAxisAlignment.end;
+    } else if (alignCenter) {
+      alignment = CrossAxisAlignment.center;
+    } else {
+      alignment = CrossAxisAlignment.start;
+    }
+
+    return Column(
+      crossAxisAlignment: alignment,
+      children: [
+        _label(label),
+        const SizedBox(height: 5),
+        Text(
+          value,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: valueSize,
+            fontWeight: FontWeight.w700,
+            color: const Color(0xFF30363D),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _divider() {
+    return Container(
+      height: 1,
+      color: const Color(0xFFEDEFF2),
+    );
+  }
+
+  Widget _financialLabel(String text) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 9,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1,
+        color: Colors.grey.shade500,
+      ),
+    );
+  }
+
+  Widget _summaryMetric({
+    required String label,
+    required String value,
+    bool alignEnd = false,
+  }) {
+    return Column(
+      crossAxisAlignment: alignEnd
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 9,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 0.9,
+            color: Colors.grey.shade500,
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF30363D),
+          ),
+        ),
+      ],
+    );
+  }
+  String _formatDate(String? date) {
+    if (date == null || date.isEmpty) return "-";
+
+    try {
+      final parsed = DateTime.parse(date);
+
+      const months = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+      return "${parsed.day} ${months[parsed.month - 1]} ${parsed.year}";
+    } catch (_) {
+      return date;
+    }
+  }
+
+}
+
+/*    Padding(
             padding: const EdgeInsets.all(16),
             child: BlocBuilder<RdclDuelistBloc, RdclDuelistState>(
               builder: (BuildContext context, RdclDuelistState state) {
@@ -1523,73 +1718,8 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
               },
             ),
           ),*/
-          BlocListener<PaymentBloc, PaymentState>(
-            listener: (BuildContext context, PaymentState state) {
-              if (state is QrPaymentLoaderState) {
-                showProgressDialog(context);
-              }
-              if (state is QrPaymentSuccessState) {
-                Navigator.pop(context);
-                paymentOrderID = state.qrPaymentSuccess.paymentResponseSuccess.orderId;
-                selectedMethod == "Link"
-                    ? Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (BuildContext context) =>
-                            PaymentLinkRequestUi(
-                              customerMobileNumber: "",
-                              paymentLink: state.qrPaymentSuccess
-                                  .paymentResponseSuccess.paymentUrl,
-                            )))
-                    :
 
-
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => NewQrCodePage(
-                      paymentSessionId: state.qrPaymentSuccess
-                          .paymentResponseSuccess.paymentUrl,
-                      amount: amountController.text,
-                      custName: widget.rdclDetailModel.customeName!,
-                      custPhone: "custNumber",
-                      custId: widget.rdclDetailModel.custId!, orderID: paymentOrderID!,
-                      merchantID: widget.rdclDetailModel.eCollectAgentMerchantID!, token: widget.rdclDetailModel.eCollectToken!,
-                    ),
-                  ),
-                );
-              } else if (state is QrPaymentFailState) {
-                Navigator.pop(context);
-                Navigator.pop(context);
-                showAlertDialog(
-                    state.qrPaymentFail.paymentFailResponse.message, context);
-                //print(state.qrPaymentFail.paymentFailResponse.message);
-              } else if (state is CashPaymentSuccessState) {
-                Navigator.pop(context);
-                Navigator.pop(context);
-                paymentOrderID = state.cashPaymentSuccess.cashPaymentSuccessResponse.transactionId;
-                _showSuccessMessage(state.cashPaymentSuccess.cashPaymentSuccessResponse.message);
-                // showAlert(
-                //     state.cashPaymentSuccess.cashPaymentSuccessResponse
-                //         .status ==
-                //         "Y"
-                //         ? "SUCCESS"
-                //         : "FAILED",
-                //     state.cashPaymentSuccess.cashPaymentSuccessResponse.message,
-                //     context);
-              } else if (state is CashPaymentFailState) {
-                Navigator.pop(context);
-              }
-            },
-            child: SizedBox(),
-          ),
-
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInfoRow({
+/*  Widget _buildInfoRow({
     required IconData icon,
     required Color iconColor,
     required String label,
@@ -1703,131 +1833,4 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
         ],
       ),
     );
-  }
-  Widget _label(String text) {
-    return Text(
-      text,
-      style: TextStyle(
-        fontSize: 9,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 0.9,
-        color: Colors.grey.shade500,
-      ),
-    );
-  }
-
-  Widget _financialColumn({
-    required String label,
-    required String value,
-    double valueSize = 14,
-    bool alignEnd = false,
-    bool alignCenter = false,
-  }) {
-    CrossAxisAlignment alignment;
-
-    if (alignEnd) {
-      alignment = CrossAxisAlignment.end;
-    } else if (alignCenter) {
-      alignment = CrossAxisAlignment.center;
-    } else {
-      alignment = CrossAxisAlignment.start;
-    }
-
-    return Column(
-      crossAxisAlignment: alignment,
-      children: [
-        _label(label),
-        const SizedBox(height: 5),
-        Text(
-          value,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: valueSize,
-            fontWeight: FontWeight.w700,
-            color: const Color(0xFF30363D),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _divider() {
-    return Container(
-      height: 1,
-      color: const Color(0xFFEDEFF2),
-    );
-  }
-
-  Widget _financialLabel(String text) {
-    return Text(
-      text,
-      style: TextStyle(
-        fontSize: 9,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 1,
-        color: Colors.grey.shade500,
-      ),
-    );
-  }
-
-  Widget _summaryMetric({
-    required String label,
-    required String value,
-    bool alignEnd = false,
-  }) {
-    return Column(
-      crossAxisAlignment: alignEnd
-          ? CrossAxisAlignment.end
-          : CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 9,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0.9,
-            color: Colors.grey.shade500,
-          ),
-        ),
-        const SizedBox(height: 5),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF30363D),
-          ),
-        ),
-      ],
-    );
-  }
-  String _formatDate(String? date) {
-    if (date == null || date.isEmpty) return "-";
-
-    try {
-      final parsed = DateTime.parse(date);
-
-      const months = [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec",
-      ];
-
-      return "${parsed.day} ${months[parsed.month - 1]} ${parsed.year}";
-    } catch (_) {
-      return date;
-    }
-  }
-
-}
-
+  }*/

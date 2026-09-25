@@ -52,57 +52,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     super.initState();
     getSharedData();
   }
-  // ---------------------------------------------------------------------------
-  // GET SHARED DATA
-  // ---------------------------------------------------------------------------
 
-  /*Future<void> getSharedData() async {
-    final integrationStatus = await SharedPref.shared.getECollectMerchantIntegrationStatus();
-    final branCode = await SharedPref.shared.getECollectMerchantBranchCode();
-    final type = await SharedPref.shared.getECollectTypeList();
-    final result = await Future.wait([
-      SharedPref.shared.getECollectExternalBranchCode(),
-      SharedPref.shared.getExternalAgentID(),
-      SharedPref.shared.getECollectUrlList(),
-      SharedPref.shared.getECollectUserToken(),
-      SharedPref.shared.getECollectMerchantName(),
-      SharedPref.shared.getECollectMerchantID(),
-      SharedPref.shared.getECollectUserNumber(),
-      SharedPref.shared.getFcmToken(),
-      SharedPref.shared.getECollectUserID(),
-      SharedPref.shared.getECollectUserEmail(),
-      SharedPref.shared.getECollectMerchantRegName(),
-      SharedPref.shared.getECollectBranchName(),
-      SharedPref.shared.getECollectUserRole(),
-      SharedPref.shared.getECollectCommRate(),
-      SharedPref.shared.getECollectActiveStatus(),
-      SharedPref.shared.getECollectVerifyStatus(),
-      SharedPref.shared.getECollectMerchantIntegrationStatus(),
-    ]);
-    eCollectBranchID = result[0] as String;
-    eCollectAgentID = result[1] as String;
-    eCollectUrlList = result[2] as List<String>;
-    eCollectUserToken = result[3] as String;
-    eCollectUserName = result[4] as String;
-    eCollectMerchantId = result[5] as String;
-    eCollectMerchantNumber = result[6] as String;
-    fcmToken = result[7] as String;
-    eCollectUserID = result[8] as String;
-    eCollectMerchantEmail = result[9] as String;
-    eCollectMerchantRegName = result[10] as String;
-    eCollectBranchName = result[11] as String;
-    eCollectUserRole = result[12] as String;
-    eCollectCommRate = result[13] as String;
-    eCollectActiveStatus = result[14] as bool;
-    eCollectVerifyStatus = result[15] as bool;
-    if (!mounted) return;
-    setState(() {
-      this.integrationStatus = integrationStatus;
-      this.branCode = branCode;
-      this.type = type;
-      isLoading = false;
-    });
-  }*/
 
   Future<void> getSharedData() async {
     try {
@@ -966,3 +916,54 @@ Future<bool> _showExitConfirmationDialog(BuildContext context) async {
 //
 //   return result ?? false;
 // }
+// ---------------------------------------------------------------------------
+// GET SHARED DATA
+// ---------------------------------------------------------------------------
+
+/*Future<void> getSharedData() async {
+    final integrationStatus = await SharedPref.shared.getECollectMerchantIntegrationStatus();
+    final branCode = await SharedPref.shared.getECollectMerchantBranchCode();
+    final type = await SharedPref.shared.getECollectTypeList();
+    final result = await Future.wait([
+      SharedPref.shared.getECollectExternalBranchCode(),
+      SharedPref.shared.getExternalAgentID(),
+      SharedPref.shared.getECollectUrlList(),
+      SharedPref.shared.getECollectUserToken(),
+      SharedPref.shared.getECollectMerchantName(),
+      SharedPref.shared.getECollectMerchantID(),
+      SharedPref.shared.getECollectUserNumber(),
+      SharedPref.shared.getFcmToken(),
+      SharedPref.shared.getECollectUserID(),
+      SharedPref.shared.getECollectUserEmail(),
+      SharedPref.shared.getECollectMerchantRegName(),
+      SharedPref.shared.getECollectBranchName(),
+      SharedPref.shared.getECollectUserRole(),
+      SharedPref.shared.getECollectCommRate(),
+      SharedPref.shared.getECollectActiveStatus(),
+      SharedPref.shared.getECollectVerifyStatus(),
+      SharedPref.shared.getECollectMerchantIntegrationStatus(),
+    ]);
+    eCollectBranchID = result[0] as String;
+    eCollectAgentID = result[1] as String;
+    eCollectUrlList = result[2] as List<String>;
+    eCollectUserToken = result[3] as String;
+    eCollectUserName = result[4] as String;
+    eCollectMerchantId = result[5] as String;
+    eCollectMerchantNumber = result[6] as String;
+    fcmToken = result[7] as String;
+    eCollectUserID = result[8] as String;
+    eCollectMerchantEmail = result[9] as String;
+    eCollectMerchantRegName = result[10] as String;
+    eCollectBranchName = result[11] as String;
+    eCollectUserRole = result[12] as String;
+    eCollectCommRate = result[13] as String;
+    eCollectActiveStatus = result[14] as bool;
+    eCollectVerifyStatus = result[15] as bool;
+    if (!mounted) return;
+    setState(() {
+      this.integrationStatus = integrationStatus;
+      this.branCode = branCode;
+      this.type = type;
+      isLoading = false;
+    });
+  }*/

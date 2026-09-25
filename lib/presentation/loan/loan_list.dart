@@ -1087,7 +1087,16 @@ Widget _buildFintechInfo({
     ],
   );
 }
-
+Widget _buildSkeleton({double width = 100, double height = 12}) {
+  return Container(
+    width: width,
+    height: height,
+    decoration: BoxDecoration(
+      color: Colors.grey.shade300,
+      borderRadius: BorderRadius.circular(6),
+    ),
+  );
+}
 // Widget _buildMetricDivider() {
 //   return Container(
 //     width: 1,
@@ -1147,14 +1156,3 @@ Widget _buildFintechInfo({
 //     ],
 //   );
 // }
-
-Widget _buildSkeleton({double width = 100, double height = 12}) {
-  return Container(
-    width: width,
-    height: height,
-    decoration: BoxDecoration(
-      color: Colors.grey.shade300,
-      borderRadius: BorderRadius.circular(6),
-    ),
-  );
-}

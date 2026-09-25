@@ -235,287 +235,6 @@ class _MobileNumberVerificationPageState
                 ),
               ),
 
-              // ============================================================
-              // FORM SECTION
-              // ============================================================
-
-              // Padding(
-              //   padding: const EdgeInsets.fromLTRB(24, 28, 24, 30),
-              //   child: Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //
-              //       Text(
-              //         "Mobile Number",
-              //         style: GoogleFonts.poppins(
-              //           color: textDark,
-              //           fontSize: 15,
-              //           fontWeight: FontWeight.w600,
-              //         ),
-              //       ),
-              //
-              //       const SizedBox(height: 9),
-              //
-              //       // Mobile number field
-              //       Container(
-              //         decoration: BoxDecoration(
-              //           color: Colors.white,
-              //           borderRadius: BorderRadius.circular(14),
-              //           border: Border.all(
-              //             color: borderColor,
-              //           ),
-              //           boxShadow: [
-              //             BoxShadow(
-              //               color: primary.withValues(alpha: 0.05),
-              //               blurRadius: 18,
-              //               offset: const Offset(0, 6),
-              //             ),
-              //           ],
-              //         ),
-              //
-              //         child: Padding(
-              //           padding: const EdgeInsets.symmetric(horizontal: 16),
-              //           child: Row(
-              //             children: [
-              //
-              //               // Country code
-              //               Text(
-              //                 "+91",
-              //                 style: GoogleFonts.poppins(
-              //                   color: textDark,
-              //                   fontSize: 15,
-              //                   fontWeight: FontWeight.w600,
-              //                 ),
-              //               ),
-              //
-              //               const SizedBox(width: 12),
-              //
-              //               Container(
-              //                 height: 28,
-              //                 width: 1,
-              //                 color: borderColor,
-              //               ),
-              //
-              //               const SizedBox(width: 12),
-              //
-              //               Expanded(
-              //                 child: TextField(
-              //                   controller: _mobileNumberController,
-              //                   keyboardType: TextInputType.phone,
-              //
-              //                   style: GoogleFonts.poppins(
-              //                     color: textDark,
-              //                     fontSize: 15.5,
-              //                     fontWeight: FontWeight.w500,
-              //                   ),
-              //
-              //                   decoration: InputDecoration(
-              //                     border: InputBorder.none,
-              //                     hintText: "Enter 10 digit number",
-              //                     hintStyle: GoogleFonts.poppins(
-              //                       color: textSecondary.withValues(
-              //                         alpha: 0.65,
-              //                       ),
-              //                       fontSize: 14,
-              //                     ),
-              //                     contentPadding:
-              //                     const EdgeInsets.symmetric(
-              //                       vertical: 17,
-              //                     ),
-              //                   ),
-              //
-              //                   inputFormatters: <TextInputFormatter>[
-              //                     LengthLimitingTextInputFormatter(10),
-              //                     FilteringTextInputFormatter.digitsOnly,
-              //                   ],
-              //
-              //                   onChanged: (value) {
-              //                     if (value.isNotEmpty &&
-              //                         value.length < 10) {
-              //                       setState(() {
-              //                         errorMsg =
-              //                         "Please enter 10 digits";
-              //                       });
-              //                     } else {
-              //                       setState(() {
-              //                         errorMsg = null;
-              //                       });
-              //                     }
-              //                   },
-              //                 ),
-              //               ),
-              //
-              //               // Verification indicator
-              //               if (_mobileNumberController.text.length == 10)
-              //                 const Icon(
-              //                   Icons.check_circle_rounded,
-              //                   color: accent,
-              //                   size: 22,
-              //                 ),
-              //             ],
-              //           ),
-              //         ),
-              //       ),
-              //
-              //       if (errorMsg != null)
-              //         Padding(
-              //           padding: const EdgeInsets.only(
-              //             top: 7,
-              //             left: 5,
-              //           ),
-              //           child: Text(
-              //             errorMsg!,
-              //             style: GoogleFonts.poppins(
-              //               color: errorColor,
-              //               fontSize: 12,
-              //               fontWeight: FontWeight.w500,
-              //             ),
-              //           ),
-              //         ),
-              //
-              //       const SizedBox(height: 20),
-              //
-              //       // ======================================================
-              //       // TERMS
-              //       // ======================================================
-              //
-              //       Container(
-              //         padding: const EdgeInsets.symmetric(
-              //           horizontal: 12,
-              //           vertical: 10,
-              //         ),
-              //         decoration: BoxDecoration(
-              //           color: Colors.white,
-              //           borderRadius: BorderRadius.circular(14),
-              //           border: Border.all(
-              //             color: borderColor,
-              //           ),
-              //         ),
-              //
-              //         child: Row(
-              //           children: [
-              //
-              //             Transform.scale(
-              //               scale: 0.9,
-              //               child: Checkbox(
-              //                 value: isChecked,
-              //                 onChanged: (bool? newValue) {
-              //                   setState(() {
-              //                     isChecked = newValue ?? false;
-              //                   });
-              //                 },
-              //                 activeColor: accent,
-              //                 checkColor: Colors.white,
-              //                 side: const BorderSide(
-              //                   color: Color(0xFFB7C3D0),
-              //                   width: 1.5,
-              //                 ),
-              //                 shape: RoundedRectangleBorder(
-              //                   borderRadius: BorderRadius.circular(5),
-              //                 ),
-              //               ),
-              //             ),
-              //
-              //             const SizedBox(width: 4),
-              //
-              //             Expanded(
-              //               child: RichText(
-              //                 text: TextSpan(
-              //                   style: GoogleFonts.poppins(
-              //                     fontSize: 11.5,
-              //                     color: textSecondary,
-              //                     height: 1.45,
-              //                   ),
-              //                   children: [
-              //
-              //                     const TextSpan(
-              //                       text: "By continuing, you agree to our ",
-              //                     ),
-              //
-              //                     TextSpan(
-              //                       text: "Terms & Conditions",
-              //                       style: GoogleFonts.poppins(
-              //                         color: primary,
-              //                         fontWeight: FontWeight.w600,
-              //                       ),
-              //                       recognizer: TapGestureRecognizer()
-              //                         ..onTap = () async {
-              //                           if (await canLaunchUrl(
-              //                             Uri.parse(termsUrl),
-              //                           )) {
-              //                             await launchUrl(
-              //                               Uri.parse(termsUrl),
-              //                             );
-              //                           }
-              //                         },
-              //                     ),
-              //
-              //                     const TextSpan(text: " and "),
-              //
-              //                     TextSpan(
-              //                       text: "Privacy Policy",
-              //                       style: GoogleFonts.poppins(
-              //                         color: primary,
-              //                         fontWeight: FontWeight.w600,
-              //                       ),
-              //                       recognizer: TapGestureRecognizer()
-              //                         ..onTap = () async {
-              //                           if (await canLaunchUrl(
-              //                             Uri.parse(privacyUrl),
-              //                           )) {
-              //                             await launchUrl(
-              //                               Uri.parse(privacyUrl),
-              //                             );
-              //                           }
-              //                         },
-              //                     ),
-              //                   ],
-              //                 ),
-              //               ),
-              //             ),
-              //           ],
-              //         ),
-              //       ),
-              //
-              //       const SizedBox(height: 26),
-              //
-              //       // ======================================================
-              //       // LOGIN BUTTON
-              //       // ======================================================
-              //
-              //       SizedBox(
-              //         width: double.infinity,
-              //         height: 54,
-              //         child: confirmButton(context),
-              //       ),
-              //
-              //       const SizedBox(height: 20),
-              //
-              //       // Security message
-              //       Center(
-              //         child: Row(
-              //           mainAxisSize: MainAxisSize.min,
-              //           children: [
-              //             const Icon(
-              //               Icons.lock_outline_rounded,
-              //               size: 15,
-              //               color: textSecondary,
-              //             ),
-              //             const SizedBox(width: 6),
-              //             Text(
-              //               "Your information is encrypted and secure",
-              //               style: GoogleFonts.poppins(
-              //                 color: textSecondary,
-              //                 fontSize: 10.5,
-              //               ),
-              //             ),
-              //           ],
-              //         ),
-              //       ),
-              //     ],
-              //   ),
-              // ),
-
       Padding(
       padding: const EdgeInsets.fromLTRB(24, 26, 24, 30),
       child: Column(
@@ -766,45 +485,9 @@ class _MobileNumberVerificationPageState
                     );
                   },
               ),
-              // TextSpan(
-              //   text: "Terms & Conditions",
-              //   style: GoogleFonts.poppins(
-              //     color: primary,
-              //     fontSize: 11,
-              //     fontWeight: FontWeight.w600,
-              //     height: 1.55,
-              //   ),
-              //   recognizer: TapGestureRecognizer()
-              //     ..onTap = () async {
-              //       final uri = Uri.parse(termsUrl);
-              //
-              //       if (await canLaunchUrl(uri)) {
-              //         await launchUrl(uri);
-              //       }
-              //     },
-              // ),
-
               const TextSpan(
                 text: " and ",
               ),
-
-              // TextSpan(
-              //   text: "Privacy Policy",
-              //   style: GoogleFonts.poppins(
-              //     color: primary,
-              //     fontSize: 11,
-              //     fontWeight: FontWeight.w600,
-              //     height: 1.55,
-              //   ),
-              //   recognizer: TapGestureRecognizer()
-              //     ..onTap = () async {
-              //       final uri = Uri.parse(privacyUrl);
-              //
-              //       if (await canLaunchUrl(uri)) {
-              //         await launchUrl(uri);
-              //       }
-              //     },
-              // ),
               TextSpan(
                 text: "Privacy Policy",
                 style: GoogleFonts.poppins(
@@ -1146,7 +829,40 @@ class _MobileNumberVerificationPageState
 
 }
 
-
+// TextSpan(
+//   text: "Terms & Conditions",
+//   style: GoogleFonts.poppins(
+//     color: primary,
+//     fontSize: 11,
+//     fontWeight: FontWeight.w600,
+//     height: 1.55,
+//   ),
+//   recognizer: TapGestureRecognizer()
+//     ..onTap = () async {
+//       final uri = Uri.parse(termsUrl);
+//
+//       if (await canLaunchUrl(uri)) {
+//         await launchUrl(uri);
+//       }
+//     },
+// ),
+// TextSpan(
+//   text: "Privacy Policy",
+//   style: GoogleFonts.poppins(
+//     color: primary,
+//     fontSize: 11,
+//     fontWeight: FontWeight.w600,
+//     height: 1.55,
+//   ),
+//   recognizer: TapGestureRecognizer()
+//     ..onTap = () async {
+//       final uri = Uri.parse(privacyUrl);
+//
+//       if (await canLaunchUrl(uri)) {
+//         await launchUrl(uri);
+//       }
+//     },
+// ),
 // class MobileNumberVerificationPage extends StatefulWidget {
 //   const MobileNumberVerificationPage({super.key});
 //
@@ -1615,3 +1331,283 @@ class _MobileNumberVerificationPageState
 //     );
 //   }
 // }
+// ============================================================
+// FORM SECTION
+// ============================================================
+
+// Padding(
+//   padding: const EdgeInsets.fromLTRB(24, 28, 24, 30),
+//   child: Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//
+//       Text(
+//         "Mobile Number",
+//         style: GoogleFonts.poppins(
+//           color: textDark,
+//           fontSize: 15,
+//           fontWeight: FontWeight.w600,
+//         ),
+//       ),
+//
+//       const SizedBox(height: 9),
+//
+//       // Mobile number field
+//       Container(
+//         decoration: BoxDecoration(
+//           color: Colors.white,
+//           borderRadius: BorderRadius.circular(14),
+//           border: Border.all(
+//             color: borderColor,
+//           ),
+//           boxShadow: [
+//             BoxShadow(
+//               color: primary.withValues(alpha: 0.05),
+//               blurRadius: 18,
+//               offset: const Offset(0, 6),
+//             ),
+//           ],
+//         ),
+//
+//         child: Padding(
+//           padding: const EdgeInsets.symmetric(horizontal: 16),
+//           child: Row(
+//             children: [
+//
+//               // Country code
+//               Text(
+//                 "+91",
+//                 style: GoogleFonts.poppins(
+//                   color: textDark,
+//                   fontSize: 15,
+//                   fontWeight: FontWeight.w600,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 12),
+//
+//               Container(
+//                 height: 28,
+//                 width: 1,
+//                 color: borderColor,
+//               ),
+//
+//               const SizedBox(width: 12),
+//
+//               Expanded(
+//                 child: TextField(
+//                   controller: _mobileNumberController,
+//                   keyboardType: TextInputType.phone,
+//
+//                   style: GoogleFonts.poppins(
+//                     color: textDark,
+//                     fontSize: 15.5,
+//                     fontWeight: FontWeight.w500,
+//                   ),
+//
+//                   decoration: InputDecoration(
+//                     border: InputBorder.none,
+//                     hintText: "Enter 10 digit number",
+//                     hintStyle: GoogleFonts.poppins(
+//                       color: textSecondary.withValues(
+//                         alpha: 0.65,
+//                       ),
+//                       fontSize: 14,
+//                     ),
+//                     contentPadding:
+//                     const EdgeInsets.symmetric(
+//                       vertical: 17,
+//                     ),
+//                   ),
+//
+//                   inputFormatters: <TextInputFormatter>[
+//                     LengthLimitingTextInputFormatter(10),
+//                     FilteringTextInputFormatter.digitsOnly,
+//                   ],
+//
+//                   onChanged: (value) {
+//                     if (value.isNotEmpty &&
+//                         value.length < 10) {
+//                       setState(() {
+//                         errorMsg =
+//                         "Please enter 10 digits";
+//                       });
+//                     } else {
+//                       setState(() {
+//                         errorMsg = null;
+//                       });
+//                     }
+//                   },
+//                 ),
+//               ),
+//
+//               // Verification indicator
+//               if (_mobileNumberController.text.length == 10)
+//                 const Icon(
+//                   Icons.check_circle_rounded,
+//                   color: accent,
+//                   size: 22,
+//                 ),
+//             ],
+//           ),
+//         ),
+//       ),
+//
+//       if (errorMsg != null)
+//         Padding(
+//           padding: const EdgeInsets.only(
+//             top: 7,
+//             left: 5,
+//           ),
+//           child: Text(
+//             errorMsg!,
+//             style: GoogleFonts.poppins(
+//               color: errorColor,
+//               fontSize: 12,
+//               fontWeight: FontWeight.w500,
+//             ),
+//           ),
+//         ),
+//
+//       const SizedBox(height: 20),
+//
+//       // ======================================================
+//       // TERMS
+//       // ======================================================
+//
+//       Container(
+//         padding: const EdgeInsets.symmetric(
+//           horizontal: 12,
+//           vertical: 10,
+//         ),
+//         decoration: BoxDecoration(
+//           color: Colors.white,
+//           borderRadius: BorderRadius.circular(14),
+//           border: Border.all(
+//             color: borderColor,
+//           ),
+//         ),
+//
+//         child: Row(
+//           children: [
+//
+//             Transform.scale(
+//               scale: 0.9,
+//               child: Checkbox(
+//                 value: isChecked,
+//                 onChanged: (bool? newValue) {
+//                   setState(() {
+//                     isChecked = newValue ?? false;
+//                   });
+//                 },
+//                 activeColor: accent,
+//                 checkColor: Colors.white,
+//                 side: const BorderSide(
+//                   color: Color(0xFFB7C3D0),
+//                   width: 1.5,
+//                 ),
+//                 shape: RoundedRectangleBorder(
+//                   borderRadius: BorderRadius.circular(5),
+//                 ),
+//               ),
+//             ),
+//
+//             const SizedBox(width: 4),
+//
+//             Expanded(
+//               child: RichText(
+//                 text: TextSpan(
+//                   style: GoogleFonts.poppins(
+//                     fontSize: 11.5,
+//                     color: textSecondary,
+//                     height: 1.45,
+//                   ),
+//                   children: [
+//
+//                     const TextSpan(
+//                       text: "By continuing, you agree to our ",
+//                     ),
+//
+//                     TextSpan(
+//                       text: "Terms & Conditions",
+//                       style: GoogleFonts.poppins(
+//                         color: primary,
+//                         fontWeight: FontWeight.w600,
+//                       ),
+//                       recognizer: TapGestureRecognizer()
+//                         ..onTap = () async {
+//                           if (await canLaunchUrl(
+//                             Uri.parse(termsUrl),
+//                           )) {
+//                             await launchUrl(
+//                               Uri.parse(termsUrl),
+//                             );
+//                           }
+//                         },
+//                     ),
+//
+//                     const TextSpan(text: " and "),
+//
+//                     TextSpan(
+//                       text: "Privacy Policy",
+//                       style: GoogleFonts.poppins(
+//                         color: primary,
+//                         fontWeight: FontWeight.w600,
+//                       ),
+//                       recognizer: TapGestureRecognizer()
+//                         ..onTap = () async {
+//                           if (await canLaunchUrl(
+//                             Uri.parse(privacyUrl),
+//                           )) {
+//                             await launchUrl(
+//                               Uri.parse(privacyUrl),
+//                             );
+//                           }
+//                         },
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//
+//       const SizedBox(height: 26),
+//
+//       // ======================================================
+//       // LOGIN BUTTON
+//       // ======================================================
+//
+//       SizedBox(
+//         width: double.infinity,
+//         height: 54,
+//         child: confirmButton(context),
+//       ),
+//
+//       const SizedBox(height: 20),
+//
+//       // Security message
+//       Center(
+//         child: Row(
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             const Icon(
+//               Icons.lock_outline_rounded,
+//               size: 15,
+//               color: textSecondary,
+//             ),
+//             const SizedBox(width: 6),
+//             Text(
+//               "Your information is encrypted and secure",
+//               style: GoogleFonts.poppins(
+//                 color: textSecondary,
+//                 fontSize: 10.5,
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     ],
+//   ),
+// ),

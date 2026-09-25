@@ -1,4 +1,5 @@
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../core/payment_voice_service.dart';
 import '../../core/utils.dart';
 import '../../data/e_collect_bloc/authentication_bloc/authentication_bloc.dart';
@@ -1020,88 +1021,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   // FINANCIAL CARD
   // ============================================================
 
-  Widget _buildFinancialCard() {
-    final profile = widget.profileData;
 
-    final String commission =
-        profile.commissionRate?.toString() ?? "0";
-
-    return _fintechCard(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            // ===================================================
-            // COMMISSION ICON
-            // ===================================================
-
-            Container(
-              width: 45,
-              height: 45,
-              decoration: BoxDecoration(
-                color: primary.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(
-                Icons.percent_rounded,
-                color: primary,
-                size: 21,
-              ),
-            ),
-
-            const SizedBox(width: 13),
-
-            // ===================================================
-            // LABEL
-            // ===================================================
-
-            Expanded(
-              child: Column(
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "COLLECTION COMMISSION",
-                    style: GoogleFonts.inter(
-                      fontSize: 8.5,
-                      fontWeight: FontWeight.w700,
-                      color: textLight,
-                      letterSpacing: 0.6,
-                    ),
-                  ),
-
-                  const SizedBox(height: 4),
-
-                  Text(
-                    "Commission rate",
-                    style: GoogleFonts.inter(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: textMedium,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // ===================================================
-            // RATE
-            // ===================================================
-
-            Text(
-              "$commission%",
-              style: GoogleFonts.poppins(
-                fontSize: 23,
-                fontWeight: FontWeight.w800,
-                color: primary,
-                letterSpacing: -0.8,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   // ============================================================
   // SERVICES
@@ -1345,235 +1265,6 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   }
 
 
-  //
-  // Widget _buildServices() {
-  //   final products =
-  //       widget.profileData.enabledProducts ?? <String>[];
-  //
-  //   final List<Widget> services = [];
-  //
-  //   if (products.contains("RD")) {
-  //     services.add(
-  //       Expanded(
-  //         child: _serviceCard(
-  //           title: "RD",
-  //           subtitle: "Recurring Deposit",
-  //           icon: Icons.savings_outlined,
-  //           color: blue,
-  //           serviceCount: 4,
-  //         ),
-  //       ),
-  //     );
-  //   }
-  //
-  //   if (products.contains("RDCL")) {
-  //     if (services.isNotEmpty) {
-  //       services.add(const SizedBox(width: 10));
-  //     }
-  //
-  //     services.add(
-  //       Expanded(
-  //         child: _serviceCard(
-  //           title: "RDCL",
-  //           subtitle: "RD Collection",
-  //           icon: Icons.payments_outlined,
-  //           color: primary,
-  //           serviceCount: 4,
-  //         ),
-  //       ),
-  //     );
-  //   }
-  //
-  //   if (products.contains("LOAN")) {
-  //     if (services.isNotEmpty) {
-  //       services.add(const SizedBox(width: 10));
-  //     }
-  //
-  //     services.add(
-  //       Expanded(
-  //         child: _serviceCard(
-  //           title: "LOAN",
-  //           subtitle: "Loan Collection",
-  //           icon: Icons.account_balance_wallet_outlined,
-  //           color: purple,
-  //           serviceCount: 4,
-  //         ),
-  //       ),
-  //     );
-  //   }
-  //
-  //   if (services.isEmpty) {
-  //     return _emptyServicesCard();
-  //   }
-  //
-  //   // Keep the row safe for 2 services.
-  //   // If 3 services exist, make them horizontally scrollable.
-  //   return SizedBox(
-  //     height: 157,
-  //     child: ListView(
-  //       scrollDirection: Axis.horizontal,
-  //       physics: const BouncingScrollPhysics(),
-  //       children: _buildServiceList(products),
-  //     ),
-  //   );
-  // }
-  //
-  // // ============================================================
-  // // SERVICE LIST
-  // // ============================================================
-  //
-  // List<Widget> _buildServiceList(
-  //     List<String> products,
-  //     )
-  // {
-  //   final List<Widget> result = [];
-  //
-  //   if (products.contains("RD")) {
-  //     result.add(
-  //       _serviceCard(
-  //         title: "RD",
-  //         subtitle: "Recurring Deposit",
-  //         icon: Icons.savings_outlined,
-  //         color: blue,
-  //         serviceCount: 4,
-  //       ),
-  //     );
-  //   }
-  //
-  //   if (products.contains("RDCL")) {
-  //     if (result.isNotEmpty) {
-  //       result.add(const SizedBox(width: 10));
-  //     }
-  //
-  //     result.add(
-  //       _serviceCard(
-  //         title: "RDCL",
-  //         subtitle: "RD Collection",
-  //         icon: Icons.payments_outlined,
-  //         color: primary,
-  //         serviceCount: 4,
-  //       ),
-  //     );
-  //   }
-  //
-  //   if (products.contains("LOAN")) {
-  //     if (result.isNotEmpty) {
-  //       result.add(const SizedBox(width: 10));
-  //     }
-  //
-  //     result.add(
-  //       _serviceCard(
-  //         title: "LOAN",
-  //         subtitle: "Loan Collection",
-  //         icon: Icons.account_balance_wallet_outlined,
-  //         color: purple,
-  //         serviceCount: 4,
-  //       ),
-  //     );
-  //   }
-  //
-  //   return result;
-  // }
-  //
-  // // ============================================================
-  // // SERVICE CARD
-  // // ============================================================
-  //
-  // Widget _serviceCard({
-  //   required String title,
-  //   required String subtitle,
-  //   required IconData icon,
-  //   required Color color,
-  //   required int serviceCount,
-  // }) {
-  //   return SizedBox(
-  //     width: 155,
-  //     child: _fintechCard(
-  //       child: Padding(
-  //         padding: const EdgeInsets.all(14),
-  //         child: Column(
-  //           crossAxisAlignment:
-  //           CrossAxisAlignment.start,
-  //           children: [
-  //             // =================================================
-  //             // ICON
-  //             // =================================================
-  //
-  //             Container(
-  //               width: 38,
-  //               height: 38,
-  //               decoration: BoxDecoration(
-  //                 color: color.withValues(alpha: 0.08),
-  //                 borderRadius: BorderRadius.circular(10),
-  //               ),
-  //               child: Icon(
-  //                 icon,
-  //                 color: color,
-  //                 size: 19,
-  //               ),
-  //             ),
-  //
-  //             const Spacer(),
-  //
-  //             // =================================================
-  //             // TITLE
-  //             // =================================================
-  //
-  //             Text(
-  //               title,
-  //               style: GoogleFonts.poppins(
-  //                 fontSize: 15,
-  //                 fontWeight: FontWeight.w800,
-  //                 color: textDark,
-  //                 letterSpacing: -0.2,
-  //               ),
-  //             ),
-  //
-  //             const SizedBox(height: 2),
-  //
-  //             Text(
-  //               subtitle,
-  //               maxLines: 1,
-  //               overflow: TextOverflow.ellipsis,
-  //               style: GoogleFonts.inter(
-  //                 fontSize: 9.5,
-  //                 fontWeight: FontWeight.w500,
-  //                 color: textLight,
-  //               ),
-  //             ),
-  //
-  //             const SizedBox(height: 9),
-  //
-  //             Row(
-  //               children: [
-  //                 Text(
-  //                   "$serviceCount services",
-  //                   style: GoogleFonts.inter(
-  //                     fontSize: 9,
-  //                     fontWeight: FontWeight.w700,
-  //                     color: color,
-  //                   ),
-  //                 ),
-  //
-  //                 const Spacer(),
-  //
-  //                 Icon(
-  //                   Icons.arrow_forward_rounded,
-  //                   size: 14,
-  //                   color: color,
-  //                 ),
-  //               ],
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
-
-  // ============================================================
-  // EMPTY SERVICES
-  // ============================================================
 
   Widget _emptyServicesCard() {
     return _fintechCard(
@@ -1918,261 +1609,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   }
 
 
-  //
-  // Widget _buildAccountCard() {
-  //   final profile = widget.profileData;
-  //
-  //   return _fintechCard(
-  //     child: Column(
-  //       children: [
-  //         // =====================================================
-  //         // ACCOUNT HEADER
-  //         // =====================================================
-  //
-  //         Padding(
-  //           padding: const EdgeInsets.fromLTRB(
-  //             16,
-  //             15,
-  //             16,
-  //             13,
-  //           ),
-  //           child: Row(
-  //             children: [
-  //               Container(
-  //                 width: 36,
-  //                 height: 36,
-  //                 decoration: BoxDecoration(
-  //                   color: navy.withValues(alpha: 0.06),
-  //                   borderRadius: BorderRadius.circular(10),
-  //                 ),
-  //                 child: const Icon(
-  //                   Icons.badge_outlined,
-  //                   size: 18,
-  //                   color: navySoft,
-  //                 ),
-  //               ),
-  //
-  //               const SizedBox(width: 10),
-  //
-  //               InkWell(
-  //                 onTap: _testVoice,
-  //                 child: Text(
-  //                   "Account information",
-  //                   style: GoogleFonts.inter(
-  //                     fontSize: 13,
-  //                     fontWeight: FontWeight.w700,
-  //                     color: textDark,
-  //                   ),
-  //                 ),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //
-  //         const Divider(
-  //           height: 1,
-  //           color: border,
-  //         ),
-  //
-  //         // =====================================================
-  //         // FIRST ROW
-  //         // =====================================================
-  //
-  //         Padding(
-  //           padding: const EdgeInsets.all(15),
-  //           child: Row(
-  //             children: [
-  //               Expanded(
-  //                 child: _accountInfo(
-  //                   icon: Icons.phone_outlined,
-  //                   label: "Mobile",
-  //                   value: profile.mobileNumber,
-  //                 ),
-  //               ),
-  //
-  //               const SizedBox(width: 15),
-  //
-  //               Expanded(
-  //                 child: _accountInfo(
-  //                   icon: Icons.mail_outline_rounded,
-  //                   label: "Email",
-  //                   value: profile.email,
-  //                 ),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //
-  //         const Divider(
-  //           height: 1,
-  //           indent: 15,
-  //           endIndent: 15,
-  //           color: border,
-  //         ),
-  //
-  //         // =====================================================
-  //         // SECOND ROW
-  //         // =====================================================
-  //
-  //         Padding(
-  //           padding: const EdgeInsets.all(15),
-  //           child: Row(
-  //             children: [
-  //               Expanded(
-  //                 child: _accountInfo(
-  //                   icon: Icons.work_outline_rounded,
-  //                   label: "Role",
-  //                   value: profile.role,
-  //                 ),
-  //               ),
-  //
-  //               const SizedBox(width: 15),
-  //
-  //               Expanded(
-  //                 child: _accountInfo(
-  //                   icon: Icons.badge_outlined,
-  //                   label: "Agent ID",
-  //                   value: profile.userId,
-  //                 ),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //
-  //         const Divider(
-  //           height: 1,
-  //           indent: 15,
-  //           endIndent: 15,
-  //           color: border,
-  //         ),
-  //
-  //         // =====================================================
-  //         // THIRD ROW
-  //         // =====================================================
-  //
-  //         Padding(
-  //           padding: const EdgeInsets.all(15),
-  //           child: Row(
-  //             children: [
-  //               Expanded(
-  //                 child: _accountInfo(
-  //                   icon: Icons.account_balance_outlined,
-  //                   label: "Branch",
-  //                   value: profile.branchName,
-  //                 ),
-  //               ),
-  //
-  //               const SizedBox(width: 15),
-  //
-  //               Expanded(
-  //                 child: _accountInfo(
-  //                   icon: Icons.tag_rounded,
-  //                   label: "Branch Code",
-  //                   value: profile.branchCode,
-  //                 ),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //
-  //         const Divider(
-  //           height: 1,
-  //           indent: 15,
-  //           endIndent: 15,
-  //           color: border,
-  //         ),
-  //
-  //         // =====================================================
-  //         // AGENT CODE
-  //         // =====================================================
-  //
-  //         Padding(
-  //           padding: const EdgeInsets.all(15),
-  //           child: _accountInfo(
-  //             icon: Icons.numbers_rounded,
-  //             label: "Agent Code",
-  //             value: profile.agentCode,
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-  //
-  // // ============================================================
-  // // ACCOUNT INFO
-  // // ============================================================
-  //
-  // Widget _accountInfo({
-  //   required IconData icon,
-  //   required String label,
-  //   required String? value,
-  // })
-  // {
-  //   final String displayValue =
-  //   value?.trim().isNotEmpty == true
-  //       ? value!.trim()
-  //       : "—";
-  //
-  //   return Row(
-  //     crossAxisAlignment: CrossAxisAlignment.start,
-  //     children: [
-  //       Container(
-  //         width: 30,
-  //         height: 30,
-  //         decoration: BoxDecoration(
-  //           color: const Color(0xFFF7F8FA),
-  //           borderRadius: BorderRadius.circular(8),
-  //         ),
-  //         child: Icon(
-  //           icon,
-  //           size: 15,
-  //           color: textMedium,
-  //         ),
-  //       ),
-  //
-  //       const SizedBox(width: 8),
-  //
-  //       Expanded(
-  //         child: Column(
-  //           crossAxisAlignment:
-  //           CrossAxisAlignment.start,
-  //           children: [
-  //             Text(
-  //               label.toUpperCase(),
-  //               maxLines: 1,
-  //               overflow: TextOverflow.ellipsis,
-  //               style: GoogleFonts.inter(
-  //                 fontSize: 7.5,
-  //                 fontWeight: FontWeight.w700,
-  //                 color: textLight,
-  //                 letterSpacing: 0.5,
-  //               ),
-  //             ),
-  //
-  //             const SizedBox(height: 4),
-  //
-  //             Text(
-  //               displayValue,
-  //               maxLines: 2,
-  //               overflow: TextOverflow.ellipsis,
-  //               style: GoogleFonts.inter(
-  //                 fontSize: 11.5,
-  //                 fontWeight: FontWeight.w600,
-  //                 color: textDark,
-  //                 height: 1.3,
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ],
-  //   );
-  // }
 
-  // ============================================================
-  // MINI INFO
-  // ============================================================
 
   Widget _miniInfo(
       String label,
@@ -4659,3 +4096,824 @@ Future<void> showLogoutDialog(BuildContext context) {
 // Keep your existing showLogoutDialog()
 // Keep your existing performLogout()
 }*/
+//
+// Widget _buildAccountCard() {
+//   final profile = widget.profileData;
+//
+//   return _fintechCard(
+//     child: Column(
+//       children: [
+//         // =====================================================
+//         // ACCOUNT HEADER
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.fromLTRB(
+//             16,
+//             15,
+//             16,
+//             13,
+//           ),
+//           child: Row(
+//             children: [
+//               Container(
+//                 width: 36,
+//                 height: 36,
+//                 decoration: BoxDecoration(
+//                   color: navy.withValues(alpha: 0.06),
+//                   borderRadius: BorderRadius.circular(10),
+//                 ),
+//                 child: const Icon(
+//                   Icons.badge_outlined,
+//                   size: 18,
+//                   color: navySoft,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 10),
+//
+//               InkWell(
+//                 onTap: _testVoice,
+//                 child: Text(
+//                   "Account information",
+//                   style: GoogleFonts.inter(
+//                     fontSize: 13,
+//                     fontWeight: FontWeight.w700,
+//                     color: textDark,
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // FIRST ROW
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: Row(
+//             children: [
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.phone_outlined,
+//                   label: "Mobile",
+//                   value: profile.mobileNumber,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 15),
+//
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.mail_outline_rounded,
+//                   label: "Email",
+//                   value: profile.email,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           indent: 15,
+//           endIndent: 15,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // SECOND ROW
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: Row(
+//             children: [
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.work_outline_rounded,
+//                   label: "Role",
+//                   value: profile.role,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 15),
+//
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.badge_outlined,
+//                   label: "Agent ID",
+//                   value: profile.userId,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           indent: 15,
+//           endIndent: 15,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // THIRD ROW
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: Row(
+//             children: [
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.account_balance_outlined,
+//                   label: "Branch",
+//                   value: profile.branchName,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 15),
+//
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.tag_rounded,
+//                   label: "Branch Code",
+//                   value: profile.branchCode,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           indent: 15,
+//           endIndent: 15,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // AGENT CODE
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: _accountInfo(
+//             icon: Icons.numbers_rounded,
+//             label: "Agent Code",
+//             value: profile.agentCode,
+//           ),
+//         ),
+//       ],
+//     ),
+//   );
+// }
+//
+// // ============================================================
+// // ACCOUNT INFO
+// // ============================================================
+//
+// Widget _accountInfo({
+//   required IconData icon,
+//   required String label,
+//   required String? value,
+// })
+// {
+//   final String displayValue =
+//   value?.trim().isNotEmpty == true
+//       ? value!.trim()
+//       : "—";
+//
+//   return Row(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Container(
+//         width: 30,
+//         height: 30,
+//         decoration: BoxDecoration(
+//           color: const Color(0xFFF7F8FA),
+//           borderRadius: BorderRadius.circular(8),
+//         ),
+//         child: Icon(
+//           icon,
+//           size: 15,
+//           color: textMedium,
+//         ),
+//       ),
+//
+//       const SizedBox(width: 8),
+//
+//       Expanded(
+//         child: Column(
+//           crossAxisAlignment:
+//           CrossAxisAlignment.start,
+//           children: [
+//             Text(
+//               label.toUpperCase(),
+//               maxLines: 1,
+//               overflow: TextOverflow.ellipsis,
+//               style: GoogleFonts.inter(
+//                 fontSize: 7.5,
+//                 fontWeight: FontWeight.w700,
+//                 color: textLight,
+//                 letterSpacing: 0.5,
+//               ),
+//             ),
+//
+//             const SizedBox(height: 4),
+//
+//             Text(
+//               displayValue,
+//               maxLines: 2,
+//               overflow: TextOverflow.ellipsis,
+//               style: GoogleFonts.inter(
+//                 fontSize: 11.5,
+//                 fontWeight: FontWeight.w600,
+//                 color: textDark,
+//                 height: 1.3,
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     ],
+//   );
+// }
+
+// ============================================================
+// MINI INFO
+// ============================================================
+//
+// Widget _buildAccountCard() {
+//   final profile = widget.profileData;
+//
+//   return _fintechCard(
+//     child: Column(
+//       children: [
+//         // =====================================================
+//         // ACCOUNT HEADER
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.fromLTRB(
+//             16,
+//             15,
+//             16,
+//             13,
+//           ),
+//           child: Row(
+//             children: [
+//               Container(
+//                 width: 36,
+//                 height: 36,
+//                 decoration: BoxDecoration(
+//                   color: navy.withValues(alpha: 0.06),
+//                   borderRadius: BorderRadius.circular(10),
+//                 ),
+//                 child: const Icon(
+//                   Icons.badge_outlined,
+//                   size: 18,
+//                   color: navySoft,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 10),
+//
+//               InkWell(
+//                 onTap: _testVoice,
+//                 child: Text(
+//                   "Account information",
+//                   style: GoogleFonts.inter(
+//                     fontSize: 13,
+//                     fontWeight: FontWeight.w700,
+//                     color: textDark,
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // FIRST ROW
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: Row(
+//             children: [
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.phone_outlined,
+//                   label: "Mobile",
+//                   value: profile.mobileNumber,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 15),
+//
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.mail_outline_rounded,
+//                   label: "Email",
+//                   value: profile.email,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           indent: 15,
+//           endIndent: 15,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // SECOND ROW
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: Row(
+//             children: [
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.work_outline_rounded,
+//                   label: "Role",
+//                   value: profile.role,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 15),
+//
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.badge_outlined,
+//                   label: "Agent ID",
+//                   value: profile.userId,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           indent: 15,
+//           endIndent: 15,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // THIRD ROW
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: Row(
+//             children: [
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.account_balance_outlined,
+//                   label: "Branch",
+//                   value: profile.branchName,
+//                 ),
+//               ),
+//
+//               const SizedBox(width: 15),
+//
+//               Expanded(
+//                 child: _accountInfo(
+//                   icon: Icons.tag_rounded,
+//                   label: "Branch Code",
+//                   value: profile.branchCode,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//
+//         const Divider(
+//           height: 1,
+//           indent: 15,
+//           endIndent: 15,
+//           color: border,
+//         ),
+//
+//         // =====================================================
+//         // AGENT CODE
+//         // =====================================================
+//
+//         Padding(
+//           padding: const EdgeInsets.all(15),
+//           child: _accountInfo(
+//             icon: Icons.numbers_rounded,
+//             label: "Agent Code",
+//             value: profile.agentCode,
+//           ),
+//         ),
+//       ],
+//     ),
+//   );
+// }
+//
+// // ============================================================
+// // ACCOUNT INFO
+// // ============================================================
+//
+// Widget _accountInfo({
+//   required IconData icon,
+//   required String label,
+//   required String? value,
+// })
+// {
+//   final String displayValue =
+//   value?.trim().isNotEmpty == true
+//       ? value!.trim()
+//       : "—";
+//
+//   return Row(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Container(
+//         width: 30,
+//         height: 30,
+//         decoration: BoxDecoration(
+//           color: const Color(0xFFF7F8FA),
+//           borderRadius: BorderRadius.circular(8),
+//         ),
+//         child: Icon(
+//           icon,
+//           size: 15,
+//           color: textMedium,
+//         ),
+//       ),
+//
+//       const SizedBox(width: 8),
+//
+//       Expanded(
+//         child: Column(
+//           crossAxisAlignment:
+//           CrossAxisAlignment.start,
+//           children: [
+//             Text(
+//               label.toUpperCase(),
+//               maxLines: 1,
+//               overflow: TextOverflow.ellipsis,
+//               style: GoogleFonts.inter(
+//                 fontSize: 7.5,
+//                 fontWeight: FontWeight.w700,
+//                 color: textLight,
+//                 letterSpacing: 0.5,
+//               ),
+//             ),
+//
+//             const SizedBox(height: 4),
+//
+//             Text(
+//               displayValue,
+//               maxLines: 2,
+//               overflow: TextOverflow.ellipsis,
+//               style: GoogleFonts.inter(
+//                 fontSize: 11.5,
+//                 fontWeight: FontWeight.w600,
+//                 color: textDark,
+//                 height: 1.3,
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     ],
+//   );
+// }
+
+// ============================================================
+// MINI INFO
+// ============================================================
+//
+// Widget _buildServices() {
+//   final products =
+//       widget.profileData.enabledProducts ?? <String>[];
+//
+//   final List<Widget> services = [];
+//
+//   if (products.contains("RD")) {
+//     services.add(
+//       Expanded(
+//         child: _serviceCard(
+//           title: "RD",
+//           subtitle: "Recurring Deposit",
+//           icon: Icons.savings_outlined,
+//           color: blue,
+//           serviceCount: 4,
+//         ),
+//       ),
+//     );
+//   }
+//
+//   if (products.contains("RDCL")) {
+//     if (services.isNotEmpty) {
+//       services.add(const SizedBox(width: 10));
+//     }
+//
+//     services.add(
+//       Expanded(
+//         child: _serviceCard(
+//           title: "RDCL",
+//           subtitle: "RD Collection",
+//           icon: Icons.payments_outlined,
+//           color: primary,
+//           serviceCount: 4,
+//         ),
+//       ),
+//     );
+//   }
+//
+//   if (products.contains("LOAN")) {
+//     if (services.isNotEmpty) {
+//       services.add(const SizedBox(width: 10));
+//     }
+//
+//     services.add(
+//       Expanded(
+//         child: _serviceCard(
+//           title: "LOAN",
+//           subtitle: "Loan Collection",
+//           icon: Icons.account_balance_wallet_outlined,
+//           color: purple,
+//           serviceCount: 4,
+//         ),
+//       ),
+//     );
+//   }
+//
+//   if (services.isEmpty) {
+//     return _emptyServicesCard();
+//   }
+//
+//   // Keep the row safe for 2 services.
+//   // If 3 services exist, make them horizontally scrollable.
+//   return SizedBox(
+//     height: 157,
+//     child: ListView(
+//       scrollDirection: Axis.horizontal,
+//       physics: const BouncingScrollPhysics(),
+//       children: _buildServiceList(products),
+//     ),
+//   );
+// }
+//
+// // ============================================================
+// // SERVICE LIST
+// // ============================================================
+//
+// List<Widget> _buildServiceList(
+//     List<String> products,
+//     )
+// {
+//   final List<Widget> result = [];
+//
+//   if (products.contains("RD")) {
+//     result.add(
+//       _serviceCard(
+//         title: "RD",
+//         subtitle: "Recurring Deposit",
+//         icon: Icons.savings_outlined,
+//         color: blue,
+//         serviceCount: 4,
+//       ),
+//     );
+//   }
+//
+//   if (products.contains("RDCL")) {
+//     if (result.isNotEmpty) {
+//       result.add(const SizedBox(width: 10));
+//     }
+//
+//     result.add(
+//       _serviceCard(
+//         title: "RDCL",
+//         subtitle: "RD Collection",
+//         icon: Icons.payments_outlined,
+//         color: primary,
+//         serviceCount: 4,
+//       ),
+//     );
+//   }
+//
+//   if (products.contains("LOAN")) {
+//     if (result.isNotEmpty) {
+//       result.add(const SizedBox(width: 10));
+//     }
+//
+//     result.add(
+//       _serviceCard(
+//         title: "LOAN",
+//         subtitle: "Loan Collection",
+//         icon: Icons.account_balance_wallet_outlined,
+//         color: purple,
+//         serviceCount: 4,
+//       ),
+//     );
+//   }
+//
+//   return result;
+// }
+//
+// // ============================================================
+// // SERVICE CARD
+// // ============================================================
+//
+// Widget _serviceCard({
+//   required String title,
+//   required String subtitle,
+//   required IconData icon,
+//   required Color color,
+//   required int serviceCount,
+// }) {
+//   return SizedBox(
+//     width: 155,
+//     child: _fintechCard(
+//       child: Padding(
+//         padding: const EdgeInsets.all(14),
+//         child: Column(
+//           crossAxisAlignment:
+//           CrossAxisAlignment.start,
+//           children: [
+//             // =================================================
+//             // ICON
+//             // =================================================
+//
+//             Container(
+//               width: 38,
+//               height: 38,
+//               decoration: BoxDecoration(
+//                 color: color.withValues(alpha: 0.08),
+//                 borderRadius: BorderRadius.circular(10),
+//               ),
+//               child: Icon(
+//                 icon,
+//                 color: color,
+//                 size: 19,
+//               ),
+//             ),
+//
+//             const Spacer(),
+//
+//             // =================================================
+//             // TITLE
+//             // =================================================
+//
+//             Text(
+//               title,
+//               style: GoogleFonts.poppins(
+//                 fontSize: 15,
+//                 fontWeight: FontWeight.w800,
+//                 color: textDark,
+//                 letterSpacing: -0.2,
+//               ),
+//             ),
+//
+//             const SizedBox(height: 2),
+//
+//             Text(
+//               subtitle,
+//               maxLines: 1,
+//               overflow: TextOverflow.ellipsis,
+//               style: GoogleFonts.inter(
+//                 fontSize: 9.5,
+//                 fontWeight: FontWeight.w500,
+//                 color: textLight,
+//               ),
+//             ),
+//
+//             const SizedBox(height: 9),
+//
+//             Row(
+//               children: [
+//                 Text(
+//                   "$serviceCount services",
+//                   style: GoogleFonts.inter(
+//                     fontSize: 9,
+//                     fontWeight: FontWeight.w700,
+//                     color: color,
+//                   ),
+//                 ),
+//
+//                 const Spacer(),
+//
+//                 Icon(
+//                   Icons.arrow_forward_rounded,
+//                   size: 14,
+//                   color: color,
+//                 ),
+//               ],
+//             ),
+//           ],
+//         ),
+//       ),
+//     ),
+//   );
+// }
+
+// ============================================================
+// EMPTY SERVICES
+// ============================================================
+// Widget _buildFinancialCard() {
+//   final profile = widget.profileData;
+//
+//   final String commission =
+//       profile.commissionRate?.toString() ?? "0";
+//
+//   return _fintechCard(
+//     child: Padding(
+//       padding: const EdgeInsets.all(16),
+//       child: Row(
+//         children: [
+//           // ===================================================
+//           // COMMISSION ICON
+//           // ===================================================
+//
+//           Container(
+//             width: 45,
+//             height: 45,
+//             decoration: BoxDecoration(
+//               color: primary.withValues(alpha: 0.08),
+//               borderRadius: BorderRadius.circular(12),
+//             ),
+//             child: const Icon(
+//               Icons.percent_rounded,
+//               color: primary,
+//               size: 21,
+//             ),
+//           ),
+//
+//           const SizedBox(width: 13),
+//
+//           // ===================================================
+//           // LABEL
+//           // ===================================================
+//
+//           Expanded(
+//             child: Column(
+//               crossAxisAlignment:
+//               CrossAxisAlignment.start,
+//               children: [
+//                 Text(
+//                   "COLLECTION COMMISSION",
+//                   style: GoogleFonts.inter(
+//                     fontSize: 8.5,
+//                     fontWeight: FontWeight.w700,
+//                     color: textLight,
+//                     letterSpacing: 0.6,
+//                   ),
+//                 ),
+//
+//                 const SizedBox(height: 4),
+//
+//                 Text(
+//                   "Commission rate",
+//                   style: GoogleFonts.inter(
+//                     fontSize: 11,
+//                     fontWeight: FontWeight.w500,
+//                     color: textMedium,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//
+//           // ===================================================
+//           // RATE
+//           // ===================================================
+//
+//           Text(
+//             "$commission%",
+//             style: GoogleFonts.poppins(
+//               fontSize: 23,
+//               fontWeight: FontWeight.w800,
+//               color: primary,
+//               letterSpacing: -0.8,
+//             ),
+//           ),
+//         ],
+//       ),
+//     ),
+//   );
+// }

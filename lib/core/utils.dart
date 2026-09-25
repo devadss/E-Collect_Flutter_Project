@@ -153,7 +153,8 @@ void showInSnackBar(String value, BuildContext context) {
      BuildContext context, {
        String title = "Please wait...",
        String message = "Processing your request",
-     }) {
+     })
+ {
    showDialog(
      context: context,
      barrierDismissible: false,
@@ -421,78 +422,6 @@ void showInSnackBar(String value, BuildContext context) {
  }
 
 
- // void showProgressDialog(
- //     BuildContext context, {
- //       String title = "Please wait...",
- //       String message = "Processing your request",
- //     })
- // {
- //   showDialog(
- //     context: context,
- //     barrierDismissible: false,
- //     barrierColor: Colors.black54,
- //     builder: (_) {
- //       return Dialog(
- //         backgroundColor: Colors.white,
- //         elevation: 8,
- //         shape: RoundedRectangleBorder(
- //           borderRadius: BorderRadius.circular(20),
- //         ),
- //         child: Padding(
- //           padding: const EdgeInsets.symmetric(
- //             horizontal: 24,
- //             vertical: 28,
- //           ),
- //           child: Column(
- //             mainAxisSize: MainAxisSize.min,
- //             children: [
- //               Image.asset(
- //                 "assets/images/ecollect_white.png",
- //                 height: 55,
- //                 fit: BoxFit.contain,
- //               ),
- //
- //               const SizedBox(height: 24),
- //
- //               const SizedBox(
- //                 width: 32,
- //                 height: 32,
- //                 child: CircularProgressIndicator(
- //                   strokeWidth: 3,
- //                   color: home1,
- //                 ),
- //               ),
- //
- //               const SizedBox(height: 18),
- //
- //               Text(
- //                 title,
- //                 style: const TextStyle(
- //                   fontSize: 16,
- //                   fontWeight: FontWeight.w600,
- //                   color: Colors.black87,
- //                 ),
- //                 textAlign: TextAlign.center,
- //               ),
- //
- //               const SizedBox(height: 6),
- //
- //               Text(
- //                 message,
- //                 style: TextStyle(
- //                   fontSize: 13,
- //                   color: Colors.grey.shade600,
- //                 ),
- //                 textAlign: TextAlign.center,
- //               ),
- //             ],
- //           ),
- //         ),
- //       );
- //     },
- //   );
- // }
-
 String extractOtp(List<TextEditingController> otpController){
   var otpValue = "";
   var otp = otpController.map((x)=>  x.value.text);
@@ -536,7 +465,81 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
   }
 }
 
- // void printLog(msg) => print(msg);
+
+/* void showProgressDialog(
+     BuildContext context, {
+       String title = "Please wait...",
+       String message = "Processing your request",
+     })
+ {
+   showDialog(
+     context: context,
+     barrierDismissible: false,
+     barrierColor: Colors.black54,
+     builder: (_) {
+       return Dialog(
+         backgroundColor: Colors.white,
+         elevation: 8,
+         shape: RoundedRectangleBorder(
+           borderRadius: BorderRadius.circular(20),
+         ),
+         child: Padding(
+           padding: const EdgeInsets.symmetric(
+             horizontal: 24,
+             vertical: 28,
+           ),
+           child: Column(
+             mainAxisSize: MainAxisSize.min,
+             children: [
+               Image.asset(
+                 "assets/images/ecollect_white.png",
+                 height: 55,
+                 fit: BoxFit.contain,
+               ),
+
+               const SizedBox(height: 24),
+
+               const SizedBox(
+                 width: 32,
+                 height: 32,
+                 child: CircularProgressIndicator(
+                   strokeWidth: 3,
+                   color: home1,
+                 ),
+               ),
+
+               const SizedBox(height: 18),
+
+               Text(
+                 title,
+                 style: const TextStyle(
+                   fontSize: 16,
+                   fontWeight: FontWeight.w600,
+                   color: Colors.black87,
+                 ),
+                 textAlign: TextAlign.center,
+               ),
+
+               const SizedBox(height: 6),
+
+               Text(
+                 message,
+                 style: TextStyle(
+                   fontSize: 13,
+                   color: Colors.grey.shade600,
+                 ),
+                 textAlign: TextAlign.center,
+               ),
+             ],
+           ),
+         ),
+       );
+     },
+   );
+ }
+
+ void printLog(msg) => print(msg);*/
+
  /*class HomeVariablesModel{
   int todaysCount;
   String? userName;

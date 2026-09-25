@@ -533,323 +533,6 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
 
-// @override
-  // Widget build(BuildContext context) {
-  //   return Scaffold(
-  //     backgroundColor: Colors.white,
-  //     body: Stack(
-  //       children: [
-  //         // ---------------------------------------------------------
-  //         // Premium White Fintech Background
-  //         // ---------------------------------------------------------
-  //         Container(
-  //           width: double.infinity,
-  //           height: double.infinity,
-  //           decoration: const BoxDecoration(
-  //             color: Colors.white,
-  //             gradient: LinearGradient(
-  //               begin: Alignment.topCenter,
-  //               end: Alignment.bottomCenter,
-  //               colors: [
-  //                 Colors.white,
-  //                 Color(0xFFF9FCFB),
-  //                 Colors.white,
-  //               ],
-  //             ),
-  //           ),
-  //         ),
-  //
-  //         // ---------------------------------------------------------
-  //         // Soft Fintech Background Accent - Top Right
-  //         // ---------------------------------------------------------
-  //         Positioned(
-  //           top: -120,
-  //           right: -100,
-  //           child: Container(
-  //             width: 300,
-  //             height: 300,
-  //             decoration: BoxDecoration(
-  //               shape: BoxShape.circle,
-  //               color: home1.withValues(alpha: 0.055),
-  //             ),
-  //           ),
-  //         ),
-  //
-  //         // ---------------------------------------------------------
-  //         // Soft Fintech Background Accent - Bottom Left
-  //         // ---------------------------------------------------------
-  //         Positioned(
-  //           bottom: -150,
-  //           left: -120,
-  //           child: Container(
-  //             width: 340,
-  //             height: 340,
-  //             decoration: BoxDecoration(
-  //               shape: BoxShape.circle,
-  //               color: Colors.blue.withValues(alpha: 0.035),
-  //             ),
-  //           ),
-  //         ),
-  //
-  //         // ---------------------------------------------------------
-  //         // Small Floating Fintech Elements
-  //         // ---------------------------------------------------------
-  //         Positioned(
-  //           top: 100,
-  //           left: 28,
-  //           child: _FloatingParticle(
-  //             color: home1.withValues(alpha: 0.12),
-  //             size: 12,
-  //             delay: 0,
-  //           ),
-  //         ),
-  //
-  //         Positioned(
-  //           top: 180,
-  //           right: 35,
-  //           child: _FloatingParticle(
-  //             color: Colors.blue.withValues(alpha: 0.10),
-  //             size: 18,
-  //             delay: 0.5,
-  //           ),
-  //         ),
-  //
-  //         Positioned(
-  //           bottom: 180,
-  //           left: 45,
-  //           child: _FloatingParticle(
-  //             color: orange.withValues(alpha: 0.10),
-  //             size: 10,
-  //             delay: 1,
-  //           ),
-  //         ),
-  //
-  //         Positioned(
-  //           bottom: 120,
-  //           right: 50,
-  //           child: _FloatingParticle(
-  //             color: home1.withValues(alpha: 0.08),
-  //             size: 14,
-  //             delay: 1.5,
-  //           ),
-  //         ),
-  //
-  //         // ---------------------------------------------------------
-  //         // Main Content
-  //         // ---------------------------------------------------------
-  //         SafeArea(
-  //           child: BlocListener<AuthenticationBloc, AuthenticationState>(
-  //             listener: (BuildContext context, AuthenticationState state) {
-  //               // if (state is TokenVerificationSuccessState) {
-  //               //   var data = state.tokenVerificationSuccessModel
-  //               //       .tokenValidationSuccessResponse;
-  //               //
-  //               //   data.isValid == true
-  //               //       ?
-  //               //   Navigator.pushReplacement(
-  //               //     context,
-  //               //     MaterialPageRoute(
-  //               //       builder: (context) =>
-  //               //       const GooglePinCodePage(),
-  //               //     ),
-  //               //   )
-  //               //       : Navigator.pushReplacement(
-  //               //     context,
-  //               //     MaterialPageRoute(
-  //               //       builder: (context) =>
-  //               //       const MobileNumberVerificationPage(),
-  //               //     ),
-  //               //   );
-  //               // }
-  //
-  //               if (state is TokenRegenerationSuccessState) {
-  //                 SharedPref.shared.setECollectToken(
-  //                   state
-  //                       .tokenRegenerationSuccessModel
-  //                       .eCollectTokenGenSuccess
-  //                       .token,
-  //                 );
-  //
-  //                 SharedPref.shared.setECollectRefreshToken(
-  //                   state
-  //                       .tokenRegenerationSuccessModel
-  //                       .eCollectTokenGenSuccess
-  //                       .refreshToken,
-  //                 );
-  //               } else if (state is TokenVerificationFailureState) {
-  //                 context.read<AuthenticationBloc>().add(
-  //                   TokenRegenerationEvent(
-  //                     ecollectTokenValue,
-  //                     ecollectRefreshToken,
-  //                     eCollectMobNumber,
-  //                   ),
-  //                 );
-  //               }
-  //             },
-  //
-  //             // -------------------------------------------------------
-  //             // Center Content
-  //             // -------------------------------------------------------
-  //             child: Center(
-  //               child: Padding(
-  //                 padding: const EdgeInsets.symmetric(horizontal: 30),
-  //                 child: Column(
-  //                   mainAxisAlignment: MainAxisAlignment.center,
-  //                   children: [
-  //                     // -------------------------------------------------
-  //                     // Logo
-  //                     // -------------------------------------------------
-  //                     TweenAnimationBuilder<double>(
-  //                       tween: Tween<double>(
-  //                         begin: 0.85,
-  //                         end: 1.0,
-  //                       ),
-  //                       duration: const Duration(milliseconds: 900),
-  //                       curve: Curves.easeOutBack,
-  //                       builder: (context, scale, child) {
-  //                         return Transform.scale(
-  //                           scale: scale,
-  //                           child: child,
-  //                         );
-  //                       },
-  //                       child: Image.asset(
-  //                         "assets/images/ecollect_trans_bg.png",
-  //                         width: 220,
-  //                         fit: BoxFit.contain,
-  //                       ),
-  //                     ),
-  //
-  //                     const SizedBox(height: 48),
-  //
-  //                     // -------------------------------------------------
-  //                     // App Tagline
-  //                     // -------------------------------------------------
-  //                     _TypingText(
-  //
-  //                       text: "SMART PAYMENT SOLUTION",
-  //                       style: const TextStyle(
-  //                         fontSize: 22,
-  //                         fontWeight: FontWeight.w700,
-  //                         letterSpacing: 1.1,
-  //                         color: Color(0xFF263238),
-  //                       ),
-  //                       onComplete: _onAnimationsComplete,
-  //                     ),
-  //
-  //                     const SizedBox(height: 12),
-  //
-  //                     // -------------------------------------------------
-  //                     // Small Description
-  //                     // -------------------------------------------------
-  //                     Text(
-  //                       "Simple. Secure. Smart.",
-  //                       textAlign: TextAlign.center,
-  //                       style: TextStyle(
-  //                         fontSize: 14,
-  //                         fontWeight: FontWeight.w500,
-  //                         letterSpacing: 0.4,
-  //                         color: Colors.grey.shade500,
-  //                       ),
-  //                     ),
-  //
-  //                     const SizedBox(height: 18),
-  //
-  //                     // -------------------------------------------------
-  //                     // Version
-  //                     // -------------------------------------------------
-  //                     Container(
-  //                       padding: const EdgeInsets.symmetric(
-  //                         horizontal: 12,
-  //                         vertical: 6,
-  //                       ),
-  //                       decoration: BoxDecoration(
-  //                         color: home1.withValues(alpha: 0.07),
-  //                         borderRadius: BorderRadius.circular(20),
-  //                         border: Border.all(
-  //                           color: home1.withValues(alpha: 0.10),
-  //                         ),
-  //                       ),
-  //                       child: Text(
-  //                         "Version 1.0.9",
-  //                         style: TextStyle(
-  //                           color: Colors.grey.shade600,
-  //                           fontSize: 11,
-  //                           fontWeight: FontWeight.w600,
-  //                           letterSpacing: 0.5,
-  //                         ),
-  //                       ),
-  //                     ),
-  //
-  //                     const SizedBox(height: 42),
-  //
-  //                     // -------------------------------------------------
-  //                     // Loading Indicator
-  //                     // -------------------------------------------------
-  //                     SizedBox(
-  //                       width: 34,
-  //                       height: 34,
-  //                       child: CircularProgressIndicator(
-  //                         strokeWidth: 2.5,
-  //                         valueColor: AlwaysStoppedAnimation<Color>(
-  //                           home1,
-  //                         ),
-  //                       ),
-  //                     ),
-  //
-  //                     const SizedBox(height: 14),
-  //
-  //                     Text(
-  //                       "Initializing securely...",
-  //                       style: TextStyle(
-  //                         fontSize: 11,
-  //                         fontWeight: FontWeight.w500,
-  //                         color: Colors.grey.shade400,
-  //                         letterSpacing: 0.3,
-  //                       ),
-  //                     ),
-  //                   ],
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //         ),
-  //
-  //         // ---------------------------------------------------------
-  //         // Bottom Branding
-  //         // ---------------------------------------------------------
-  //         Positioned(
-  //           bottom: 25,
-  //           left: 0,
-  //           right: 0,
-  //           child: Column(
-  //             children: [
-  //               Text(
-  //                 "POWERED BY",
-  //                 style: TextStyle(
-  //                   fontSize: 8,
-  //                   fontWeight: FontWeight.w600,
-  //                   letterSpacing: 1.5,
-  //                   color: Colors.grey.shade400,
-  //                 ),
-  //               ),
-  //               const SizedBox(height: 5),
-  //               Text(
-  //                 "e-Collect",
-  //                 style: TextStyle(
-  //                   fontSize: 12,
-  //                   fontWeight: FontWeight.w700,
-  //                   color: Colors.grey.shade500,
-  //                   letterSpacing: 0.5,
-  //                 ),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-
 }
 
 // Custom Clippers (kept from original code)
@@ -1108,3 +791,322 @@ class __FadeInTextState extends State<_FadeInText>
     );
   }
 }
+
+
+// @override
+// Widget build(BuildContext context) {
+//   return Scaffold(
+//     backgroundColor: Colors.white,
+//     body: Stack(
+//       children: [
+//         // ---------------------------------------------------------
+//         // Premium White Fintech Background
+//         // ---------------------------------------------------------
+//         Container(
+//           width: double.infinity,
+//           height: double.infinity,
+//           decoration: const BoxDecoration(
+//             color: Colors.white,
+//             gradient: LinearGradient(
+//               begin: Alignment.topCenter,
+//               end: Alignment.bottomCenter,
+//               colors: [
+//                 Colors.white,
+//                 Color(0xFFF9FCFB),
+//                 Colors.white,
+//               ],
+//             ),
+//           ),
+//         ),
+//
+//         // ---------------------------------------------------------
+//         // Soft Fintech Background Accent - Top Right
+//         // ---------------------------------------------------------
+//         Positioned(
+//           top: -120,
+//           right: -100,
+//           child: Container(
+//             width: 300,
+//             height: 300,
+//             decoration: BoxDecoration(
+//               shape: BoxShape.circle,
+//               color: home1.withValues(alpha: 0.055),
+//             ),
+//           ),
+//         ),
+//
+//         // ---------------------------------------------------------
+//         // Soft Fintech Background Accent - Bottom Left
+//         // ---------------------------------------------------------
+//         Positioned(
+//           bottom: -150,
+//           left: -120,
+//           child: Container(
+//             width: 340,
+//             height: 340,
+//             decoration: BoxDecoration(
+//               shape: BoxShape.circle,
+//               color: Colors.blue.withValues(alpha: 0.035),
+//             ),
+//           ),
+//         ),
+//
+//         // ---------------------------------------------------------
+//         // Small Floating Fintech Elements
+//         // ---------------------------------------------------------
+//         Positioned(
+//           top: 100,
+//           left: 28,
+//           child: _FloatingParticle(
+//             color: home1.withValues(alpha: 0.12),
+//             size: 12,
+//             delay: 0,
+//           ),
+//         ),
+//
+//         Positioned(
+//           top: 180,
+//           right: 35,
+//           child: _FloatingParticle(
+//             color: Colors.blue.withValues(alpha: 0.10),
+//             size: 18,
+//             delay: 0.5,
+//           ),
+//         ),
+//
+//         Positioned(
+//           bottom: 180,
+//           left: 45,
+//           child: _FloatingParticle(
+//             color: orange.withValues(alpha: 0.10),
+//             size: 10,
+//             delay: 1,
+//           ),
+//         ),
+//
+//         Positioned(
+//           bottom: 120,
+//           right: 50,
+//           child: _FloatingParticle(
+//             color: home1.withValues(alpha: 0.08),
+//             size: 14,
+//             delay: 1.5,
+//           ),
+//         ),
+//
+//         // ---------------------------------------------------------
+//         // Main Content
+//         // ---------------------------------------------------------
+//         SafeArea(
+//           child: BlocListener<AuthenticationBloc, AuthenticationState>(
+//             listener: (BuildContext context, AuthenticationState state) {
+//               // if (state is TokenVerificationSuccessState) {
+//               //   var data = state.tokenVerificationSuccessModel
+//               //       .tokenValidationSuccessResponse;
+//               //
+//               //   data.isValid == true
+//               //       ?
+//               //   Navigator.pushReplacement(
+//               //     context,
+//               //     MaterialPageRoute(
+//               //       builder: (context) =>
+//               //       const GooglePinCodePage(),
+//               //     ),
+//               //   )
+//               //       : Navigator.pushReplacement(
+//               //     context,
+//               //     MaterialPageRoute(
+//               //       builder: (context) =>
+//               //       const MobileNumberVerificationPage(),
+//               //     ),
+//               //   );
+//               // }
+//
+//               if (state is TokenRegenerationSuccessState) {
+//                 SharedPref.shared.setECollectToken(
+//                   state
+//                       .tokenRegenerationSuccessModel
+//                       .eCollectTokenGenSuccess
+//                       .token,
+//                 );
+//
+//                 SharedPref.shared.setECollectRefreshToken(
+//                   state
+//                       .tokenRegenerationSuccessModel
+//                       .eCollectTokenGenSuccess
+//                       .refreshToken,
+//                 );
+//               } else if (state is TokenVerificationFailureState) {
+//                 context.read<AuthenticationBloc>().add(
+//                   TokenRegenerationEvent(
+//                     ecollectTokenValue,
+//                     ecollectRefreshToken,
+//                     eCollectMobNumber,
+//                   ),
+//                 );
+//               }
+//             },
+//
+//             // -------------------------------------------------------
+//             // Center Content
+//             // -------------------------------------------------------
+//             child: Center(
+//               child: Padding(
+//                 padding: const EdgeInsets.symmetric(horizontal: 30),
+//                 child: Column(
+//                   mainAxisAlignment: MainAxisAlignment.center,
+//                   children: [
+//                     // -------------------------------------------------
+//                     // Logo
+//                     // -------------------------------------------------
+//                     TweenAnimationBuilder<double>(
+//                       tween: Tween<double>(
+//                         begin: 0.85,
+//                         end: 1.0,
+//                       ),
+//                       duration: const Duration(milliseconds: 900),
+//                       curve: Curves.easeOutBack,
+//                       builder: (context, scale, child) {
+//                         return Transform.scale(
+//                           scale: scale,
+//                           child: child,
+//                         );
+//                       },
+//                       child: Image.asset(
+//                         "assets/images/ecollect_trans_bg.png",
+//                         width: 220,
+//                         fit: BoxFit.contain,
+//                       ),
+//                     ),
+//
+//                     const SizedBox(height: 48),
+//
+//                     // -------------------------------------------------
+//                     // App Tagline
+//                     // -------------------------------------------------
+//                     _TypingText(
+//
+//                       text: "SMART PAYMENT SOLUTION",
+//                       style: const TextStyle(
+//                         fontSize: 22,
+//                         fontWeight: FontWeight.w700,
+//                         letterSpacing: 1.1,
+//                         color: Color(0xFF263238),
+//                       ),
+//                       onComplete: _onAnimationsComplete,
+//                     ),
+//
+//                     const SizedBox(height: 12),
+//
+//                     // -------------------------------------------------
+//                     // Small Description
+//                     // -------------------------------------------------
+//                     Text(
+//                       "Simple. Secure. Smart.",
+//                       textAlign: TextAlign.center,
+//                       style: TextStyle(
+//                         fontSize: 14,
+//                         fontWeight: FontWeight.w500,
+//                         letterSpacing: 0.4,
+//                         color: Colors.grey.shade500,
+//                       ),
+//                     ),
+//
+//                     const SizedBox(height: 18),
+//
+//                     // -------------------------------------------------
+//                     // Version
+//                     // -------------------------------------------------
+//                     Container(
+//                       padding: const EdgeInsets.symmetric(
+//                         horizontal: 12,
+//                         vertical: 6,
+//                       ),
+//                       decoration: BoxDecoration(
+//                         color: home1.withValues(alpha: 0.07),
+//                         borderRadius: BorderRadius.circular(20),
+//                         border: Border.all(
+//                           color: home1.withValues(alpha: 0.10),
+//                         ),
+//                       ),
+//                       child: Text(
+//                         "Version 1.0.9",
+//                         style: TextStyle(
+//                           color: Colors.grey.shade600,
+//                           fontSize: 11,
+//                           fontWeight: FontWeight.w600,
+//                           letterSpacing: 0.5,
+//                         ),
+//                       ),
+//                     ),
+//
+//                     const SizedBox(height: 42),
+//
+//                     // -------------------------------------------------
+//                     // Loading Indicator
+//                     // -------------------------------------------------
+//                     SizedBox(
+//                       width: 34,
+//                       height: 34,
+//                       child: CircularProgressIndicator(
+//                         strokeWidth: 2.5,
+//                         valueColor: AlwaysStoppedAnimation<Color>(
+//                           home1,
+//                         ),
+//                       ),
+//                     ),
+//
+//                     const SizedBox(height: 14),
+//
+//                     Text(
+//                       "Initializing securely...",
+//                       style: TextStyle(
+//                         fontSize: 11,
+//                         fontWeight: FontWeight.w500,
+//                         color: Colors.grey.shade400,
+//                         letterSpacing: 0.3,
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//           ),
+//         ),
+//
+//         // ---------------------------------------------------------
+//         // Bottom Branding
+//         // ---------------------------------------------------------
+//         Positioned(
+//           bottom: 25,
+//           left: 0,
+//           right: 0,
+//           child: Column(
+//             children: [
+//               Text(
+//                 "POWERED BY",
+//                 style: TextStyle(
+//                   fontSize: 8,
+//                   fontWeight: FontWeight.w600,
+//                   letterSpacing: 1.5,
+//                   color: Colors.grey.shade400,
+//                 ),
+//               ),
+//               const SizedBox(height: 5),
+//               Text(
+//                 "e-Collect",
+//                 style: TextStyle(
+//                   fontSize: 12,
+//                   fontWeight: FontWeight.w700,
+//                   color: Colors.grey.shade500,
+//                   letterSpacing: 0.5,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ],
+//     ),
+//   );
+// }
+

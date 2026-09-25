@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/colors.dart';
-
-
 class ContactUsPage extends StatefulWidget {
   const ContactUsPage({super.key});
 
@@ -651,7 +649,6 @@ class _ContactUsPageState extends State<ContactUsPage> {
     );
   }
 }
-
 
 // class ContactUsPage extends StatefulWidget {
 //   const ContactUsPage({super.key});

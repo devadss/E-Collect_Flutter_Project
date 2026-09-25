@@ -7,10 +7,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../../../../core/colors.dart';
 import 'dart:ui' as ui;
-
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
-
 import '../../../core/payment_voice_service.dart';
 import '../../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 import '../../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';
@@ -490,71 +488,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
     );
   }
 
-  // ===========================================================================
-  // PAYMENT HEADER
-  // ===========================================================================
 
-  // Widget _buildPaymentHeader() {
-  //   return Container(
-  //     width: double.infinity,
-  //     padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-  //     decoration: BoxDecoration(
-  //       color: Colors.grey.shade50,
-  //       borderRadius: BorderRadius.circular(24),
-  //       border: Border.all(
-  //         color: _border,
-  //       ),
-  //     ),
-  //     child: Column(
-  //       children: [
-  //         Text(
-  //           'PAYMENT REQUEST',
-  //           style: GoogleFonts.poppins(
-  //             fontSize: 10,
-  //             fontWeight: FontWeight.w700,
-  //             color: _mutedText,
-  //             letterSpacing: 1.4,
-  //           ),
-  //         ),
-  //         const SizedBox(height: 6),
-  //         Row(
-  //           mainAxisAlignment: MainAxisAlignment.center,
-  //           crossAxisAlignment: CrossAxisAlignment.center,
-  //           children: [
-  //             Icon(
-  //               Icons.currency_rupee_rounded,
-  //               size: 28,
-  //               color: _primary,
-  //             ),
-  //             const SizedBox(width: 3),
-  //             Flexible(
-  //               child: Text(
-  //                 widget.amount,
-  //                 overflow: TextOverflow.ellipsis,
-  //                 style: GoogleFonts.poppins(
-  //                   fontSize: 34,
-  //                   fontWeight: FontWeight.w800,
-  //                   color: _primary,
-  //                   height: 1.1,
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //         const SizedBox(height: 6),
-  //         Text(
-  //           'Scan the QR below to complete your payment',
-  //           textAlign: TextAlign.center,
-  //           style: GoogleFonts.poppins(
-  //             fontSize: 12,
-  //             color: _mutedText,
-  //             fontWeight: FontWeight.w400,
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
   Widget _buildPaymentHeader() {
     return Container(
       width: double.infinity,
@@ -871,77 +805,6 @@ class _NewQrCodePageState extends State<NewQrCodePage>
     );
   }
 
-
-  // Widget _buildQrSection() {
-  //   return ScaleTransition(
-  //     scale: _qrScaleAnimation,
-  //     child: Container(
-  //       width: double.infinity,
-  //       padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
-  //       decoration: BoxDecoration(
-  //         color: _surface,
-  //         borderRadius: BorderRadius.circular(28),
-  //         border: Border.all(
-  //           color: _border,
-  //         ),
-  //         boxShadow: [
-  //           BoxShadow(
-  //             color: Colors.black.withValues(alpha: 0.035),
-  //             blurRadius: 30,
-  //             offset: const Offset(0, 12),
-  //           ),
-  //         ],
-  //       ),
-  //       child: Column(
-  //         children: [
-  //           _buildQrCode(),
-  //           const SizedBox(height: 18),
-  //           Container(
-  //             padding: const EdgeInsets.symmetric(
-  //               horizontal: 12,
-  //               vertical: 7,
-  //             ),
-  //             decoration: BoxDecoration(
-  //               color: _primary.withValues(alpha: 0.07),
-  //               borderRadius: BorderRadius.circular(50),
-  //             ),
-  //             child: Row(
-  //               mainAxisSize: MainAxisSize.min,
-  //               children: [
-  //                 AnimatedBuilder(
-  //                   animation: _pulseController,
-  //                   builder: (context, child) {
-  //                     return Transform.scale(
-  //                       scale: 0.85 + (_pulseController.value * 0.15),
-  //                       child: child,
-  //                     );
-  //                   },
-  //                   child: Container(
-  //                     width: 7,
-  //                     height: 7,
-  //                     decoration: BoxDecoration(
-  //                       color: _success,
-  //                       shape: BoxShape.circle,
-  //                     ),
-  //                   ),
-  //                 ),
-  //                 const SizedBox(width: 7),
-  //                 Text(
-  //                   'QR ready to scan',
-  //                   style: GoogleFonts.poppins(
-  //                     fontSize: 11,
-  //                     fontWeight: FontWeight.w600,
-  //                     color: _primaryDark,
-  //                   ),
-  //                 ),
-  //               ],
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _buildQrCode() {
     return RepaintBoundary(
@@ -2599,4 +2462,140 @@ class _SuccessDialogContentState extends State<_SuccessDialogContent>
 //       ),
 //     );
 //   }
+// }
+
+// ===========================================================================
+// PAYMENT HEADER
+// ===========================================================================
+
+// Widget _buildPaymentHeader() {
+//   return Container(
+//     width: double.infinity,
+//     padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+//     decoration: BoxDecoration(
+//       color: Colors.grey.shade50,
+//       borderRadius: BorderRadius.circular(24),
+//       border: Border.all(
+//         color: _border,
+//       ),
+//     ),
+//     child: Column(
+//       children: [
+//         Text(
+//           'PAYMENT REQUEST',
+//           style: GoogleFonts.poppins(
+//             fontSize: 10,
+//             fontWeight: FontWeight.w700,
+//             color: _mutedText,
+//             letterSpacing: 1.4,
+//           ),
+//         ),
+//         const SizedBox(height: 6),
+//         Row(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           crossAxisAlignment: CrossAxisAlignment.center,
+//           children: [
+//             Icon(
+//               Icons.currency_rupee_rounded,
+//               size: 28,
+//               color: _primary,
+//             ),
+//             const SizedBox(width: 3),
+//             Flexible(
+//               child: Text(
+//                 widget.amount,
+//                 overflow: TextOverflow.ellipsis,
+//                 style: GoogleFonts.poppins(
+//                   fontSize: 34,
+//                   fontWeight: FontWeight.w800,
+//                   color: _primary,
+//                   height: 1.1,
+//                 ),
+//               ),
+//             ),
+//           ],
+//         ),
+//         const SizedBox(height: 6),
+//         Text(
+//           'Scan the QR below to complete your payment',
+//           textAlign: TextAlign.center,
+//           style: GoogleFonts.poppins(
+//             fontSize: 12,
+//             color: _mutedText,
+//             fontWeight: FontWeight.w400,
+//           ),
+//         ),
+//       ],
+//     ),
+//   );
+// }
+// Widget _buildQrSection() {
+//   return ScaleTransition(
+//     scale: _qrScaleAnimation,
+//     child: Container(
+//       width: double.infinity,
+//       padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+//       decoration: BoxDecoration(
+//         color: _surface,
+//         borderRadius: BorderRadius.circular(28),
+//         border: Border.all(
+//           color: _border,
+//         ),
+//         boxShadow: [
+//           BoxShadow(
+//             color: Colors.black.withValues(alpha: 0.035),
+//             blurRadius: 30,
+//             offset: const Offset(0, 12),
+//           ),
+//         ],
+//       ),
+//       child: Column(
+//         children: [
+//           _buildQrCode(),
+//           const SizedBox(height: 18),
+//           Container(
+//             padding: const EdgeInsets.symmetric(
+//               horizontal: 12,
+//               vertical: 7,
+//             ),
+//             decoration: BoxDecoration(
+//               color: _primary.withValues(alpha: 0.07),
+//               borderRadius: BorderRadius.circular(50),
+//             ),
+//             child: Row(
+//               mainAxisSize: MainAxisSize.min,
+//               children: [
+//                 AnimatedBuilder(
+//                   animation: _pulseController,
+//                   builder: (context, child) {
+//                     return Transform.scale(
+//                       scale: 0.85 + (_pulseController.value * 0.15),
+//                       child: child,
+//                     );
+//                   },
+//                   child: Container(
+//                     width: 7,
+//                     height: 7,
+//                     decoration: BoxDecoration(
+//                       color: _success,
+//                       shape: BoxShape.circle,
+//                     ),
+//                   ),
+//                 ),
+//                 const SizedBox(width: 7),
+//                 Text(
+//                   'QR ready to scan',
+//                   style: GoogleFonts.poppins(
+//                     fontSize: 11,
+//                     fontWeight: FontWeight.w600,
+//                     color: _primaryDark,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ],
+//       ),
+//     ),
+//   );
 // }

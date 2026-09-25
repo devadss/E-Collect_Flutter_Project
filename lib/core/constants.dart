@@ -5,9 +5,6 @@ const String uatAccountMobileNumber = "9526615167";
 const String terms = 'https://collect.org.in/terms-of-conditions.html';
 const String privacy = 'https://collect.org.in/privacy-policy.html';
 
-//String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
-//const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
-
 class SharedPrefKeys {
   static const String selectedBusinessCategory = "SELECTED_BUSINESS_CAT";
   static const String eCollectUsername = "E-COLLECT_USER_NAME";
@@ -39,6 +36,9 @@ class SharedPrefKeys {
 
 }
 
+
+//String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
+//const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE
 /*AlertDialog exitAlert(BuildContext context){
   return AlertDialog(
     icon: Icon(Icons.warning_amber, color: home1,size: 30,),
