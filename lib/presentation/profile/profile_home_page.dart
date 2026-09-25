@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../core/payment_voice_service.dart';
 import '../../core/utils.dart';
 import '../../data/e_collect_bloc/authentication_bloc/authentication_bloc.dart';

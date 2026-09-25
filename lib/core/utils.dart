@@ -466,6 +466,7 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
 }
 
 
+
 /* void showProgressDialog(
      BuildContext context, {
        String title = "Please wait...",
@@ -539,7 +540,6 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
  }
 
  void printLog(msg) => print(msg);*/
-
  /*class HomeVariablesModel{
   int todaysCount;
   String? userName;
@@ -582,7 +582,6 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
 });
 
 }*/
-
  /*class LoanRequestModel {
   final String? customerName;
   final String? accountNo;
@@ -602,7 +601,6 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
         required    this.page,
         required   this.pageSize});
 }*/
-
  /*class TransactionHistoryModel {
   final String paymentStatus;
   final double amount;
@@ -635,7 +633,6 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
       required this.tnxType,
       required this.paymentMode});
 }*/
-
  // class LoanDetailsModel {
  //   final String customerName;
  //   final String customerPhoneNumber;
@@ -938,7 +935,6 @@ String getBankNameFromCorpCode(String corpCode) {
  //     },
  //   );
  // }
-
  /*
 class TransactionSuccessDialog extends StatelessWidget {
   final CashTranscation success;
