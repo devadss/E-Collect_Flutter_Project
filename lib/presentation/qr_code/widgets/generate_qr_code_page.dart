@@ -380,7 +380,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
                                                   createdAt: orderid.createdAt,
                                                   completedAt: orderid.completedAt,
                                                   merchantId: orderid.merchantId,
-                                                  merchantName: orderid.merchantName,
+                                                  merchantName: orderid.merchantName, collectionType: orderid.collectionType,
                                                 ),
                                               ),
                                             ),

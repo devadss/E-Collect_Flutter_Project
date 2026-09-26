@@ -698,6 +698,12 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
 
                 Expanded(
                   child: TextField(
+                    inputFormatters: [
+                      FilteringTextInputFormatter.deny(
+                        RegExp(r'^0'),
+                      ),
+                    ],
+                    maxLength: 8,
                     controller: amountController,
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
@@ -711,6 +717,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
                       color: textPrimary,
                     ),
                     decoration: const InputDecoration(
+                      counterText: "",
                       hintText: "0.00",
                       hintStyle: TextStyle(
                         fontSize: 29,
@@ -1910,7 +1917,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
                   createdAt: order.createdAt,
                   completedAt: order.completedAt,
                   merchantId: order.merchantId,
-                  merchantName: order.merchantName,
+                  merchantName: order.merchantName, collectionType: order.collectionType,
                 ),
               ),
             ),

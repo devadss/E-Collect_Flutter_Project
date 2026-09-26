@@ -1,5 +1,6 @@
 import 'package:e_Collect/core/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:location_finder/location_finder.dart';
@@ -384,7 +385,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                               merchantId:
                               orderid.merchantId,
                               merchantName:
-                              orderid.merchantName,
+                              orderid.merchantName, collectionType: orderid.collectionType,
                             ),
                           ),
                     ),
@@ -2044,6 +2045,11 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
 
                       IntrinsicWidth(
                         child: TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.deny(
+                              RegExp(r'^0'),
+                            ),
+                          ],
                           controller: editAmountController,
                           autofocus: true,
                           textAlign: TextAlign.center,

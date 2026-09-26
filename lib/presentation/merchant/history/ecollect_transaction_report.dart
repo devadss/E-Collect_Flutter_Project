@@ -1184,8 +1184,8 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
 // ═════════════════════════════════════════════════════
 
   Widget _transactionCard(BuildContext context,
-      dynamic transaction,) {
-    final status = transaction.status?.toString().toLowerCase() ?? '';
+      PaymentTransaction transaction,) {
+    final status = transaction.status.toString().toLowerCase() ?? '';
 
     final bool isPending = status.startsWith("pending");
     final bool isSuccess = status.startsWith("success");
@@ -1193,7 +1193,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
     // Keep your existing business behaviour:
     // PENDING is displayed as Cancelled.
     final String displayStatus =
-    status == "pending" ? "Cancelled" : (transaction.status?.toString() ??
+    status == "pending" ? "Cancelled" : (transaction.status.toString() ??
         "Unknown");
 
     final Color statusColor = isPending
@@ -1210,7 +1210,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
 
     final String customerName =
     transaction.customerName
-        ?.toString()
+        .toString()
         .trim()
         .isNotEmpty == true
         ? transaction.customerName.toString().trim()
@@ -1222,18 +1222,19 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
 
     final String orderId =
     transaction.orderId
-        ?.toString()
+        .toString()
         .trim()
         .isNotEmpty == true
         ? transaction.orderId.toString()
         : "N/A";
 
     final String paymentMode =
-        transaction.paymentMode?.toString().toUpperCase() ?? "N/A";
-
+      //  transaction.paymentMode.toString().toUpperCase() ?? "N/A";
+        transaction.collectionType.toString().toUpperCase() ?? "N/A";
+print(paymentMode);
     final String paymentChannel =
-        transaction.paymentChannel?.toString().toUpperCase() ?? "N/A";
-
+        transaction.paymentChannel.toString().trim().toUpperCase() == "UNIFIED PAYMENTS INTENT INTERFACE"?"UPI":
+        transaction.paymentChannel.toString().toUpperCase() ?? "N/A";
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -1248,6 +1249,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
           onTap: () {
+            print("PASSED PAY MODE : ${transaction.collectionType}");
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -1265,8 +1267,10 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                         customerName: transaction.customerName,
                         customerEmail: transaction.customerEmail,
                         customerPhone: transaction.customerPhone,
-                        paymentMode: transaction.paymentMode,
-                        paymentChannel: transaction.paymentChannel,
+                        paymentMode: transaction.collectionType,
+                        paymentChannel:
+                        transaction.paymentChannel.toString().trim().toUpperCase() == "UNIFIED PAYMENTS INTENT INTERFACE"?"UPI":
+                        transaction.paymentChannel,
                         status: transaction.status == "PENDING"
                             ? "Cancelled"
                             : transaction.status,
@@ -1275,7 +1279,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                         createdAt: transaction.createdAt,
                         completedAt: transaction.completedAt,
                         merchantId: transaction.merchantId,
-                        merchantName: transaction.merchantName,
+                        merchantName: transaction.merchantName, collectionType: transaction.collectionType,
                       ),
                     ),
               ),
@@ -1482,7 +1486,13 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
 
                     Expanded(
                       child: _transactionInfoItem(
-                        icon: Icons.account_balance_wallet_outlined,
+                        icon:
+                        // Icons.real_estate_agent
+                        paymentMode == "LOAN"?
+                            Icons.real_estate_agent_outlined:
+                        paymentMode == "RD"?
+                        Icons.read_more:
+                        Icons.account_balance_wallet_outlined,
                         label: "Payment Mode",
                         value: paymentMode,
                       ),

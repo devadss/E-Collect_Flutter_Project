@@ -1,5 +1,4 @@
 import 'package:e_Collect/data/non_integrated_bloc/non_integrated_bloc.dart';
-import 'package:e_Collect/domain/model/non_integrated/loan_all_data/complete_loanlist.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';

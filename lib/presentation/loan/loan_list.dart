@@ -235,7 +235,7 @@ class _LoanListState extends State<LoanList> {
                       final customer = data[index];
 
                       final String customerName =
-                      customer.custName?.toString().trim().isNotEmpty == true
+                      customer.custName.toString().trim().isNotEmpty == true
                           ? customer.custName.toString().trim()
                           : "Unknown Customer";
 
@@ -934,7 +934,7 @@ class _LoanListState extends State<LoanList> {
                         );
                       },
                     ),
-                  );;
+                  );
                 }
                 else if (state is LoanCustomerListFailState) {
                   return Text("Error fetching data");
@@ -1058,35 +1058,7 @@ class _LoanListState extends State<LoanList> {
   }
 }
 
-Widget _buildFintechInfo({
-  required String label,
-  required String? value,
-}) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        label,
-        style: const TextStyle(
-          fontSize: 10,
-          fontWeight: FontWeight.w500,
-          color: Color(0xFF9299A7),
-        ),
-      ),
-      const SizedBox(height: 4),
-      Text(
-        value ?? "—",
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: Color(0xFF303641),
-        ),
-      ),
-    ],
-  );
-}
+
 Widget _buildSkeleton({double width = 100, double height = 12}) {
   return Container(
     width: width,
@@ -1151,6 +1123,36 @@ Widget _buildSkeleton({double width = 100, double height = 12}) {
 //           ),
 //           overflow: TextOverflow.ellipsis,
 //           maxLines: 1,
+//         ),
+//       ),
+//     ],
+//   );
+// }
+// Widget _buildFintechInfo({
+//   required String label,
+//   required String? value,
+// })
+// {
+//   return Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Text(
+//         label,
+//         style: const TextStyle(
+//           fontSize: 10,
+//           fontWeight: FontWeight.w500,
+//           color: Color(0xFF9299A7),
+//         ),
+//       ),
+//       const SizedBox(height: 4),
+//       Text(
+//         value ?? "—",
+//         maxLines: 1,
+//         overflow: TextOverflow.ellipsis,
+//         style: const TextStyle(
+//           fontSize: 12,
+//           fontWeight: FontWeight.w700,
+//           color: Color(0xFF303641),
 //         ),
 //       ),
 //     ],

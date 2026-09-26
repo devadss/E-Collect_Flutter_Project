@@ -1044,7 +1044,8 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
                       _detailItem(
                         label: "Payment Mode",
                         value: txn.paymentMode,
-                        icon: Icons.account_balance_wallet_outlined,
+                        icon:
+                        Icons.account_balance_wallet_outlined,
                       ),
 
                       _detailDivider(),
@@ -1507,7 +1508,7 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
               children: [
                 Flexible(
                   child: Text(
-                    value.isEmpty ? "—" : value,
+                    value.isEmpty ? "_ _ _ _ _ _ _ _ _ _ _ _" : value,
                     textAlign: TextAlign.end,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -1523,10 +1524,24 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
                 if (isCopyable) ...[
                   const SizedBox(width: 6),
 
-                  const Icon(
-                    Icons.copy_rounded,
-                    size: 12,
-                    color: Color(0xFFA1A5AD),
+                  InkWell(
+                    onTap: (){
+                      Clipboard.setData(
+                        ClipboardData(text: value),
+                      );
+
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Copied to clipboard'),
+                        ),
+                      );
+                    },
+                    child: const Icon(
+                      Icons.copy_rounded,
+                      size: 12,
+                      color: Color(0xFFA1A5AD),
+                    ),
                   ),
                 ],
               ],

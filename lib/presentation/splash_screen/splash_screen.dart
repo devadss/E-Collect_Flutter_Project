@@ -24,9 +24,6 @@ class _SplashScreenState extends State<SplashScreen> {
   String eCollectMobNumber = "";
   bool _animationsCompleted = false;
 
-  late AnimationController _logoController;
-  late Animation<double> _logoScale;
-  late Animation<double> _logoGlow;
 
   @override
   void initState() {

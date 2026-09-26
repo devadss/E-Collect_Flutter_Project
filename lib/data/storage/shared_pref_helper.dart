@@ -17,7 +17,7 @@ class SharedPref {
   }
 
 
-  Future<Future<bool>> setFcmToken(String value) async {
+  Future<bool> setFcmToken(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.fcm_token, value);
   }
@@ -27,7 +27,7 @@ class SharedPref {
   }
 
 
-  Future<Future<bool>> setBusinessCategory(String value) async {
+  Future<bool> setBusinessCategory(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.selectedBusinessCategory, value);
   }
@@ -85,7 +85,7 @@ class SharedPref {
     return List<String>.from(jsonDecode(value));
   }
 
-  Future<Future<bool>> setExternalAgentID(String value) async {
+  Future<bool> setExternalAgentID(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectAgentId, value);
   }
@@ -95,7 +95,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectAgentId) ?? '';
   }
 
-  Future<Future<bool>> setECollectExternalBranchCode(String value) async {
+  Future<bool> setECollectExternalBranchCode(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectBranchId, value);
   }
@@ -105,7 +105,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectBranchId) ?? '';
   }
 
-  Future<Future<bool>> setECollectMerchantRegName(String value) async {
+  Future<bool> setECollectMerchantRegName(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectMerchantRegName, value);
   }
@@ -115,7 +115,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectMerchantRegName) ?? '';
   }
 
-  Future<Future<bool>> setECollectUserRole(String value) async {
+  Future<bool> setECollectUserRole(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectUserRole, value);
   }
@@ -125,7 +125,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectUserRole) ?? '';
   }
 
-  Future<Future<bool>> setECollectCommRate(String value) async {
+  Future<bool> setECollectCommRate(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectCommRate, value);
   }
@@ -135,7 +135,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectCommRate) ?? '';
   }
 
-  Future<Future<bool>> setECollectBranchName(String value) async {
+  Future<bool> setECollectBranchName(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectBranchName, value);
   }
@@ -145,7 +145,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectBranchName) ?? '';
   }
 
-  Future<Future<bool>> setECollectMerchantBranchCode(String value) async {
+  Future<bool> setECollectMerchantBranchCode(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectMerchantBranchCode, value);
   }
@@ -155,7 +155,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectMerchantBranchCode) ?? '';
   }
 
-  Future<Future<bool>> setECollectMerchantIntegrationStatus(String value) async {
+  Future<bool> setECollectMerchantIntegrationStatus(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectMerchantIntegrationStatus, value);
   }
@@ -165,17 +165,17 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectMerchantIntegrationStatus) ?? '';
   }
 
-  Future<Future<bool>> setECollectMerchantUserName(String value) async {
+  Future<bool> setECollectMerchantUserName(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectUsername, value);
-  }
+  }//
 
   Future<String> getECollectMerchantName() async {
     final prefs = await _getPrefs();
     return prefs.getString(SharedPrefKeys.eCollectUsername) ?? '';
   }
 
-  Future<Future<bool>> setECollectUserType(String value) async {
+  Future<bool> setECollectUserType(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectUserType, value);
   }
@@ -187,7 +187,7 @@ class SharedPref {
 
 
 
-  Future<Future<bool>> setECollectRdclCustomerunderAgentListUrl(String value) async {
+  Future<bool> setECollectRdclCustomerunderAgentListUrl(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectRdclCustomerunderAgentList, value);
   }
@@ -197,7 +197,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectRdclCustomerunderAgentList) ?? '';
   }
 
-  Future<Future<bool>> setECollectRdclDuesListunderAgentUrl(String value) async {
+  Future<bool> setECollectRdclDuesListunderAgentUrl(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectRdclDueLisUnderAgent, value);
   }
@@ -210,26 +210,26 @@ class SharedPref {
 
   Future<bool> getECollectActiveStatus() async {
     final prefs = await _getPrefs();
-    return prefs.getBool(SharedPrefKeys().eCollectActiveStatus) ?? false;
+    return prefs.getBool(SharedPrefKeys.eCollectActiveStatus) ?? false;
   }
 
   Future<bool> setECollectActiveStatus(bool value) async {
     final prefs = await _getPrefs();
-    return prefs.setBool(SharedPrefKeys().eCollectActiveStatus, value);
+    return prefs.setBool(SharedPrefKeys.eCollectActiveStatus, value);
   }
 
 
   Future<bool> getECollectVerifyStatus() async {
     final prefs = await _getPrefs();
-    return prefs.getBool(SharedPrefKeys().eCollectVerifyStatus) ?? false;
+    return prefs.getBool(SharedPrefKeys.eCollectVerifyStatus) ?? false;
   }
 
   Future<bool> setECollectVerifyStatus(bool value) async {
     final prefs = await _getPrefs();
-    return prefs.setBool(SharedPrefKeys().eCollectVerifyStatus, value);
+    return prefs.setBool(SharedPrefKeys.eCollectVerifyStatus, value);
   }
 
-  Future<Future<bool>> setECollectToken(String value) async {
+  Future<bool> setECollectToken(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectToken, value);
   }
@@ -238,7 +238,7 @@ class SharedPref {
     final prefs = await _getPrefs();
     return prefs.getString(SharedPrefKeys.eCollectToken) ?? '';
   }
-  Future<Future<bool>> setECollectRefreshToken(String value) async {
+  Future<bool> setECollectRefreshToken(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectRefreshToken, value);
   }
@@ -247,7 +247,7 @@ class SharedPref {
     final prefs = await _getPrefs();
     return prefs.getString(SharedPrefKeys.eCollectRefreshToken) ?? '';
   }
-  Future<Future<bool>> setECollectUserNumber(String value) async {
+  Future<bool> setECollectUserNumber(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectUserNumber, value);
   }
@@ -257,7 +257,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectUserNumber) ?? '';
   }
 
-  Future<Future<bool>> setECollectMerchantID(String value) async {
+  Future<bool> setECollectMerchantID(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectMerchantId, value);
   }
@@ -267,7 +267,7 @@ class SharedPref {
     return prefs.getString(SharedPrefKeys.eCollectMerchantId) ?? '';
   }
 
-  Future<Future<bool>> setECollectUserID(String value) async {
+  Future<bool> setECollectUserID(String value) async {
     final prefs = await _getPrefs();
     return prefs.setString(SharedPrefKeys.eCollectUserId, value);
   }
@@ -279,22 +279,22 @@ class SharedPref {
 
   Future<bool> getECollectLoginStatus() async {
     final prefs = await _getPrefs();
-    return prefs.getBool(SharedPrefKeys().eCollectLoginStatus) ?? false;
+    return prefs.getBool(SharedPrefKeys.eCollectLoginStatus) ?? false;
   }
 
   Future<bool> setECollectLoginStatus(bool value) async {
     final prefs = await _getPrefs();
-    return prefs.setBool(SharedPrefKeys().eCollectLoginStatus, value);
+    return prefs.setBool(SharedPrefKeys.eCollectLoginStatus, value);
   }
 
-  Future<Future<bool>> setECollectUserEmail(String value) async {
+  Future<bool> setECollectUserEmail(String value) async {
     final prefs = await _getPrefs();
-    return prefs.setString(SharedPrefKeys().eCollectUserEmail, value);
+    return prefs.setString(SharedPrefKeys.eCollectUserEmail, value);
   }
 
   Future<String> getECollectUserEmail() async {
     final prefs = await _getPrefs();
-    return prefs.getString(SharedPrefKeys().eCollectUserEmail) ?? '';
+    return prefs.getString(SharedPrefKeys.eCollectUserEmail) ?? '';
   }
 
 

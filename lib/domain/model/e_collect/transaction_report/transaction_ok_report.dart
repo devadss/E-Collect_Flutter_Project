@@ -49,6 +49,7 @@ class PaymentTransaction {
   final String customerPhone;
   final String paymentMode;
   final String paymentChannel;
+  final String collectionType;
   final String? bankCode;
   final String status;
   final int responseCode;
@@ -87,6 +88,7 @@ class PaymentTransaction {
     required this.customerEmail,
     required this.customerPhone,
     required this.paymentMode,
+    required this.collectionType,
     required this.paymentChannel,
     this.bankCode,
     required this.status,
@@ -126,6 +128,7 @@ class PaymentTransaction {
       currency: json['currency'] ?? '',
       description: json['description'] ?? '',
       customerName: json['customerName'] ?? '',
+      collectionType: json['collectionType'] ?? '',
       customerEmail: json['customerEmail'] ?? '',
       customerPhone: json['customerPhone'] ?? '',
       paymentMode: json['paymentMode'] ?? '',
@@ -171,6 +174,7 @@ class PaymentTransaction {
       'amount': amount,
       'currency': currency,
       'description': description,
+      'collectionType': collectionType,
       'customerName': customerName,
       'customerEmail': customerEmail,
       'customerPhone': customerPhone,

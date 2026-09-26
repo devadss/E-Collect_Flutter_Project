@@ -2132,7 +2132,7 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
                             createdAt: orderid.createdAt,
                             completedAt: orderid.completedAt,
                             merchantId: orderid.merchantId,
-                            merchantName: orderid.merchantName,
+                            merchantName: orderid.merchantName, collectionType: orderid.collectionType,
                           ),
                         ),
                       ),

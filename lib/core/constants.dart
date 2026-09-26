@@ -28,10 +28,10 @@ class SharedPrefKeys {
   static const String eCollectUserId= "E-COLLECT_USER_ID";
   static const String eCollectToken = "E-COLLECT_TOKEN";
   static const String eCollectRefreshToken = "E-COLLECT_REFRESH_TOKEN";
-  final String eCollectLoginStatus = "E-COLLECT_LOGIN_STATUS";
-  final String eCollectActiveStatus = "E-COLLECT_ACTIVE_STATUS";
-  final String eCollectVerifyStatus = "E-COLLECT_VERIFY_STATUS";
-  final String eCollectUserEmail = "E-COLLECT_USER_EMAIL";
+  static const String eCollectLoginStatus = "E-COLLECT_LOGIN_STATUS";
+  static const String eCollectActiveStatus = "E-COLLECT_ACTIVE_STATUS";
+  static const String eCollectVerifyStatus = "E-COLLECT_VERIFY_STATUS";
+  static const String eCollectUserEmail = "E-COLLECT_USER_EMAIL";
   static const String fcm_token = "FCM_TOKEN";
 
 }

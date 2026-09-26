@@ -2,7 +2,6 @@ import 'package:e_Collect/core/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-
 import '../../../../data/non_integrated_bloc/non_integrated_bloc.dart';
 import '../../../../domain/model/non_integrated/loan_all_data/complete_loanlist.dart';
 import 'non_integrated_detail/non_integrated_loan_detail_page.dart';
