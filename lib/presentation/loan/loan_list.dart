@@ -53,7 +53,8 @@ class _LoanListState extends State<LoanList> {
       if (x.contains("getLoanAccountHolder")) {
         _loanDetailUrl = x;
       } else {
-        _loanDetailUrl = "https://mftctest.digicob.in/getLoanAccountHolder";
+       // _loanDetailUrl = "https://mftctest.digicob.in/getLoanAccountHolder";
+        _loanDetailUrl = "https://doorstepvenad.digicob.in/getLoanAccountHolder";
       }
     }
     _branchId = widget.eCollectBranchId;
@@ -1047,6 +1048,7 @@ class _LoanListState extends State<LoanList> {
                   if(iscustDetailDialog == true){
                     Navigator.pop(context);
                     iscustDetailDialog = false;
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Error fetching data")));
                   }
                 }
               },

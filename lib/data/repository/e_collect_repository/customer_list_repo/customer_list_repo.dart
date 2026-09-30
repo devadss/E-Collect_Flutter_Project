@@ -135,6 +135,8 @@ print({
         }),
         headers: {"Content-Type": "application/json"});
 
+    print(baseUrl);
+    print("status code :${data.statusCode}");
     print(data.body);
     print({
       "flag": flag,
@@ -143,7 +145,8 @@ print({
       "demandDate": demandDate,
       "account_no": accountNumber
     });
-    if (data.statusCode == 200) {
+    var d = jsonDecode(data.body).toString();
+    if (data.statusCode == 200 && !d.contains("Account Number Does Not Exist!")) {
       return LoanDetailListSuccessModel(IntegratedLoanDetails.fromJson(jsonDecode(data.body)));
     } else {
       return LoanDetailListFailModel(data.body);
