@@ -66,7 +66,15 @@ class CustomerListRepo {
           "cust_name": ""
         }),
         headers: {"Content-Type": "application/json"});
-
+print({
+  "agent_id": agentId,
+  "branch_id": branchId,
+  "PageNumber": 0,
+  "PageSize": 0,
+  "cust_name": ""
+});
+print(baseUrl);
+print(response.body);
     if (response.statusCode == 200) {
       return RdCustomerListSuccessModel(
           AgentCustomerDetailsModel.fromJson(jsonDecode(response.body)));
@@ -92,7 +100,13 @@ class CustomerListRepo {
           "acno": accNo
         }),
         headers: {"Content-Type": "application/json"});
-
+print(baseUrl);
+print({
+      "agent_id": agentId,
+    "branch_id": branchId,
+    "sch_code": schemeCode,
+    "acno": accNo
+  });
     if (data.statusCode == 200) {
       return LoanCustomerListSuccessModel(
           IntegratedLoanListResponse.fromJson(jsonDecode(data.body)));

@@ -72,6 +72,7 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
 
   Future<void> loadSharedPrefs(BuildContext context) async {
     for (var x in widget.eCollectUrlList) {
+      print(x);
       if (x.contains("getRDCustomerunderAgentList")) _rdListingUrl = x;
       if (x.contains("")) rdDetailUrl = x;
     }
