@@ -284,8 +284,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
               }
 
               showAlertDialog(
-                state.qrPaymentFail
-                    .paymentFailResponse.message,
+                state.qrPaymentFail.paymentFailResponse.message,
                 context,
               );
             }

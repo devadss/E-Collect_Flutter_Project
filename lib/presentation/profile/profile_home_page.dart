@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../splash_screen/splash_screen.dart';
 
-
 class ProfileData{
   String? userId;
   String? agentCode;
@@ -54,7 +53,6 @@ class ProfileHomePage extends StatefulWidget {
   @override
   State<ProfileHomePage> createState() => _ProfileHomePageState();
 }
-
 
 class _ProfileHomePageState extends State<ProfileHomePage> {
   // ============================================================
@@ -449,7 +447,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                       child: Column(
                         children: [
                           Text(
-                            "AGENT BANKING",
+                            "e-Collect",
                             style: GoogleFonts.inter(
                               fontSize: 9,
                               fontWeight: FontWeight.w800,
@@ -461,7 +459,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                           const SizedBox(height: 4),
 
                           Text(
-                            "Version 1.0.9",
+                            "Version 1.1.0",
                             style: GoogleFonts.inter(
                               fontSize: 10,
                               fontWeight: FontWeight.w500,
@@ -2319,8 +2317,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
 
 
 *//*
-
-Future<void> showLogoutDialog(BuildContext context) {
+Future<void>showLogoutDialog(BuildContext context) {
     return showDialog(
       context: context,
       builder: (BuildContext context) {

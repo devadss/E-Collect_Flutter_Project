@@ -482,7 +482,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       // VERSION
                       // =================================================
                       Text(
-                        "Version 1.0.9",
+                        "Version 1.1.0",
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,

@@ -439,6 +439,8 @@ String extractOtp(List<TextEditingController> otpController){
 
 }
 
+
+
 void showNotification(BuildContext context , String content, Color color, Color txtColor){
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(content, style: TextStyle(color: txtColor, fontWeight: FontWeight.w700),), backgroundColor: color));
 }
