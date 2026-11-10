@@ -1,3 +1,4 @@
+import 'package:e_Collect/presentation/daily_deposit/daily_deposit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/utils.dart';
@@ -156,21 +157,38 @@ class _BottomNavBarState extends State<BottomNavBar> {
     // -------------------------------------------------------------------------
 
     if (hasType(USER_TYPE_RD)) {
+      //For testing purpose of daily deposit i have navigated to daily-deposit page.
       items.add(
+        // NavItem(
+        //   label: 'RD Dues',
+        //   icon: Icons.event_repeat,
+        //   page: RdDueDetailPage(
+        //     eCollectBranchID: eCollectBranchID,
+        //     eCollectAgentID: eCollectAgentID,
+        //     eCollectUserToken: eCollectUserToken,
+        //     eCollectUrlList: eCollectUrlList,
+        //     eCollectMerchantID: eCollectMerchantId,
+        //     eCollectMerchantName: eCollectUserName,
+        //     eCollectAgentNumber: eCollectMerchantNumber,
+        //     eCollectAgentEmail: eCollectMerchantEmail,
+        //     eCollectExternalAgentId: eCollectAgentID,
+        //   ),
+        // ),
         NavItem(
-          label: 'RD Dues',
-          icon: Icons.event_repeat,
-          page: RdDueDetailPage(
-            eCollectBranchID: eCollectBranchID,
-            eCollectAgentID: eCollectAgentID,
-            eCollectUserToken: eCollectUserToken,
-            eCollectUrlList: eCollectUrlList,
-            eCollectMerchantID: eCollectMerchantId,
-            eCollectMerchantName: eCollectUserName,
-            eCollectAgentNumber: eCollectMerchantNumber,
-            eCollectAgentEmail: eCollectMerchantEmail,
-            eCollectExternalAgentId: eCollectAgentID,
-          ),
+          label: 'DD',
+          icon: Icons.inventory_2_sharp,
+          page:
+       DailyDeposit(ecollectMerchantModel:
+         EcollectMerchantModel(
+             eCollectMerchantName: eCollectUserName,
+             eCollectUserToken: eCollectUserToken,
+             eCollectAgentNumber: eCollectMerchantNumber,
+             eCollectAgentEmail: eCollectMerchantEmail,
+             eCollectCollectionType: "",
+             eCollectAgentBranchCode: branCode,
+             eCollectAgentMerchantID: eCollectMerchantId,
+             eCollectExternalAgentId: eCollectAgentID, eCollectAgentId: eCollectAgentID),)
+
         ),
       );
     }
