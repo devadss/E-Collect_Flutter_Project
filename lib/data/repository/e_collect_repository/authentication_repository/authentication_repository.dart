@@ -94,7 +94,7 @@ class AuthenticationRepository {
         body: jsonEncode(
             {"userId": id, "mobileNumber": mobileNumber, "otp": otp}),
         headers: contentType);
-    print(request.body);
+    print("mobOtpVerificationRepository ${request.body}");
     print(uri);
     return request.statusCode != 200
         ? OtpVerificationFailureModel(
@@ -162,6 +162,8 @@ class AuthenticationRepository {
     final Uri uri = Uri.parse("$baseUrl$_tokenValidationEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({"token": tokenValue}), headers: contentType);
+    print("TOKEN RESPONSE = ${request.body}");
+    print("TOKEN STATUS = ${request.statusCode}");
     return request.statusCode == 200
         ? TokenVerificationSuccessModel(
             TokenValidationSuccessResponse.fromJson(jsonDecode(request.body)))
@@ -170,7 +172,9 @@ class AuthenticationRepository {
   }
   ///*********************TOKEN-REGENERATION******************************
   Future<AuthenticationModel> tokenRegenerationRepository(
-      String tokenValue, String refToken, String mobileNumber) async {
+      String tokenValue,
+      String refToken,
+      String mobileNumber) async {
     if(mobileNumber == uatAccountMobileNumber){
       baseUrl = uatUrl;
     }else{
@@ -180,7 +184,8 @@ class AuthenticationRepository {
 
     final Uri uri = Uri.parse("$baseUrl$_tokenRegenerationEndPoint");
     final http.Response request = await http.post(uri,
-        body: jsonEncode({"token": tokenValue}), headers: contentType);
+        body: jsonEncode({"token": tokenValue, "refreshToken":refToken}), headers: contentType);
+    print("TOKEN-REGENERATION response = ${request.body}");
     return request.statusCode == 200
         ? TokenRegenerationSuccessModel(
         ECollectTokenGenSuccess.fromJson(jsonDecode(request.body)))

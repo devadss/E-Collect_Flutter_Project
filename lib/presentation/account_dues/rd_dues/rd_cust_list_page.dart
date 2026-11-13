@@ -1,10 +1,11 @@
 import 'dart:io';
-import 'package:e_Collect/core/utils.dart';
+import 'package:e_Collect/core/utils.dart'as ult;
 import 'package:e_Collect/presentation/account_dues/rd_dues/rd_cust_acc_details_page.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/colors.dart';
+import '../../../core/constants.dart';
 import '../../../data/customer_list_bloc/customer_list_bloc.dart';
 import 'package:flutter/material.dart';
 import '../../../domain/model/agent_customer_details_model.dart';
@@ -72,8 +73,8 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
 
   Future<void> loadSharedPrefs(BuildContext context) async {
     for (var x in widget.eCollectUrlList) {
-      print(x);
-      if (x.contains("getRDCustomerunderAgentList")) _rdListingUrl = x;
+     // print(x);
+      if (x.contains(ConditionVariables.getRDCustomerunderAgentList.name)) _rdListingUrl = x;
       if (x.contains("")) rdDetailUrl = x;
     }
     context.read<CustomerListBloc>().add(RdCustomerListFetchEvent(
@@ -661,7 +662,7 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
           listener: (BuildContext context, CustomerListState state) {
             if (state is RdCustomerListLoaderState) {
               _isProgressShowing = true;
-              showProgressDialog(context);
+              ult.showProgressDialog(context);
             }
             if (state is RdCustomerListSuccessState) {
               if (_isProgressShowing) {

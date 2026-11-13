@@ -6,6 +6,15 @@ const String uatUrl = "https://dev.collect.org.in/";
 const String uatAccountMobileNumber = "9526615167";
 const String terms = 'https://collect.org.in/terms-of-conditions.html';
 const String privacy = 'https://collect.org.in/privacy-policy.html';
+const String loanDetailUrl = "https://doorstepvenad.digicob.in/getLoanAccountHolder";
+const String dueListLabel = 'Due-List';
+
+enum ConditionVariables{
+  getSBCustomerunderAgentList,
+  getRDCustomerunderAgentList,
+  getLoanCustUnderAgent,
+  getLoanAccountHolder,
+}
 
 class SharedPrefKeys {
   static const String selectedBusinessCategory = "SELECTED_BUSINESS_CAT";
@@ -36,6 +45,8 @@ class SharedPrefKeys {
   static const String eCollectUserEmail = "E-COLLECT_USER_EMAIL";
   static const String fcm_token = "FCM_TOKEN";
 }
+
+
 
 //String eCollectBaseUrl = "https://dev.collect.org.in/"; //UAT
 //const String eCollectBaseUrl = "https://api.collect.org.in/"; //LIVE

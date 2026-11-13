@@ -1,40 +1,29 @@
+import 'package:e_Collect/core/alerts.dart';
 import 'package:e_Collect/data/e_collect_bloc/daily_deposit_bloc/daily_deposit_bloc.dart';
 import 'package:e_Collect/domain/model/daily_deposit/daily_deposit_request.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../core/colors.dart';
+import '../../core/constants.dart';
 import '../../core/utils.dart';
 import '../../data/e_collect_bloc/payment_bloc/payment_bloc.dart';
+import '../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
+import '../../domain/model/daily_deposit/daily_deposit_success.dart';
 import '../../domain/model/e_collect/payment/qr_request_model/qr_request_model.dart';
-import '../merchant/pages/payment_link_page.dart' show textPrimary, textSecondary;
-class EcollectMerchantModel {
-  final String? eCollectMerchantName;
-  final String? eCollectUserToken;
-  final String? eCollectAgentNumber;
-  final String? eCollectAgentEmail;
-  final String? eCollectCollectionType;
-  final String? eCollectAgentBranchCode;
-  final String? eCollectAgentMerchantID;
-  final String? eCollectExternalAgentId;
-  final String? eCollectAgentId;
+import '../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';
+import '../merchant/history/ecollect_transaction_detail.dart';
+import '../merchant/pages/payment_link_page.dart'
+    show textPrimary, textSecondary;
+import '../paymentlink_request_ui.dart';
+import '../qr_code/widgets/generate_qr_code_page.dart';
 
-  EcollectMerchantModel({
-    required this.eCollectMerchantName,
-    required this.eCollectUserToken,
-    required this.eCollectAgentNumber,
-    required this.eCollectAgentEmail,
-    required this.eCollectCollectionType,
-    required this.eCollectAgentBranchCode,
-    required this.eCollectAgentMerchantID,
-    required this.eCollectExternalAgentId,
-    required this.eCollectAgentId,
-  });
-}
 class DailyDeposit extends StatefulWidget {
-  final EcollectMerchantModel ecollectMerchantModel;
-
-  const DailyDeposit({super.key, required this.ecollectMerchantModel});
+  final List<String> eCollectUrlList;
+  final EcollectMerchantModel eCollectMerchantModel;
+  const DailyDeposit(
+      {super.key,
+      required this.eCollectMerchantModel,
+      required this.eCollectUrlList});
 
   @override
   State<DailyDeposit> createState() => _DailyDepositState();
@@ -45,35 +34,61 @@ class _DailyDepositState extends State<DailyDeposit> {
   final TextEditingController searchController = TextEditingController();
   final Map<String, TextEditingController> _amountControllers = {};
   final Map<String, String> _selectedPaymentMethods = {};
+  String? paymentOrderID;
+  String? accountNumber;
+  String? custName;
+  String? amountValue;
+  String? custID;
+  String? _ddListingUrl;
+  String selectedMethod = "";
+
 
   @override
   void initState() {
-    context.read<DailyDepositBloc>().add(DailyEventDeposit(DailyDepositRequest(
-        agentID: '1032',
-        branchID: '01',
-        pageNumber: 0,
-        pageSize: 0,
-        accountNumber: '',
-        customerName: '')));
+   _ddListingUrl = widget.eCollectUrlList.where((url)=>
+       url.contains(ConditionVariables.getSBCustomerunderAgentList.name)).first;
+
+    context.read<DailyDepositBloc>().add(DailyEventDeposit(
+        dailyDepositRequest: DailyDepositRequest(
+            agentID: widget.eCollectMerchantModel.eCollectAgentId.toString(),
+            branchID:
+                widget.eCollectMerchantModel.eCollectAgentBranchCode.toString(),
+            pageNumber: 0,
+            pageSize: 0,
+            accountNumber: '',
+            customerName: ''),
+        baseUrlValue: _ddListingUrl.toString()));
     searchController.addListener(_onSearchChanged);
     super.initState();
+
+    // for (var x in widget.eCollectUrlList) {
+    //   if (x.contains(ConditionVariables.getSBCustomerunderAgentList.name)) _ddListingUrl = x;
+    // }
   }
+
   TextEditingController _getAmountController(String accountNumber) {
+    amountValue = _amountControllers
+        .putIfAbsent(
+          accountNumber,
+          () => TextEditingController(),
+        )
+        .text;
     return _amountControllers.putIfAbsent(
       accountNumber,
-          () => TextEditingController(),
+      () => TextEditingController(),
     );
   }
 
-  void _onSearchChanged(){
-    context.read<DailyDepositBloc>().add(DailyDepositSearchFilter(searchController.text));
-  }
+  void _onSearchChanged() => context
+      .read<DailyDepositBloc>()
+      .add(DailyDepositSearchFilter(searchController.text));
+
   @override
   void dispose() {
     searchController.dispose();
+    _amountControllers.clear();
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -83,396 +98,899 @@ class _DailyDepositState extends State<DailyDeposit> {
         body: Column(
           children: [
             _buildSearchField(),
-            BlocConsumer<DailyDepositBloc, DailyDepositState>(
-                builder: (BuildContext context, DailyDepositState state) {
-              if (state is DailyDepositSuccessState) {
-
-                var response = state.dailyDepositOkModel.dailyDepositSuccess.customerList;
-                return Expanded(
-                  child: ListView.builder(
-                    itemCount: response.totalCount,
-                    itemBuilder: (BuildContext context, int index) {
-                      return
-                        Container(
-                        width: double.infinity,
-                        margin: const EdgeInsets.all(10),
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: home1.withValues(alpha:0.12),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: home1.withValues(alpha: 0.06),
-                              blurRadius: 15,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  height: 45,
-                                  width: 45,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        home1,
-                                        home1.withValues(alpha: 0.7),
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
-                                    borderRadius: BorderRadius.circular(15),
-                                  ),
-                                  child: Text(
-                                    response.data[index].customerName[0]
-                                        .toUpperCase(),
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        response.data[index].customerName,
-                                        style: const TextStyle(
-                                          color: Color(0xFF172033),
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 5),
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            Icons.account_balance_wallet_outlined,
-                                            size: 14,
-                                            color: Colors.grey.shade600,
-                                          ),
-                                          const SizedBox(width: 5),
-                                          Text(
-                                            response.data[index].schemeName
-                                                .toUpperCase(),
-                                            style: TextStyle(
-                                              color: Colors.grey.shade600,
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFE8F8EF),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: const Text(
-                                    "ACTIVE",
-                                    style: TextStyle(
-                                      color: Color(0xFF159957),
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 18),
-                            Divider(
-                              color: Colors.grey.shade200,
-                              height: 1,
-                            ),
-                            const SizedBox(height: 5),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "ACCOUNT NUMBER",
-                                      style: TextStyle(
-                                        color: Colors.blue.shade500,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w600,
-                                        letterSpacing: 0.8,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 5),
-                                    Text(
-                                      response.data[index].accountNumber,
-                                      style: TextStyle(
-                                        color: Color(0xFF172033),
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 1,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                    color: home1.withValues(alpha: 0.08),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Icon(
-                                    Icons.arrow_forward_ios_rounded,
-                                    size: 15,
-                                    color: home1,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 18),
-
-// PAYMENT COLLECTION SECTION
-                            Container(
-                              padding: const EdgeInsets.all(14),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFFFF7FA),
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: home1.withValues(alpha: 0.12),
-                                ),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-
-                                  // SECTION TITLE
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        Icons.payments_outlined,
-                                        color: home1,
-                                        size: 19,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      const Text(
-                                        "Collect Payment",
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w700,
-                                          color: Color(0xFF172033),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-
-                                  const SizedBox(height: 14),
-
-                                  // AMOUNT INPUT
-                                  const Text(
-                                    "COLLECTION AMOUNT",
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 0.7,
-                                      color: Color(0xFF64748B),
-                                    ),
-                                  ),
-
-                                  const SizedBox(height: 7),
-
-                                  TextField(
-                                    controller: _getAmountController(
-                                      response.data[index].accountNumber,
-                                    ),
-                                    keyboardType: const TextInputType.numberWithOptions(
-                                      decimal: true,
-                                    ),
-                                    decoration: InputDecoration(
-                                      hintText: "Enter amount",
-                                      prefixIcon: const Icon(
-                                        Icons.currency_rupee,
-                                        size: 20,
-                                      ),
-                                      filled: true,
-                                      fillColor: Colors.white,
-                                      contentPadding: const EdgeInsets.symmetric(
-                                        horizontal: 14,
-                                        vertical: 13,
-                                      ),
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                        borderSide: BorderSide(
-                                          color: home1.withValues(alpha: 0.15),
-                                        ),
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                        borderSide: BorderSide(
-                                          color: home1.withValues(alpha: 0.15),
-                                        ),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                        borderSide: BorderSide(
-                                          color: home1,
-                                          width: 1.5,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-
-                                  const SizedBox(height: 16),
-
-                                  // PAYMENT METHOD
-                                  const Text(
-                                    "PAYMENT METHOD",
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 0.7,
-                                      color: Color(0xFF64748B),
-                                    ),
-                                  ),
-
-                                  const SizedBox(height: 9),
-
-                                  Row(
-                                    children: [
-                                      _paymentMethodOption(
-                                        accountNumber: response.data[index].accountNumber,
-                                        title: "QR",
-                                        icon: Icons.qr_code_2_rounded,
-                                      ),
-
-                                      const SizedBox(width: 8),
-
-                                      _paymentMethodOption(
-                                        accountNumber: response.data[index].accountNumber,
-                                        title: "Cash",
-                                        icon: Icons.payments_outlined,
-                                      ),
-
-                                      const SizedBox(width: 8),
-
-                                      _paymentMethodOption(
-                                        accountNumber: response.data[index].accountNumber,
-                                        title: "Link",
-                                        icon: Icons.link_rounded,
-                                      ),
-                                    ],
-                                  ),
-
-                                  const SizedBox(height: 16),
-
-                                  // SUBMIT BUTTON
-                                  SizedBox(
-                                    width: double.infinity,
-                                    height: 46,
-                                    child: ElevatedButton.icon(
-                                      onPressed: () {
-                                        final accountNumber =
-                                            response.data[index].accountNumber;
-
-                                        final amount = _getAmountController(
-                                          accountNumber,
-                                        ).text.trim();
-
-                                        final method =
-                                        _selectedPaymentMethods[accountNumber];
-
-                                        if (amount.isEmpty ||
-                                            double.tryParse(amount) == null ||
-                                            double.parse(amount) <= 0) {
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            const SnackBar(
-                                              content: Text("Please enter a valid amount"),
-                                            ),
-                                          );
-                                          return;
-                                        }
-
-                                        if (method == null) {
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            const SnackBar(
-                                              content: Text("Please select a payment method"),
-                                            ),
-                                          );
-                                          return;
-                                        }
-
-                                        _submitCollection(
-                                          customer: response.data[index],
-                                          amount: amount,
-                                          method: method,
-                                        );
-                                      },
-                                      icon: const Icon(
-                                        Icons.send_rounded,
-                                        size: 17,
-                                      ),
-                                      label: const Text(
-                                        "Submit Collection",
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: home1,
-                                        foregroundColor: Colors.white,
-                                        elevation: 0,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                );
-              }
-
-              return SizedBox();
-            }, listener: (BuildContext context, DailyDepositState state) {
-              if (state is DailyDepositLoaderState) {
-                _isProgressShowing = true;
-                showProgressDialog(context);
-              }
-              if (state is DailyDepositSuccessState) {
-                if (_isProgressShowing)
-                  {
-                    _isProgressShowing = false;
-                    Navigator.pop(context);
-                  }
-              }
-            }),
+            buildBlocConsumer(),
+            MultiBlocListener(
+              listeners: [
+                BlocListener<PaymentBloc, PaymentState>(
+                  listener: _handlePaymentState,
+                ),
+                BlocListener<PaymentTransactionBloc, TransactionState>(
+                  listener: _handleTransactionState,
+                ),
+              ],
+              child: SizedBox(),
+            )
           ],
         ));
   }
 
+  void _handlePaymentState(
+    BuildContext context,
+    PaymentState state,
+  )
+  {
+    if (state is QrPaymentLoaderState) {
+      showProgressDialog(context);
+    }
 
+    if (state is QrPaymentSuccessState) {
+      paymentOrderID = state.qrPaymentSuccess.paymentResponseSuccess.orderId;
+
+      Navigator.pop(context);
+
+      final paymentUrl =
+          state.qrPaymentSuccess.paymentResponseSuccess.paymentUrl;
+
+      if (selectedMethod == "Link") {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => PaymentLinkRequestUi(
+              customerMobileNumber: "",
+              paymentLink: paymentUrl,
+            ),
+          ),
+        );
+      } else {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => NewQrCodePage(
+              paymentSessionId: paymentUrl,
+              amount: amountValue.toString(),
+              custName: custName.toString(),
+              custPhone: "",
+              custId: custID.toString(),
+              orderID: paymentOrderID!,
+              merchantID: widget.eCollectMerchantModel.eCollectAgentMerchantID!,
+              token: widget.eCollectMerchantModel.eCollectUserToken!,
+            ),
+          ),
+        );
+      }
+    }
+
+    if (state is QrPaymentFailState) {
+      Navigator.pop(context);
+
+      showAlertDialog(
+        state.qrPaymentFail.paymentFailResponse.message,
+        context,
+      );
+    }
+
+    if (state is CashPaymentSuccessState) {
+      paymentOrderID =
+          state.cashPaymentSuccess.cashPaymentSuccessResponse.transactionId;
+
+      Navigator.pop(context);
+      //context.read<PaymentTransactionBloc>().add(GetTransactionByMerchant(widget.ecollectMerchantModel.eCollectAgentMerchantID!, widget.ecollectMerchantModel.eCollectUserToken!));
+
+      _showSuccessMessage(
+          state.cashPaymentSuccess.cashPaymentSuccessResponse.message);
+    }
+
+    if (state is CashPaymentFailState) {
+      Navigator.pop(context);
+    }
+  }
+
+  void _handleTransactionState(
+    BuildContext context,
+    TransactionState state,
+  )
+  {
+    if (state is TransactionReportSuccessState) {
+      final rawData = state.transactionSuccessModel.transactionOkReport.data;
+
+      for (final order in rawData) {
+        if (order.paymentGatewayTransactionId.contains(
+          paymentOrderID ?? "",
+        )) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => EcollectTransactionDetail(
+                paymentTransaction: PaymentTransaction(
+                  id: order.id,
+                  orderId: order.orderId,
+                  transactionId: order.transactionId,
+                  paymentGatewayTransactionId: order.paymentGatewayTransactionId,
+                  amount: order.amount,
+                  currency: order.currency,
+                  description: order.description,
+                  customerName: order.customerName,
+                  customerEmail: order.customerEmail,
+                  customerPhone: order.customerPhone,
+                  paymentMode: order.paymentMode,
+                  paymentChannel: order.paymentChannel,
+                  status: order.status,
+                  responseCode: order.responseCode,
+                  responseMessage: order.responseMessage,
+                  createdAt: order.createdAt,
+                  completedAt: order.completedAt,
+                  merchantId: order.merchantId,
+                  merchantName: order.merchantName,
+                  collectionType: order.collectionType,
+                ),
+              ),
+            ),
+          );
+
+          break;
+        }
+      }
+    }
+  }
+
+  void _showSuccessMessage(String? message) {
+    if (!mounted) return;
+
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 24,
+          ),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // =========================
+                // SUCCESS HEADER
+                // =========================
+
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(
+                    24,
+                    28,
+                    24,
+                    24,
+                  ),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Color(0xFFEA307B),
+                        Color(0xFF470952),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(24),
+                      topRight: Radius.circular(24),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 64,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.16),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.35),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                          size: 36,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      const Text(
+                        "Payment Successful",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        "Collection has been completed successfully",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.78),
+                          fontSize: 12.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // =========================
+                // RECEIPT BODY
+                // =========================
+
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    22,
+                    22,
+                    22,
+                    20,
+                  ),
+                  child: Column(
+                    children: [
+                      // Amount
+                      const Text(
+                        "AMOUNT COLLECTED",
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.1,
+                          color: Color(0xFF8A92A3),
+                        ),
+                      ),
+
+                      const SizedBox(height: 5),
+
+                      Text(
+                        "₹ ${_getAmountController(accountNumber!).text}",
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF172033),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEAF8F0),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.check_circle_rounded,
+                              size: 14,
+                              color: Color(0xFF159957),
+                            ),
+                            SizedBox(width: 5),
+                            Text(
+                              "Paid Successfully",
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF159957),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 22),
+
+                      // =========================
+                      // RECEIPT DETAILS
+                      // =========================
+
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF8F9FC),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          children: [
+                            _buildReceiptRow(
+                              "Transaction ID",
+                              paymentOrderID ?? "-",
+                            ),
+                            _buildReceiptDivider(),
+                            _buildReceiptRow(
+                              "Payment Method",
+                              "QR Payment",
+                            ),
+                            _buildReceiptDivider(),
+                            _buildReceiptRow(
+                              "Transaction Date",
+                              _getCurrentDate(),
+                            ),
+                            _buildReceiptDivider(),
+                            _buildReceiptRow(
+                              "Transaction Time",
+                              _getCurrentTime(),
+                            ),
+                            _buildReceiptDivider(),
+                            _buildReceiptRow(
+                              "Status",
+                              "Successful",
+                              valueColor: const Color(0xFF159957),
+                              showCheck: true,
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // =========================
+                      // RECEIPT CUT / DIVIDER
+                      // =========================
+
+                      Row(
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 16,
+                            decoration: const BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          Expanded(
+                            child: LayoutBuilder(
+                              builder: (context, constraints) {
+                                return Row(
+                                  children: List.generate(
+                                    (constraints.maxWidth / 8).floor(),
+                                    (index) => Expanded(
+                                      child: Container(
+                                        height: 1,
+                                        margin: const EdgeInsets.symmetric(
+                                          horizontal: 2,
+                                        ),
+                                        color: const Color(0xFFDDE1E9),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          Container(
+                            width: 8,
+                            height: 16,
+                            decoration: const BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // =========================
+                      // ACTIONS
+                      // =========================
+
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                getHistoryData(message);
+                              },
+                              icon: const Icon(
+                                Icons.receipt_long_outlined,
+                                size: 18,
+                              ),
+                              label: const Text(
+                                "Receipt",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: const Color(0xFF3157D5),
+                                minimumSize: const Size.fromHeight(48),
+                                side: const BorderSide(
+                                  color: Color(0xFFD5DAE3),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                Navigator.of(dialogContext).pop();
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF3157D5),
+                                foregroundColor: Colors.white,
+                                elevation: 0,
+                                minimumSize: const Size.fromHeight(48),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: const Text(
+                                "Done",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildReceiptRow(
+    String label,
+    String value, {
+    Color? valueColor,
+    bool showCheck = false,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              color: Color(0xFF7A8292),
+            ),
+          ),
+        ),
+        const SizedBox(width: 15),
+        Flexible(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (showCheck) ...[
+                const Icon(
+                  Icons.check_circle_rounded,
+                  size: 14,
+                  color: Color(0xFF159957),
+                ),
+                const SizedBox(width: 4),
+              ],
+              Flexible(
+                child: Text(
+                  value,
+                  textAlign: TextAlign.right,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: valueColor ?? const Color(0xFF172033),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildReceiptDivider() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 12),
+      child: Divider(
+        height: 1,
+        thickness: 1,
+        color: Color(0xFFE7EAF0),
+      ),
+    );
+  }
+
+  String _getCurrentDate() {
+    final now = DateTime.now();
+
+    return "${now.day.toString().padLeft(2, '0')}/"
+        "${now.month.toString().padLeft(2, '0')}/"
+        "${now.year}";
+  }
+
+  String _getCurrentTime() {
+    final now = DateTime.now();
+
+    return "${now.hour.toString().padLeft(2, '0')}:"
+        "${now.minute.toString().padLeft(2, '0')}";
+  }
+
+  void getHistoryData(String? message) {
+    debugPrint(
+      "Printing: ${message ?? ''}",
+    );
+
+    context.read<PaymentTransactionBloc>().add(
+          GetTransactionByMerchant(
+            widget.eCollectMerchantModel.eCollectAgentMerchantID!,
+            widget.eCollectMerchantModel.eCollectUserToken!,
+          ),
+        );
+  }
+
+  BlocConsumer<DailyDepositBloc, DailyDepositState> buildBlocConsumer() {
+    return BlocConsumer<DailyDepositBloc, DailyDepositState>(
+        builder: (BuildContext context, DailyDepositState state) {
+      if (state is DailyDepositSuccessState) {
+        var response =
+            state.dailyDepositOkModel.dailyDepositSuccess.customerList;
+        return Expanded(
+          child: ListView.builder(
+            itemCount: response.totalCount,
+            itemBuilder: (BuildContext context, int index) {
+              return Container(
+                width: double.infinity,
+                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(13),
+                  border: Border.all(color: const Color(0xFFE9EAF0)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // CUSTOMER HEADER
+                    Row(
+                      children: [
+                        Container(
+                          height: 38,
+                          width: 38,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: home1.withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: Text(
+                            response.data[index].customerName[0].toUpperCase(),
+                            style: TextStyle(
+                              color: home1,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              response.data[index].customerName,
+                              style: const TextStyle(
+                                color: Color(0xFF172033),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.account_balance_wallet_outlined,
+                                  size: 12,
+                                  color: Colors.grey.shade600,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  response.data[index].schemeName.toUpperCase(),
+                                  style: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEAF8F0),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: const Text(
+                            "ACTIVE",
+                            style: TextStyle(
+                              color: Color(0xFF159957),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 12),
+                    Divider(color: Colors.grey.shade200, height: 1),
+                    const SizedBox(height: 10),
+
+                    // ACCOUNT DETAILS
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "ACCOUNT NUMBER",
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              response.data[index].accountNumber,
+                              style: const TextStyle(
+                                color: Color(0xFF172033),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 13,
+                          color: home1,
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 13),
+
+                    // PAYMENT COLLECTION
+                    Container(
+                      padding: const EdgeInsets.all(11),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF8F9FC),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0xFFEEF0F4)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.payments_outlined,
+                                color: home1,
+                                size: 16,
+                              ),
+                              const SizedBox(width: 7),
+                              const Text(
+                                "Collect Payment",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF172033),
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 11),
+
+                          const Text(
+                            "COLLECTION AMOUNT",
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.5,
+                              color: Color(0xFF64748B),
+                            ),
+                          ),
+
+                          const SizedBox(height: 6),
+
+                          TextField(
+                            controller: _getAmountController(
+                              response.data[index].accountNumber,
+                            ),
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: "Enter amount",
+                              hintStyle: const TextStyle(fontSize: 12),
+                              prefixIcon: const Icon(
+                                Icons.currency_rupee,
+                                size: 17,
+                              ),
+                              filled: true,
+                              fillColor: Colors.white,
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 10,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: const BorderSide(
+                                  color: Color(0xFFE2E5EB),
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: const BorderSide(
+                                  color: Color(0xFFE2E5EB),
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: home1,
+                                  width: 1.2,
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          const Text(
+                            "PAYMENT METHOD",
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.5,
+                              color: Color(0xFF64748B),
+                            ),
+                          ),
+
+                          const SizedBox(height: 7),
+
+                          Row(
+                            children: [
+                              _paymentMethodOption(
+                                accountNumber:
+                                    response.data[index].accountNumber,
+                                title: "QR",
+                                icon: Icons.qr_code_2_rounded,
+                              ),
+                              const SizedBox(width: 6),
+                              _paymentMethodOption(
+                                accountNumber:
+                                    response.data[index].accountNumber,
+                                title: "Cash",
+                                icon: Icons.payments_outlined,
+                              ),
+                              const SizedBox(width: 6),
+                              _paymentMethodOption(
+                                accountNumber:
+                                    response.data[index].accountNumber,
+                                title: "Link",
+                                icon: Icons.link_rounded,
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          // SUBMIT BUTTON
+                          SizedBox(
+                            width: double.infinity,
+                            height: 38,
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                final accountNumber =
+                                    response.data[index].accountNumber;
+                                final amount =
+                                    _getAmountController(accountNumber)
+                                        .text
+                                        .trim();
+                                final method =
+                                    _selectedPaymentMethods[accountNumber];
+
+                                if (amount.isEmpty ||
+                                    double.tryParse(amount) == null ||
+                                    double.parse(amount) <= 0) {
+                                  showToast(
+                                      message: "Please enter a valid amount",
+                                      color: Colors.red);
+                                  return;
+                                }
+
+                                if (method == null) {
+                                  showToast(
+                                      message: "Please select a payment method",
+                                      color: Colors.red);
+                                  return;
+                                }
+
+                                _submitCollection(
+                                  customer: response.data[index],
+                                  amount: amount,
+                                  method: method,
+                                );
+                              },
+                              icon: const Icon(Icons.arrow_forward_rounded,
+                                  size: 15),
+                              label: const Text(
+                                "Submit Collection",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: home1,
+                                foregroundColor: Colors.white,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
+      }
+
+      return SizedBox();
+    }, listener: (BuildContext context, DailyDepositState state) {
+      if (state is DailyDepositLoaderState) {
+        _isProgressShowing = true;
+        showProgressDialog(context);
+      }
+      if (state is DailyDepositSuccessState) {
+        if (_isProgressShowing) {
+          _isProgressShowing = false;
+          Navigator.pop(context);
+        }
+      }
+    });
+  }
+
+//The search by name and account number field....
   Widget _buildSearchField() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
@@ -492,7 +1010,6 @@ class _DailyDepositState extends State<DailyDeposit> {
             fontWeight: FontWeight.w500,
             color: Color(0xFF9AA0AA),
           ),
-
           prefixIcon: Padding(
             padding: const EdgeInsets.only(left: 12, right: 8),
             child: Icon(
@@ -505,33 +1022,29 @@ class _DailyDepositState extends State<DailyDeposit> {
             minWidth: 44,
             minHeight: 44,
           ),
-
           suffixIcon: searchController.text.isNotEmpty
               ? Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: IconButton(
-              splashRadius: 18,
-              icon: const Icon(
-                Icons.close_rounded,
-                size: 17,
-                color: Color(0xFF737985),
-              ),
-              onPressed: () {
-                searchController.clear();
-                setState(() {});
-              },
-            ),
-          )
+                  padding: const EdgeInsets.only(right: 6),
+                  child: IconButton(
+                    splashRadius: 18,
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      size: 17,
+                      color: Color(0xFF737985),
+                    ),
+                    onPressed: () {
+                      searchController.clear();
+                      setState(() {});
+                    },
+                  ),
+                )
               : null,
-
           filled: true,
           fillColor: Colors.white,
-
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 12,
             vertical: 12,
           ),
-
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(
@@ -539,7 +1052,6 @@ class _DailyDepositState extends State<DailyDeposit> {
               width: 1,
             ),
           ),
-
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(
@@ -547,7 +1059,6 @@ class _DailyDepositState extends State<DailyDeposit> {
               width: 1,
             ),
           ),
-
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(
@@ -561,102 +1072,102 @@ class _DailyDepositState extends State<DailyDeposit> {
   }
 
   void _submitCollection({
-    required dynamic customer,
+    required Data customer,
     required String amount,
     required String method,
   })
   {
     switch (method) {
       case "QR":
-      // Call your existing QR payment function.
-      // Pass customer and amount.
-
+        selectedMethod = "QR";
+        custName = customer.customerName.toString();
+        custID = customer.customerID.toString();
+        accountNumber = customer.accountNumber.toString();
+        _createQrPayment(
+            customerName: customer.customerName,
+            customerAccNo: customer.accountNumber,
+            customerID: customer.customerID);
         break;
 
       case "Cash":
-      // Call your existing cash collection function.
-
+        selectedMethod = "Cash";
+        custName = customer.customerName.toString();
+        custID = customer.customerID.toString();
+        accountNumber = customer.accountNumber.toString();
+        _showCashConfirmation();
         break;
 
       case "Link":
-      // Call your existing payment link function.
-
+        selectedMethod = "Link";
+        custName = customer.customerName.toString();
+        custID = customer.customerID.toString();
+        accountNumber = customer.accountNumber.toString();
+        _createLinkPayment();
         break;
     }
   }
 
+  //This shows the payment collection types ( QR , CASH , LINK )....
   Widget _paymentMethodOption({
     required String accountNumber,
     required String title,
     required IconData icon,
-  })
-  {
-    final isSelected =
-        _selectedPaymentMethods[accountNumber] == title;
-
+  }) {
+    final isSelected = _selectedPaymentMethods[accountNumber] == title;
     return Expanded(
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         onTap: () {
           setState(() {
             _selectedPaymentMethods[accountNumber] = title;
           });
-          switch(title){
-            case "QR":
-              _createQrPayment();
-
-            case "Cash":
-              _showCashConfirmation();
-
-            case "Link":
-              _createLinkPayment();
-          }
-          print(title);
         },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(
-            vertical: 11,
+            vertical: 9,
             horizontal: 4,
           ),
           decoration: BoxDecoration(
-            color: isSelected
-                ? home1.withValues(alpha: 0.10)
-                : Colors.white,
-            borderRadius: BorderRadius.circular(10),
+            color: isSelected ? home1.withValues(alpha: 0.07) : Colors.white,
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: isSelected
-                  ? home1
-                  : Colors.grey.withValues(alpha: 0.25),
-              width: isSelected ? 1.5 : 1,
+              color: isSelected ? home1 : const Color(0xFFE5E7EB),
+              width: isSelected ? 1.2 : 1,
             ),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 icon,
-                size: 22,
-                color: isSelected
-                    ? home1
-                    : Colors.grey.shade600,
+                size: 19,
+                color: isSelected ? home1 : const Color(0xFF64748B),
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 4),
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: isSelected
-                      ? home1
-                      : Colors.grey.shade700,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  color: isSelected ? home1 : const Color(0xFF475569),
                 ),
               ),
-              if (isSelected)
-                Icon(
-                  Icons.check_circle,
-                  size: 12,
-                  color: home1,
-                ),
+              const SizedBox(height: 3),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 150),
+                child: isSelected
+                    ? Icon(
+                        Icons.check_circle_rounded,
+                        key: const ValueKey('selected'),
+                        size: 11,
+                        color: home1,
+                      )
+                    : const SizedBox(
+                        key: ValueKey('unselected'),
+                        height: 11,
+                      ),
+              ),
             ],
           ),
         ),
@@ -664,59 +1175,96 @@ class _DailyDepositState extends State<DailyDeposit> {
     );
   }
 
-  void _createQrPayment() {
+  void _createQrPayment({
+    required String customerName,
+    required String customerAccNo,
+    required String customerID,
+  })
+  {
     context.read<PaymentBloc>().add(
-      QrPaymentEvent(
-        _buildPaymentRequest(),
-        widget.ecollectMerchantModel.eCollectUserToken!,
-      ),
-    );
+          QrPaymentEvent(
+            QrPaymentRequestModel(
+              agentDetails: AgentDetails(
+                agentName: widget.eCollectMerchantModel.eCollectMerchantName!,
+                agentId: widget.eCollectMerchantModel.eCollectAgentId!,
+                agentOrginId:
+                    widget.eCollectMerchantModel.eCollectExternalAgentId!,
+                agentPhone: widget.eCollectMerchantModel.eCollectAgentNumber!,
+                agentEmail: widget.eCollectMerchantModel.eCollectAgentEmail!,
+                agentBranch: int.parse(
+                  widget.eCollectMerchantModel.eCollectAgentBranchCode!,
+                ),
+              ),
+              customerDetails: CustomerDetails(
+                customerName: customerName,
+                customerPhone:
+                    widget.eCollectMerchantModel.eCollectAgentNumber!,
+                customerAccno: customerAccNo,
+                customerId: customerID,
+                customerEmail: widget.eCollectMerchantModel.eCollectAgentEmail!,
+              ),
+              collectionType: "RD",
+              amount: double.parse(_getAmountController(customerAccNo).text),
+              note: 'Payment for Order',
+              qrSource: 'MOB',
+              source: 'COLLECTION',
+              merchantId: int.parse(
+                widget.eCollectMerchantModel.eCollectAgentMerchantID!,
+              ),
+            ),
+            widget.eCollectMerchantModel.eCollectUserToken!,
+          ),
+        );
   }
+
   void _createLinkPayment() {
     context.read<PaymentBloc>().add(
-      LinkPaymentEvent(
-        _buildPaymentRequest(),
-        widget.ecollectMerchantModel.eCollectUserToken!,
-      ),
-    );
+          LinkPaymentEvent(
+            _buildPaymentRequest(),
+            widget.eCollectMerchantModel.eCollectUserToken!,
+          ),
+        );
   }
+
   void _createCashPayment() {
     context.read<PaymentBloc>().add(
-      CashPaymentEvent(
-        _buildPaymentRequest(),
-        widget.ecollectMerchantModel.eCollectUserToken!,
-      ),
-    );
+          CashPaymentEvent(
+            _buildPaymentRequest(),
+            widget.eCollectMerchantModel.eCollectUserToken!,
+          ),
+        );
   }
+
   QrPaymentRequestModel _buildPaymentRequest() {
     return QrPaymentRequestModel(
       agentDetails: AgentDetails(
-        agentName: widget.ecollectMerchantModel.eCollectMerchantName!,
-        agentId: widget.ecollectMerchantModel.eCollectAgentId!,
-        agentOrginId: widget.ecollectMerchantModel.eCollectExternalAgentId!,
-        agentPhone: widget.ecollectMerchantModel.eCollectAgentNumber!,
-        agentEmail: widget.ecollectMerchantModel.eCollectAgentEmail!,
+        agentName: widget.eCollectMerchantModel.eCollectMerchantName!,
+        agentId: widget.eCollectMerchantModel.eCollectAgentId!,
+        agentOrginId: widget.eCollectMerchantModel.eCollectExternalAgentId!,
+        agentPhone: widget.eCollectMerchantModel.eCollectAgentNumber!,
+        agentEmail: widget.eCollectMerchantModel.eCollectAgentEmail!,
         agentBranch: int.parse(
-          widget.ecollectMerchantModel.eCollectAgentBranchCode!,
+          widget.eCollectMerchantModel.eCollectAgentBranchCode!,
         ),
       ),
       customerDetails: CustomerDetails(
-        customerName: "widget.rdDetailsModel.custName!",
-        customerPhone: widget.ecollectMerchantModel.eCollectAgentNumber!,
-        customerAccno: "widget.rdDetailsModel.accNo!",
-        customerId: "",
-        customerEmail: widget.ecollectMerchantModel.eCollectAgentEmail!,
+        customerName: custName.toString(),
+        customerPhone: widget.eCollectMerchantModel.eCollectAgentNumber!,
+        customerAccno: accountNumber.toString(),
+        customerId: custID.toString(),
+        customerEmail: widget.eCollectMerchantModel.eCollectAgentEmail!,
       ),
-      collectionType: widget.ecollectMerchantModel.eCollectCollectionType!,
-      amount: double.parse(_amountControllers.values.toString()),
+      collectionType: "RD",
+      amount: double.parse(amountValue.toString()),
       note: 'Payment for Order',
       qrSource: 'MOB',
       source: 'COLLECTION',
       merchantId: int.parse(
-        widget.ecollectMerchantModel.eCollectAgentMerchantID!,
+        widget.eCollectMerchantModel.eCollectAgentMerchantID!,
       ),
     );
   }
+
   void _showCashConfirmation() {
     showDialog(
       context: context,
@@ -750,9 +1298,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                         color: home1,
                       ),
                     ),
-
                     const SizedBox(width: 10),
-
                     const Expanded(
                       child: Text(
                         "Cash collection",
@@ -763,7 +1309,6 @@ class _DailyDepositState extends State<DailyDeposit> {
                         ),
                       ),
                     ),
-
                     Material(
                       color: const Color(0xFFF5F6F8),
                       borderRadius: BorderRadius.circular(8),
@@ -811,11 +1356,9 @@ class _DailyDepositState extends State<DailyDeposit> {
                           color: Color(0xFF969CA7),
                         ),
                       ),
-
                       const SizedBox(height: 4),
-
                       Text(
-                        "formattedAmount",
+                        amountValue.toString(),
                         style: const TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w800,
@@ -853,7 +1396,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                         "customerName",
+                          "customerName",
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
@@ -861,15 +1404,13 @@ class _DailyDepositState extends State<DailyDeposit> {
                           ),
                         ),
                       ),
-
                       const SizedBox(width: 9),
-
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "customerName",
+                              custName.toString(),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -880,7 +1421,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              "maskedAccount",
+                              accountNumber.toString(),
                               style: const TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w500,
@@ -890,7 +1431,6 @@ class _DailyDepositState extends State<DailyDeposit> {
                           ],
                         ),
                       ),
-
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 7,
@@ -968,9 +1508,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                         ),
                       ),
                     ),
-
                     const SizedBox(width: 8),
-
                     Expanded(
                       flex: 2,
                       child: SizedBox(
@@ -978,7 +1516,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                         child: ElevatedButton(
                           onPressed: () {
                             Navigator.pop(dialogContext);
-                         //   selectedMethod = "Cash";
+                            //   selectedMethod = "Cash";
                             _createCashPayment();
                           },
                           style: ElevatedButton.styleFrom(
@@ -1018,6 +1556,7 @@ class _DailyDepositState extends State<DailyDeposit> {
       },
     );
   }
+
   AppBar buildAppBar() {
     return AppBar(
       backgroundColor: Colors.white,

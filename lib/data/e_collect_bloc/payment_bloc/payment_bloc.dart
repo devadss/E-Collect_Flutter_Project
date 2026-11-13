@@ -9,6 +9,7 @@ part 'payment_state.dart';
 class PaymentBloc extends Bloc<PaymentEvent, PaymentState>{
   PaymentRepository paymentRepository;
   PaymentBloc(this.paymentRepository):super(QrPaymentInitialState()){
+
     on<QrPaymentEvent>((event, emit) async {
       emit(QrPaymentLoaderState());
       var data = await paymentRepository.qrPaymentApiIntentCall(event.qrPaymentRequestModel, event.eCollectToken);

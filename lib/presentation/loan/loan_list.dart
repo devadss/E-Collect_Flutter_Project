@@ -2,6 +2,7 @@
 import 'package:e_Collect/core/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../core/constants.dart';
 import '../../core/utils.dart';
 import '../../data/customer_list_bloc/customer_list_bloc.dart';
 import 'integrated_loan_detail.dart';
@@ -49,12 +50,12 @@ class _LoanListState extends State<LoanList> {
   bool iscustDetailDialog = false;
   void loadSharedPrefs(BuildContext context) {
     for (var x in widget.eCollectLoanListingUrl) {
-      if (x.contains("getLoanCustUnderAgent")) _loanListingUrl = x;
-      if (x.contains("getLoanAccountHolder")) {
+      if (x.contains(ConditionVariables.getLoanCustUnderAgent.name)) _loanListingUrl = x;
+      if (x.contains(ConditionVariables.getLoanAccountHolder.name)) {
         _loanDetailUrl = x;
       } else {
        // _loanDetailUrl = "https://mftctest.digicob.in/getLoanAccountHolder";
-        _loanDetailUrl = "https://doorstepvenad.digicob.in/getLoanAccountHolder";
+        _loanDetailUrl = loanDetailUrl;
       }
     }
     _branchId = widget.eCollectBranchId;
@@ -948,7 +949,7 @@ class _LoanListState extends State<LoanList> {
                     showProgressDialog(context);
                     iscustListDialog = true;
                   }
-                  print("LoanCustomerListLoaderState");
+                  //print("LoanCustomerListLoaderState");
                 }
                   if (state is LoanCustomerListSuccessState) {
                     if (iscustListDialog == true) {
@@ -956,7 +957,7 @@ class _LoanListState extends State<LoanList> {
                       iscustListDialog = false;
 
                     }
-                    print("LoanCustomerListSuccessState");
+                   // print("LoanCustomerListSuccessState");
                   }else if(state is LoanCustomerListFailState){
                     if (iscustListDialog == true) {
                       Navigator.pop(context);
@@ -1059,7 +1060,6 @@ class _LoanListState extends State<LoanList> {
     );
   }
 }
-
 
 Widget _buildSkeleton({double width = 100, double height = 12}) {
   return Container(

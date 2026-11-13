@@ -22,15 +22,12 @@ class BottomNavBar extends StatefulWidget {
 }
 
 class _BottomNavBarState extends State<BottomNavBar> {
-  int currentIndex = 0;
   String integrationStatus = "";
   String branCode = "";
   String eCollectBranchID = "";
   String eCollectAgentID = "";
   String eCollectUserRole = "";
   String eCollectUserToken = "";
-  bool eCollectActiveStatus = false;
-  bool eCollectVerifyStatus = false;
   String eCollectUserName = "";
   String eCollectMerchantId = "";
   String eCollectMerchantNumber = "";
@@ -40,13 +37,17 @@ class _BottomNavBarState extends State<BottomNavBar> {
   String eCollectCommRate = "";
   String fcmToken = "";
   String eCollectUserID = "";
-  List<String> type = [];
-  List<String> eCollectUrlList = [];
-  bool isLoading = true;
   final String USER_TYPE_RDCL = "RDCL";
   final String USER_TYPE_RD = "RD";
+  final String USER_TYPE_DD = "SB";
   final String USER_TYPE_LOAN = "LOAN";
   final String USER_TYPE_GROUP = "GROUP";
+  List<String> type = [];
+  List<String> eCollectUrlList = [];
+  int currentIndex = 0;
+  bool isLoading = true;
+  bool eCollectActiveStatus = false;
+  bool eCollectVerifyStatus = false;
 
   @override
   void initState() {
@@ -78,12 +79,10 @@ class _BottomNavBarState extends State<BottomNavBar> {
         SharedPref.shared.getECollectActiveStatus(),
         SharedPref.shared.getECollectVerifyStatus(),
       ]);
-
       // Assign values
       integrationStatus = result[0] as String;
       branCode = result[1] as String;
       type = result[2] as List<String>;
-
       eCollectBranchID = result[3] as String;
       eCollectAgentID = result[4] as String;
       eCollectUrlList = result[5] as List<String>;
@@ -159,39 +158,44 @@ class _BottomNavBarState extends State<BottomNavBar> {
     if (hasType(USER_TYPE_RD)) {
       //For testing purpose of daily deposit i have navigated to daily-deposit page.
       items.add(
-        // NavItem(
-        //   label: 'RD Dues',
-        //   icon: Icons.event_repeat,
-        //   page: RdDueDetailPage(
-        //     eCollectBranchID: eCollectBranchID,
-        //     eCollectAgentID: eCollectAgentID,
-        //     eCollectUserToken: eCollectUserToken,
-        //     eCollectUrlList: eCollectUrlList,
-        //     eCollectMerchantID: eCollectMerchantId,
-        //     eCollectMerchantName: eCollectUserName,
-        //     eCollectAgentNumber: eCollectMerchantNumber,
-        //     eCollectAgentEmail: eCollectMerchantEmail,
-        //     eCollectExternalAgentId: eCollectAgentID,
-        //   ),
-        // ),
         NavItem(
-          label: 'DD',
-          icon: Icons.inventory_2_sharp,
-          page:
-       DailyDeposit(ecollectMerchantModel:
-         EcollectMerchantModel(
-             eCollectMerchantName: eCollectUserName,
-             eCollectUserToken: eCollectUserToken,
-             eCollectAgentNumber: eCollectMerchantNumber,
-             eCollectAgentEmail: eCollectMerchantEmail,
-             eCollectCollectionType: "",
-             eCollectAgentBranchCode: branCode,
-             eCollectAgentMerchantID: eCollectMerchantId,
-             eCollectExternalAgentId: eCollectAgentID, eCollectAgentId: eCollectAgentID),)
-
+          label: 'RD Dues',
+          icon: Icons.event_repeat,
+          page: RdDueDetailPage(
+            eCollectBranchID: eCollectBranchID,
+            eCollectAgentID: eCollectAgentID,
+            eCollectUserToken: eCollectUserToken,
+            eCollectUrlList: eCollectUrlList,
+            eCollectMerchantID: eCollectMerchantId,
+            eCollectMerchantName: eCollectUserName,
+            eCollectAgentNumber: eCollectMerchantNumber,
+            eCollectAgentEmail: eCollectMerchantEmail,
+            eCollectExternalAgentId: eCollectAgentID,
+          ),
         ),
+
       );
     }
+
+    if(hasType(USER_TYPE_DD)){
+      items.add(  NavItem(
+          label: 'DD',
+          icon: Icons.add_chart,
+          page:
+          DailyDeposit(eCollectMerchantModel:
+          EcollectMerchantModel(
+              eCollectMerchantName: eCollectUserName,
+              eCollectUserToken: eCollectUserToken,
+              eCollectAgentNumber: eCollectMerchantNumber,
+              eCollectAgentEmail: eCollectMerchantEmail,
+              eCollectCollectionType: "",
+              eCollectAgentBranchCode: branCode,
+              eCollectAgentMerchantID: eCollectMerchantId,
+              eCollectExternalAgentId: eCollectAgentID, eCollectAgentId: eCollectAgentID), eCollectUrlList: eCollectUrlList,)
+
+      ),);
+    }
+
     if (hasType(USER_TYPE_LOAN)) {
       integrationStatus == "Y"
           ? items.add(

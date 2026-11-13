@@ -234,6 +234,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: BlocListener<AuthenticationBloc, AuthenticationState>(
               listener: (BuildContext context, AuthenticationState state) {
                 if (state is TokenVerificationSuccessState) {
+                 // print("TOKEN SUCCESS");
                   var data = state.tokenVerificationSuccessModel
                       .tokenValidationSuccessResponse;
 
@@ -245,7 +246,17 @@ class _SplashScreenState extends State<SplashScreen> {
                       const GooglePinCodePage(),
                     ),
                   )
-                      : Navigator.pushReplacement(
+                     // :
+                  // data.message.contains("Token is invalid or expired")?
+                  // context.read<AuthenticationBloc>().add(
+                  //   TokenRegenerationEvent(
+                  //     ecollectTokenValue,
+                  //     ecollectRefreshToken,
+                  //     eCollectMobNumber,
+                  //   ),
+                  // )
+                      :
+                  Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
                       builder: (context) =>
@@ -268,7 +279,9 @@ class _SplashScreenState extends State<SplashScreen> {
                         .eCollectTokenGenSuccess
                         .refreshToken,
                   );
-                } else if (state is TokenVerificationFailureState) {
+                }
+                else if (state is TokenVerificationFailureState) {
+                  print("TOKEN FAIL");
                   context.read<AuthenticationBloc>().add(
                     TokenRegenerationEvent(
                       ecollectTokenValue,

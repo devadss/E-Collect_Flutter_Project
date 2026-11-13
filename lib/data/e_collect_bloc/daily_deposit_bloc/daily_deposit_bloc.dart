@@ -13,7 +13,7 @@ class DailyDepositBloc extends Bloc<DailyDepositEvent, DailyDepositState> {
     on<DailyEventDeposit>((event, emit) async {
       emit(DailyDepositLoaderState());
       final DailyDepositModel data = await dailyDepositRepo
-          .getDailyDepositCustomers(event.dailyDepositRequest);
+          .getDailyDepositCustomers(event.dailyDepositRequest, event.baseUrlValue);
 
       if (data is DailyDepositOkModel) {
         originalModel = data;

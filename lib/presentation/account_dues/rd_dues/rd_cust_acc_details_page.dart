@@ -119,7 +119,8 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocListener(
+    return
+      MultiBlocListener(
       listeners: [
         BlocListener<PaymentBloc, PaymentState>(
           listener: _handlePaymentState,
@@ -1810,7 +1811,8 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
   void _handlePaymentState(
     BuildContext context,
     PaymentState state,
-  ) {
+  )
+  {
     if (state is QrPaymentLoaderState) {
       showProgressDialog(context);
     }

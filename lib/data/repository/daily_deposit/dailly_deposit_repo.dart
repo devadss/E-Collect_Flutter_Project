@@ -7,8 +7,9 @@ import '../../../domain/model/daily_deposit/daily_deposit_model.dart';
 import '../../../domain/model/daily_deposit/daily_deposit_success.dart';
 class DailyDepositRepo {
   
-  Future<DailyDepositModel> getDailyDepositCustomers(DailyDepositRequest dailyDepositRequest) async {
-    final uri = Uri.parse("https://doorstepvenad.digicob.in/getSBCustomerunderAgentList");
+  Future<DailyDepositModel> getDailyDepositCustomers(DailyDepositRequest dailyDepositRequest,
+      String baseUrlValue) async {
+    final uri = Uri.parse(baseUrlValue);
     final request = await http.post(uri,
     body: jsonEncode(dailyDepositRequest.fromModelToJson()),
       headers: {

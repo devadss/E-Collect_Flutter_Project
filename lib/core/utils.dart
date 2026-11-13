@@ -467,6 +467,29 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
   }
 }
 
+ class EcollectMerchantModel {
+   final String? eCollectMerchantName;
+   final String? eCollectUserToken;
+   final String? eCollectAgentNumber;
+   final String? eCollectAgentEmail;
+   final String? eCollectCollectionType;
+   final String? eCollectAgentBranchCode;
+   final String? eCollectAgentMerchantID;
+   final String? eCollectExternalAgentId;
+   final String? eCollectAgentId;
+
+   EcollectMerchantModel({
+     required this.eCollectMerchantName,
+     required this.eCollectUserToken,
+     required this.eCollectAgentNumber,
+     required this.eCollectAgentEmail,
+     required this.eCollectCollectionType,
+     required this.eCollectAgentBranchCode,
+     required this.eCollectAgentMerchantID,
+     required this.eCollectExternalAgentId,
+     required this.eCollectAgentId,
+   });
+ }
 
 
 /* void showProgressDialog(
