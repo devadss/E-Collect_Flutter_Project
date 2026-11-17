@@ -2,6 +2,7 @@ import 'package:e_Collect/core/alerts.dart';
 import 'package:e_Collect/data/e_collect_bloc/daily_deposit_bloc/daily_deposit_bloc.dart';
 import 'package:e_Collect/domain/model/daily_deposit/daily_deposit_request.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/colors.dart';
 import '../../core/constants.dart';
@@ -764,7 +765,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                           ],
                         ),
                         Icon(
-                          Icons.arrow_forward_ios_rounded,
+                          Icons.account_balance,
                           size: 13,
                           color: home1,
                         ),
@@ -821,6 +822,9 @@ class _DailyDepositState extends State<DailyDeposit> {
                             controller: _getAmountController(
                               response.data[index].accountNumber,
                             ),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.allow(RegExp(r'^[1-9]\d*\.?\d*')),
+                            ],
                             keyboardType: const TextInputType.numberWithOptions(
                               decimal: true,
                             ),
@@ -866,12 +870,13 @@ class _DailyDepositState extends State<DailyDeposit> {
                           const SizedBox(height: 12),
 
                           const Text(
-                            "PAYMENT METHOD",
+                            "SELECT PAYMENT METHOD",
                             style: TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.w600,
                               letterSpacing: 0.5,
-                              color: Color(0xFF64748B),
+                              //color: Color(0xFF64748B),
+                              color:Colors.black,
                             ),
                           ),
 
