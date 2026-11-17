@@ -12,8 +12,7 @@ import '../../domain/model/daily_deposit/daily_deposit_success.dart';
 import '../../domain/model/e_collect/payment/qr_request_model/qr_request_model.dart';
 import '../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';
 import '../merchant/history/ecollect_transaction_detail.dart';
-import '../merchant/pages/payment_link_page.dart'
-    show textPrimary, textSecondary;
+import '../merchant/pages/payment_link_page.dart' show textPrimary, textSecondary;
 import '../paymentlink_request_ui.dart';
 import '../qr_code/widgets/generate_qr_code_page.dart';
 
@@ -41,6 +40,7 @@ class _DailyDepositState extends State<DailyDeposit> {
   String? custID;
   String? _ddListingUrl;
   String selectedMethod = "";
+  final String paymentCollectionType = "SB";
 
 
   @override
@@ -60,10 +60,6 @@ class _DailyDepositState extends State<DailyDeposit> {
         baseUrlValue: _ddListingUrl.toString()));
     searchController.addListener(_onSearchChanged);
     super.initState();
-
-    // for (var x in widget.eCollectUrlList) {
-    //   if (x.contains(ConditionVariables.getSBCustomerunderAgentList.name)) _ddListingUrl = x;
-    // }
   }
 
   TextEditingController _getAmountController(String accountNumber) {
@@ -1203,7 +1199,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                 customerId: customerID,
                 customerEmail: widget.eCollectMerchantModel.eCollectAgentEmail!,
               ),
-              collectionType: "RD",
+              collectionType: paymentCollectionType,
               amount: double.parse(_getAmountController(customerAccNo).text),
               note: 'Payment for Order',
               qrSource: 'MOB',
@@ -1254,7 +1250,7 @@ class _DailyDepositState extends State<DailyDeposit> {
         customerId: custID.toString(),
         customerEmail: widget.eCollectMerchantModel.eCollectAgentEmail!,
       ),
-      collectionType: "RD",
+      collectionType: paymentCollectionType,
       amount: double.parse(amountValue.toString()),
       note: 'Payment for Order',
       qrSource: 'MOB',

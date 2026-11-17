@@ -1,8 +1,12 @@
- import 'dart:io';
+ import 'dart:async';
+import 'dart:io';
 
+import 'package:e_Collect/domain/model/shared/shared_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../data/e_collect_bloc/shared_data_bloc/shared_data_bloc.dart';
 import 'colors.dart';
 
 const bool printStatementStatus = true;
@@ -490,6 +494,41 @@ Future<void> openGoogleMaps(double latitude , double longitude) async {
      required this.eCollectAgentId,
    });
  }
+
+ Future<SharedModel> getSharedDataBlocRequest(
+     BuildContext context) async {
+
+   final bloc = context.read<SharedDataBloc>();
+
+   if (bloc.state is SharedDataSuccessState) {
+     return (bloc.state as SharedDataSuccessState).sharedModel;
+   }
+
+   final completer = Completer<SharedModel>();
+
+   final subscription = bloc.stream.listen((state) {
+     if (state is SharedDataSuccessState) {
+       completer.complete(state.sharedModel);
+     }
+   });
+
+   bloc.add(EventSharedData());
+
+   try {
+     return await completer.future.timeout(
+       const Duration(seconds: 15),
+     );
+   } finally {
+     await subscription.cancel();
+   }
+ }
+ // SharedModel getSharedDataBlocRequest(BuildContext context){
+ //  late SharedDataSuccessState data;
+ //   context.read<SharedDataBloc>().add(EventSharedData());
+ //   SharedDataState state = context.read<SharedDataBloc>().state;
+ //   if(state is SharedDataSuccessState) data = state;
+ //   return data.sharedModel;
+ // }
 
 
 /* void showProgressDialog(

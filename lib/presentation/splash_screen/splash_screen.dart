@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:e_Collect/data/e_collect_bloc/authentication_bloc/authentication_bloc.dart';
+import 'package:e_Collect/data/e_collect_bloc/shared_data_bloc/shared_data_bloc.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/colors.dart';
@@ -28,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     getSharedData();
-
+ context.read<SharedDataBloc>().add(EventSharedData());
     super.initState();
   }
 
@@ -495,7 +496,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       // VERSION
                       // =================================================
                       Text(
-                        "Version 1.1.0",
+                        "Version 1.1.1",
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,

@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:e_Collect/data/e_collect_bloc/authentication_bloc/authentication_bloc.dart';
 import 'package:e_Collect/data/e_collect_bloc/payment_bloc/payment_bloc.dart';
+import 'package:e_Collect/data/e_collect_bloc/shared_data_bloc/shared_data_bloc.dart';
 import 'package:e_Collect/data/non_integrated_bloc/non_integrated_bloc.dart';
 import 'package:e_Collect/data/repository/daily_deposit/dailly_deposit_repo.dart';
 import 'package:e_Collect/data/repository/e_collect_repository/payment_repository/payment_repository.dart';
@@ -63,6 +64,10 @@ Future<void> main() async {
       ],
       child: MultiBlocProvider(
         providers: [
+          BlocProvider(
+            create: (context) => SharedDataBloc(
+            ),
+          ),
           BlocProvider(
             create: (context) => DailyDepositBloc(
               context.read<DailyDepositRepo>(),

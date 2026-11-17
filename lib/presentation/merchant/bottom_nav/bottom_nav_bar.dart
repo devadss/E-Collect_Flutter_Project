@@ -55,68 +55,162 @@ class _BottomNavBarState extends State<BottomNavBar> {
     getSharedData();
   }
 
-
   Future<void> getSharedData() async {
-    try {
-      final result = await Future.wait([
-        SharedPref.shared.getECollectMerchantIntegrationStatus(),
-        SharedPref.shared.getECollectMerchantBranchCode(),
-        SharedPref.shared.getECollectTypeList(),
-        SharedPref.shared.getECollectExternalBranchCode(),
-        SharedPref.shared.getExternalAgentID(),
-        SharedPref.shared.getECollectUrlList(),
-        SharedPref.shared.getECollectUserToken(),
-        SharedPref.shared.getECollectMerchantName(),
-        SharedPref.shared.getECollectMerchantID(),
-        SharedPref.shared.getECollectUserNumber(),
-        SharedPref.shared.getFcmToken(),
-        SharedPref.shared.getECollectUserID(),
-        SharedPref.shared.getECollectUserEmail(),
-        SharedPref.shared.getECollectMerchantRegName(),
-        SharedPref.shared.getECollectBranchName(),
-        SharedPref.shared.getECollectUserRole(),
-        SharedPref.shared.getECollectCommRate(),
-        SharedPref.shared.getECollectActiveStatus(),
-        SharedPref.shared.getECollectVerifyStatus(),
-      ]);
-      // Assign values
-      integrationStatus = result[0] as String;
-      branCode = result[1] as String;
-      type = result[2] as List<String>;
-      eCollectBranchID = result[3] as String;
-      eCollectAgentID = result[4] as String;
-      eCollectUrlList = result[5] as List<String>;
-      eCollectUserToken = result[6] as String;
-      eCollectUserName = result[7] as String;
-      eCollectMerchantId = result[8] as String;
-      eCollectMerchantNumber = result[9] as String;
-      fcmToken = result[10] as String;
-      eCollectUserID = result[11] as String;
-      eCollectMerchantEmail = result[12] as String;
-      eCollectMerchantRegName = result[13] as String;
-      eCollectBranchName = result[14] as String;
-      eCollectUserRole = result[15] as String;
-      eCollectCommRate = result[16] as String;
-      eCollectActiveStatus = result[17] as bool;
-      eCollectVerifyStatus = result[18] as bool;
-
-      if (!mounted) return;
-
-      setState(() {
-        isLoading = false;
-      });
-    } catch (e) {
-      debugPrint('Error loading shared data: $e');
-
-      if (!mounted) return;
-
-      setState(() {
-        isLoading = false;
-      });
-    }
+    final integrationStatus = await SharedPref.shared.getECollectMerchantIntegrationStatus();
+    final branCode = await SharedPref.shared.getECollectMerchantBranchCode();
+    final type = await SharedPref.shared.getECollectTypeList();
+    final result = await Future.wait([
+      SharedPref.shared.getECollectExternalBranchCode(),
+      SharedPref.shared.getExternalAgentID(),
+      SharedPref.shared.getECollectUrlList(),
+      SharedPref.shared.getECollectUserToken(),
+      SharedPref.shared.getECollectMerchantName(),
+      SharedPref.shared.getECollectMerchantID(),
+      SharedPref.shared.getECollectUserNumber(),
+      SharedPref.shared.getFcmToken(),
+      SharedPref.shared.getECollectUserID(),
+      SharedPref.shared.getECollectUserEmail(),
+      SharedPref.shared.getECollectMerchantRegName(),
+      SharedPref.shared.getECollectBranchName(),
+      SharedPref.shared.getECollectUserRole(),
+      SharedPref.shared.getECollectCommRate(),
+      SharedPref.shared.getECollectActiveStatus(),
+      SharedPref.shared.getECollectVerifyStatus(),
+      SharedPref.shared.getECollectMerchantIntegrationStatus(),
+    ]);
+    eCollectBranchID = result[0] as String;
+    eCollectAgentID = result[1] as String;
+    eCollectUrlList = result[2] as List<String>;
+    eCollectUserToken = result[3] as String;
+    eCollectUserName = result[4] as String;
+    eCollectMerchantId = result[5] as String;
+    eCollectMerchantNumber = result[6] as String;
+    fcmToken = result[7] as String;
+    eCollectUserID = result[8] as String;
+    eCollectMerchantEmail = result[9] as String;
+    eCollectMerchantRegName = result[10] as String;
+    eCollectBranchName = result[11] as String;
+    eCollectUserRole = result[12] as String;
+    eCollectCommRate = result[13] as String;
+    eCollectActiveStatus = result[14] as bool;
+    eCollectVerifyStatus = result[15] as bool;
+    if (!mounted) return;
+    setState(() {
+      this.integrationStatus = integrationStatus;
+      this.branCode = branCode;
+      this.type = type;
+      isLoading = false;
+    });
   }
 
-
+  // Future<void> getSharedData() async {
+  //   try {
+  //       integrationStatus = getSharedDataBlocRequest(context).eCollectMerchantIntegrationStatus;
+  //       branCode = getSharedDataBlocRequest(context).eCollectMerchantBranchCode;
+  //       type = getSharedDataBlocRequest(context).getECollectTypeList;
+  //       eCollectBranchID = getSharedDataBlocRequest(context).getECollectExternalBranchCode;
+  //       eCollectAgentID = getSharedDataBlocRequest(context).getExternalAgentID;
+  //       eCollectUrlList = getSharedDataBlocRequest(context).getECollectUrlList;
+  //       eCollectUserToken = getSharedDataBlocRequest(context).getECollectUserToken;
+  //       eCollectUserName = getSharedDataBlocRequest(context).getECollectMerchantName;
+  //       eCollectMerchantId = getSharedDataBlocRequest(context).getECollectMerchantID;
+  //       eCollectMerchantId = getSharedDataBlocRequest(context).getECollectMerchantID;
+  //       eCollectMerchantNumber = getSharedDataBlocRequest(context).getECollectUserNumber;
+  //       fcmToken = getSharedDataBlocRequest(context).getFcmToken;
+  //       eCollectUserID = getSharedDataBlocRequest(context).getECollectUserID;
+  //       eCollectMerchantEmail = getSharedDataBlocRequest(context).getECollectUserEmail;
+  //       eCollectMerchantRegName = getSharedDataBlocRequest(context).getECollectMerchantRegName;
+  //       eCollectBranchName = getSharedDataBlocRequest(context).getECollectBranchName;
+  //       eCollectUserRole = getSharedDataBlocRequest(context).getECollectUserRole;
+  //       eCollectCommRate = getSharedDataBlocRequest(context).getECollectCommRate;
+  //       eCollectActiveStatus = getSharedDataBlocRequest(context).getECollectActiveStatus;
+  //       eCollectVerifyStatus = getSharedDataBlocRequest(context).getECollectVerifyStatus;
+  //      if (!mounted) return;
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //   } catch (e) {
+  //     debugPrint('Error loading shared data: $e');
+  //
+  //     if (!mounted) return;
+  //
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //   }
+  // }
+  //
+  // Future<void> getSharedData() async {
+  //   try {
+  //
+  //     final sharedModel =
+  //     await getSharedDataBlocRequest(context);
+  //
+  //     integrationStatus =
+  //         sharedModel.eCollectMerchantIntegrationStatus;
+  //
+  //     branCode =
+  //         sharedModel.eCollectMerchantBranchCode;
+  //
+  //     type = sharedModel.getECollectTypeList;
+  //
+  //     eCollectBranchID =
+  //         sharedModel.getECollectExternalBranchCode;
+  //
+  //     eCollectAgentID =
+  //         sharedModel.getExternalAgentID;
+  //
+  //     eCollectUrlList =
+  //         sharedModel.getECollectUrlList;
+  //
+  //     eCollectUserToken =
+  //         sharedModel.getECollectUserToken;
+  //
+  //     eCollectUserName =
+  //         sharedModel.getECollectMerchantName;
+  //
+  //     eCollectMerchantId =
+  //         sharedModel.getECollectMerchantID;
+  //
+  //     eCollectMerchantNumber =
+  //         sharedModel.getECollectUserNumber;
+  //
+  //     fcmToken = sharedModel.getFcmToken;
+  //
+  //     eCollectUserID = sharedModel.getECollectUserID;
+  //
+  //     eCollectMerchantEmail =
+  //         sharedModel.getECollectUserEmail;
+  //
+  //     eCollectMerchantRegName =
+  //         sharedModel.getECollectMerchantRegName;
+  //
+  //     eCollectBranchName =
+  //         sharedModel.getECollectBranchName;
+  //
+  //     eCollectUserRole =
+  //         sharedModel.getECollectUserRole;
+  //
+  //     eCollectCommRate =
+  //         sharedModel.getECollectCommRate;
+  //
+  //     eCollectActiveStatus =
+  //         sharedModel.getECollectActiveStatus;
+  //
+  //     eCollectVerifyStatus =
+  //         sharedModel.getECollectVerifyStatus;
+  //
+  //   } catch (e) {
+  //     debugPrint('Error loading shared data: $e');
+  //
+  //   } finally {
+  //     if (!mounted) return;
+  //
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //   }
+  // }
   // ---------------------------------------------------------------------------
   // CHECK USER TYPE
   // ---------------------------------------------------------------------------
@@ -191,7 +285,9 @@ class _BottomNavBarState extends State<BottomNavBar> {
               eCollectCollectionType: "",
               eCollectAgentBranchCode: branCode,
               eCollectAgentMerchantID: eCollectMerchantId,
-              eCollectExternalAgentId: eCollectAgentID, eCollectAgentId: eCollectAgentID), eCollectUrlList: eCollectUrlList,)
+              eCollectExternalAgentId: eCollectAgentID,
+              eCollectAgentId: eCollectAgentID),
+            eCollectUrlList: eCollectUrlList,)
 
       ),);
     }
@@ -387,119 +483,120 @@ class _BottomNavBarState extends State<BottomNavBar> {
           SystemNavigator.pop();
         }
       },
-      child: Scaffold(
-        // -----------------------------------------------------------------------
-        // CURRENT PAGE
-        // -----------------------------------------------------------------------
-        body: items[currentIndex].page,
-        // -----------------------------------------------------------------------
-        // BOTTOM NAVIGATION
-        // -----------------------------------------------------------------------
-        bottomNavigationBar:
-        Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: const Border(
-              top: BorderSide(
-                color: Color(0xFFEDEDED),
-                width: 0.8,
+
+        child: Scaffold(
+          // -----------------------------------------------------------------------
+          // CURRENT PAGE
+          // -----------------------------------------------------------------------
+          body: items[currentIndex].page,
+          // -----------------------------------------------------------------------
+          // BOTTOM NAVIGATION
+          // -----------------------------------------------------------------------
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: const Border(
+                top: BorderSide(
+                  color: Color(0xFFEDEDED),
+                  width: 0.8,
+                ),
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 20,
+                  offset: const Offset(0, -4),
+                ),
+              ],
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 20,
-                offset: const Offset(0, -4),
-              ),
-            ],
-          ),
-          child: SafeArea(
-            top: false,
-            child: SizedBox(
-              height: 68,
-              child: Row(
-                children: List.generate(
-                  items.length,
-                      (index) {
-                    final item = items[index];
-                    final isSelected = currentIndex == index;
+            child: SafeArea(
+              top: false,
+              child: SizedBox(
+                height: 68,
+                child: Row(
+                  children: List.generate(
+                    items.length,
+                        (index) {
+                      final item = items[index];
+                      final isSelected = currentIndex == index;
 
-                    return Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          if (index < 0 || index >= items.length) return;
+                      return Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            if (index < 0 || index >= items.length) return;
 
-                          setState(() {
-                            currentIndex = index;
-                          });
-                        },
-                        splashColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          curve: Curves.easeOut,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 8,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 5,
+                            setState(() {
+                              currentIndex = index;
+                            });
+                          },
+                          splashColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            curve: Curves.easeOut,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 8,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 200),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: isSelected
+                                        ? const Color(0xFFFFE6F0)
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Icon(
+                                    item.icon,
+                                    size: 22,
+                                    color: isSelected
+                                        ? const Color(0xFFEA307B)
+                                        : const Color(0xFF8A8F98),
+                                  ),
                                 ),
-                                decoration: BoxDecoration(
-                                  color: isSelected
-                                      ? const Color(0xFFFFE6F0)
-                                      : Colors.transparent,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Icon(
-                                  item.icon,
-                                  size: 22,
-                                  color: isSelected
-                                      ? const Color(0xFFEA307B)
-                                      : const Color(0xFF8A8F98),
-                                ),
-                              ),
 
-                              const SizedBox(height: 3),
+                                const SizedBox(height: 3),
 
-                              AnimatedDefaultTextStyle(
-                                duration: const Duration(milliseconds: 200),
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: isSelected
-                                      ? FontWeight.w600
-                                      : FontWeight.w500,
-                                  color: isSelected
-                                      ? const Color(0xFFEA307B)
-                                      : const Color(0xFF8A8F98),
+                                AnimatedDefaultTextStyle(
+                                  duration: const Duration(milliseconds: 200),
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w600
+                                        : FontWeight.w500,
+                                    color: isSelected
+                                        ? const Color(0xFFEA307B)
+                                        : const Color(0xFF8A8F98),
+                                  ),
+                                  child: Text(
+                                    item.label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                                child: Text(
-                                  item.label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  },
-                ),
-              )
+                      );
+                    },
+                  ),
+                )
+              ),
             ),
           ),
+
         ),
-      ),
+
     );
   }
 }
-
 
 Future<bool> _showExitConfirmationDialog(BuildContext context) async {
   final result = await showDialog<bool>(
@@ -790,7 +887,28 @@ Future<bool> _showExitConfirmationDialog(BuildContext context) async {
   return result ?? false;
 }
 
-
+// final result = await Future.wait([
+//   SharedPref.shared.getECollectMerchantIntegrationStatus(),
+//   SharedPref.shared.getECollectMerchantBranchCode(),
+//   SharedPref.shared.getECollectTypeList(),
+//   SharedPref.shared.getECollectExternalBranchCode(),
+//   SharedPref.shared.getExternalAgentID(),
+//   SharedPref.shared.getECollectUrlList(),
+//   SharedPref.shared.getECollectUserToken(),
+//   SharedPref.shared.getECollectMerchantName(),
+//   SharedPref.shared.getECollectMerchantID(),
+//   SharedPref.shared.getECollectUserNumber(),
+//   SharedPref.shared.getFcmToken(),
+//   SharedPref.shared.getECollectUserID(),
+//   SharedPref.shared.getECollectUserEmail(),
+//   SharedPref.shared.getECollectMerchantRegName(),
+//   SharedPref.shared.getECollectBranchName(),
+//   SharedPref.shared.getECollectUserRole(),
+//   SharedPref.shared.getECollectCommRate(),
+//   SharedPref.shared.getECollectActiveStatus(),
+//   SharedPref.shared.getECollectVerifyStatus(),
+// ]);
+// // Assign values
 // Future<bool> _showExitConfirmationDialog(BuildContext context) async {
 //   final result = await showDialog<bool>(
 //     context: context,
@@ -989,3 +1107,23 @@ Future<bool> _showExitConfirmationDialog(BuildContext context) async {
       isLoading = false;
     });
   }*/
+
+// integrationStatus = result[0] as String;
+// branCode = result[1] as String;
+// type = result[2] as List<String>;
+// eCollectBranchID = result[3] as String;
+// eCollectAgentID = result[4] as String;
+// eCollectUrlList = result[5] as List<String>;
+// eCollectUserToken = result[6] as String;
+// eCollectUserName = result[7] as String;
+// eCollectMerchantId = result[8] as String;
+// eCollectMerchantNumber = result[9] as String;
+// fcmToken = result[10] as String;
+// eCollectUserID = result[11] as String;
+// eCollectMerchantEmail = result[12] as String;
+// eCollectMerchantRegName = result[13] as String;
+// eCollectBranchName = result[14] as String;
+// eCollectUserRole = result[15] as String;
+// eCollectCommRate = result[16] as String;
+// eCollectActiveStatus = result[17] as bool;
+// eCollectVerifyStatus = result[18] as bool;
