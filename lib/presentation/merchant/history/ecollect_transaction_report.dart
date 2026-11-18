@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import '../../../core/alerts.dart';
 import '../../../core/colors.dart';
 import '../../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 import '../../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';

@@ -102,9 +102,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void validateECollectToken() {
-    context
-        .read<AuthenticationBloc>()
-        .add(TokenVerificationEvent(ecollectTokenValue, eCollectMobNumber));
+    context.read<AuthenticationBloc>().add(TokenVerificationEvent(ecollectTokenValue, eCollectMobNumber));
   }
 
   void _onAnimationsComplete() {
@@ -235,7 +233,8 @@ class _SplashScreenState extends State<SplashScreen> {
             child: BlocListener<AuthenticationBloc, AuthenticationState>(
               listener: (BuildContext context, AuthenticationState state) {
                 if (state is TokenVerificationSuccessState) {
-                 // print("TOKEN SUCCESS");
+                  print("TOKEN SUCCESS");
+
                   var data = state.tokenVerificationSuccessModel
                       .tokenValidationSuccessResponse;
 
@@ -247,8 +246,8 @@ class _SplashScreenState extends State<SplashScreen> {
                       const GooglePinCodePage(),
                     ),
                   )
-                     // :
-                  // data.message.contains("Token is invalid or expired")?
+                  //  :
+                  // data.message.contains("Token is invalid or expired") ?
                   // context.read<AuthenticationBloc>().add(
                   //   TokenRegenerationEvent(
                   //     ecollectTokenValue,
@@ -283,13 +282,20 @@ class _SplashScreenState extends State<SplashScreen> {
                 }
                 else if (state is TokenVerificationFailureState) {
                   print("TOKEN FAIL");
-                  context.read<AuthenticationBloc>().add(
-                    TokenRegenerationEvent(
-                      ecollectTokenValue,
-                      ecollectRefreshToken,
-                      eCollectMobNumber,
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                      const MobileNumberVerificationPage(),
                     ),
                   );
+                  // context.read<AuthenticationBloc>().add(
+                  //   TokenRegenerationEvent(
+                  //     ecollectTokenValue,
+                  //     ecollectRefreshToken,
+                  //     eCollectMobNumber,
+                  //   ),
+                  // );
                 }
               },
 

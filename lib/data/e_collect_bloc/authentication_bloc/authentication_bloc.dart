@@ -60,7 +60,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
           }
 
         }
-print("setECollectTypeList: ${typeList}");
+print("setECollectTypeList: $typeList");
         SharedPref.shared.setECollectTypeList(typeList);
         SharedPref.shared.setECollectUrlList(eCollectUrlList);
         SharedPref.shared.setECollectMerchantUserName(data.loginResponse.user.name);

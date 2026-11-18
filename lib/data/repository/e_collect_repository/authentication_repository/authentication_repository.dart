@@ -164,11 +164,16 @@ class AuthenticationRepository {
         body: jsonEncode({"token": tokenValue}), headers: contentType);
     print("TOKEN RESPONSE = ${request.body}");
     print("TOKEN STATUS = ${request.statusCode}");
-    return request.statusCode == 200
-        ? TokenVerificationSuccessModel(
-            TokenValidationSuccessResponse.fromJson(jsonDecode(request.body)))
-        : TokenVerificationFailureModel(
+    var data = request.body.toString();
+
+      if(request.statusCode == 200 && data.contains("true")){
+       return TokenVerificationSuccessModel(
+            TokenValidationSuccessResponse.fromJson(jsonDecode(request.body)));
+      }else{
+        return TokenVerificationFailureModel(
             TokenValidationFailureResponse.fromJson(jsonDecode(request.body)));
+      }
+
   }
   ///*********************TOKEN-REGENERATION******************************
   Future<AuthenticationModel> tokenRegenerationRepository(
@@ -186,6 +191,7 @@ class AuthenticationRepository {
     final http.Response request = await http.post(uri,
         body: jsonEncode({"token": tokenValue, "refreshToken":refToken}), headers: contentType);
     print("TOKEN-REGENERATION response = ${request.body}");
+    print("TOKEN-REGENERATION response = ${{"token": tokenValue, "refreshToken":refToken}}");
     return request.statusCode == 200
         ? TokenRegenerationSuccessModel(
         ECollectTokenGenSuccess.fromJson(jsonDecode(request.body)))
