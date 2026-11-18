@@ -377,7 +377,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                     // SERVICES
                     // =================================================
 
-                    _sectionLabel("ENABLED SERVICES"),
+                    _sectionLabel("ENABLED SERVICES ${widget.profileData.enabledProducts!.length.toString()}"),
 
                     const SizedBox(height: 9),
 
@@ -1056,6 +1056,8 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
 
   List<Widget> _buildServiceList(List<String> products) {
     final List<Widget> services = [];
+print("Services = $products");
+
 
     if (products.contains("RD")) {
       services.add(
@@ -1064,10 +1066,22 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
           subtitle: "Recurring Deposit",
           icon: Icons.savings_outlined,
           color: blue,
-          serviceCount: 4,
+          serviceCount: 1,
         ),
       );
     }
+    if (products.contains("SB")) {
+      services.add(
+        _serviceCard(
+          title: "SB",
+          subtitle: "Daily Deposit",
+          icon: Icons.money_outlined,
+          color: Colors.green,
+          serviceCount: 1,
+        ),
+      );
+    }
+
 
     if (products.contains("RDCL")) {
       services.add(
@@ -1076,7 +1090,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
           subtitle: "RD Collection",
           icon: Icons.payments_outlined,
           color: primary,
-          serviceCount: 4,
+          serviceCount: 1,
         ),
       );
     }
@@ -1088,7 +1102,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
           subtitle: "Loan Collection",
           icon: Icons.account_balance_wallet_outlined,
           color: purple,
-          serviceCount: 4,
+          serviceCount: 1,
         ),
       );
     }

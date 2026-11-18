@@ -23,11 +23,11 @@ class CustomerList {
 }
 
 class Data {
-  String customerID;
-  String customerName;
-  String accountNumber;
-  String schemeName;
-  String schemeCode;
+  String? customerID;
+  String? customerName;
+  String? accountNumber;
+  String? schemeName;
+  String? schemeCode;
 
   Data({
     required this.customerID,

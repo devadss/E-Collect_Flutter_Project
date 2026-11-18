@@ -670,7 +670,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                             borderRadius: BorderRadius.circular(11),
                           ),
                           child: Text(
-                            response.data[index].customerName[0].toUpperCase(),
+                            response.data[index].customerName?[0].toUpperCase().toString()??"No name",
                             style: TextStyle(
                               color: home1,
                               fontSize: 15,
@@ -683,7 +683,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              response.data[index].customerName,
+                              response.data[index].customerName.toString(),
                               style: const TextStyle(
                                 color: Color(0xFF172033),
                                 fontSize: 13,
@@ -700,7 +700,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  response.data[index].schemeName.toUpperCase(),
+                                  response.data[index].schemeName?.toUpperCase().toString() ?? "No scheme",
                                   style: TextStyle(
                                     color: Colors.grey.shade600,
                                     fontSize: 10,
@@ -754,7 +754,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              response.data[index].accountNumber,
+                              response.data[index].accountNumber.toString(),
                               style: const TextStyle(
                                 color: Color(0xFF172033),
                                 fontSize: 12,
@@ -820,7 +820,7 @@ class _DailyDepositState extends State<DailyDeposit> {
 
                           TextField(
                             controller: _getAmountController(
-                              response.data[index].accountNumber,
+                              response.data[index].accountNumber.toString(),
                             ),
                             inputFormatters: [
                               FilteringTextInputFormatter.allow(RegExp(r'^[1-9]\d*\.?\d*')),
@@ -886,21 +886,21 @@ class _DailyDepositState extends State<DailyDeposit> {
                             children: [
                               _paymentMethodOption(
                                 accountNumber:
-                                    response.data[index].accountNumber,
+                                    response.data[index].accountNumber.toString(),
                                 title: "QR",
                                 icon: Icons.qr_code_2_rounded,
                               ),
                               const SizedBox(width: 6),
                               _paymentMethodOption(
                                 accountNumber:
-                                    response.data[index].accountNumber,
+                                    response.data[index].accountNumber.toString(),
                                 title: "Cash",
                                 icon: Icons.payments_outlined,
                               ),
                               const SizedBox(width: 6),
                               _paymentMethodOption(
                                 accountNumber:
-                                    response.data[index].accountNumber,
+                                    response.data[index].accountNumber.toString(),
                                 title: "Link",
                                 icon: Icons.link_rounded,
                               ),
@@ -916,7 +916,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                             child: ElevatedButton.icon(
                               onPressed: () {
                                 final accountNumber =
-                                    response.data[index].accountNumber;
+                                    response.data[index].accountNumber.toString();
                                 final amount =
                                     _getAmountController(accountNumber)
                                         .text
@@ -1085,9 +1085,9 @@ class _DailyDepositState extends State<DailyDeposit> {
         custID = customer.customerID.toString();
         accountNumber = customer.accountNumber.toString();
         _createQrPayment(
-            customerName: customer.customerName,
-            customerAccNo: customer.accountNumber,
-            customerID: customer.customerID);
+            customerName: customer.customerName.toString(),
+            customerAccNo: customer.accountNumber.toString(),
+            customerID: customer.customerID.toString());
         break;
 
       case "Cash":

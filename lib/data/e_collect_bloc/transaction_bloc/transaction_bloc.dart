@@ -33,7 +33,9 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
 
         if (data.transactionOkReport.data.isNotEmpty) {
           emit(TransactionReportSuccessState(data, newTotal, totalSuccessTransactionCount, totalFailedTransactionCount,totalPendingTransactionCount));
-        } else {}
+        } else {
+
+        }
       }
       else if (data is TransactionFailModel) {
         emit(TransactionReportFailureState(data));

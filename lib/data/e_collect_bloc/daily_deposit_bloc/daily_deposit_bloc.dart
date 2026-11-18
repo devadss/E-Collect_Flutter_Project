@@ -27,11 +27,11 @@ class DailyDepositBloc extends Bloc<DailyDepositEvent, DailyDepositState> {
       DailyDepositOkModel duplicate =
       DailyDepositOkModel(DailyDepositSuccess(customerList:
           CustomerList(data: originalModel.dailyDepositSuccess.customerList.data.where((item)=>
-              item.customerName.toLowerCase().contains(event.searchValue.toLowerCase()) ||
-              item.accountNumber.trim().contains(event.searchValue)
+              item.customerName?.toLowerCase().contains(event.searchValue.toLowerCase())== true ||
+              item.accountNumber?.trim().contains(event.searchValue) == true
           ).toList(), totalCount:  originalModel.dailyDepositSuccess.customerList.data.where((item)=>
-              item.customerName.toLowerCase().contains(event.searchValue.toLowerCase())||
-                  item.accountNumber.contains(event.searchValue)
+              item.customerName?.toLowerCase().contains(event.searchValue.toLowerCase()) == true||
+                  item.accountNumber?.contains(event.searchValue) == true
           ).toList().length)
 
       ));

@@ -1,6 +1,6 @@
 class UnregisterDeviceSuccessResponse {
-  final bool success;
-  final String message;
+  final bool? success;
+  final String? message;
   final int? deviceId;
 
   UnregisterDeviceSuccessResponse({

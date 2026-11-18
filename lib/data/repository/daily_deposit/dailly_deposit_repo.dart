@@ -18,7 +18,7 @@ class DailyDepositRepo {
     );
 print("DailyDepositRepo: ${request.body}");
 print("DailyDeposit Request: ${dailyDepositRequest.fromModelToJson()}");
-print("URL DailyDepositRepo: ${baseUrlValue}");
+print("URL DailyDepositRepo: $baseUrlValue");
     if(request.statusCode ==200){
       return DailyDepositOkModel(DailyDepositSuccess.fromJsonToModel(jsonDecode(request.body)));
     }else{

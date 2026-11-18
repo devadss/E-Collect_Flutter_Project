@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import '../../../core/alerts.dart';
 import '../../../core/colors.dart';
 import '../../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 import '../../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';
@@ -1025,50 +1026,51 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
 
 
           Expanded(
-            child: BlocListener<PaymentTransactionBloc, TransactionState>(
+            child:
+            BlocListener<PaymentTransactionBloc, TransactionState>(
               listener: (context, state) {
+
                 if (state is TransactionReportLoaderState) {
-                  if (showProgress == false) {
+
+                  print("TransactionReportLoaderState");
+
+                  if (!showProgress) {
                     showProgressDialog(context);
                     showProgress = true;
                   }
-                }
 
-                if (state is TransactionReportSuccessState
-                ) {
+                } else if (state is TransactionReportSuccessState) {
+
                   print("TWO");
-                  if (showProgress == true) {
-                    Navigator.of(context).pop();
 
+                  if (showProgress) {
+                    Navigator.of(context, rootNavigator: true).pop();
                     showProgress = false;
                   }
+
+                } else if (state is TransactionReportFailureState) {
+
+                  if (showProgress) {
+                    Navigator.of(context, rootNavigator: true).pop();
+                    showProgress = false;
+                  }
+
                 }
-                else if (state is TransactionReportFailureState) {
-                  if (showProgress == true) {
-                    Navigator.of(context).pop();
 
-                    showProgress = false;
-                  }
-                } else {
-                  if (showProgress == true) {
-                    Navigator.of(context).pop();
-
-                    showProgress = false;
-                  }
-                }
               },
               child: BlocBuilder<PaymentTransactionBloc, TransactionState>(
                 builder: (context, state) {
+
                   if (state is TransactionReportSuccessState) {
+
                     print("THREE");
 
-                    final rawData = state.transactionSuccessModel
-                        .transactionOkReport.data;
+                    final rawData =
+                        state.transactionSuccessModel.transactionOkReport.data;
 
                     final data = _applyFilters(rawData);
 
                     if (data.isEmpty) {
-                      print("dat is empty");
                       return _emptyState();
                     }
 
@@ -1076,24 +1078,22 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 30),
                       itemCount: data.length,
                       itemBuilder: (context, index) {
-                        return _transactionCard(
-                          context,
-                          data[index],
-                        );
+                        return _transactionCard(context, data[index]);
                       },
                     );
-                  }
-                  else if (state is TransactionReportFailureState) {
+
+                  } else if (state is TransactionReportFailureState) {
+
                     print(state.transactionFailModel.emptyTransaction);
-                  } else {
+
                     return _emptyState();
+
                   }
 
-                  // Don't pop here.
-                  return const SizedBox.shrink();
+                  return _emptyState();
                 },
               ),
-            ),
+            )
           ),
         ],
       ),
