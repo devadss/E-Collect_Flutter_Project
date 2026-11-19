@@ -13,7 +13,8 @@ import '../../domain/model/daily_deposit/daily_deposit_success.dart';
 import '../../domain/model/e_collect/payment/qr_request_model/qr_request_model.dart';
 import '../../domain/model/e_collect/transaction_report/transaction_ok_report.dart';
 import '../merchant/history/ecollect_transaction_detail.dart';
-import '../merchant/pages/payment_link_page.dart' show textPrimary, textSecondary;
+import '../merchant/pages/payment_link_page.dart'
+    show textPrimary, textSecondary;
 import '../paymentlink_request_ui.dart';
 import '../qr_code/widgets/generate_qr_code_page.dart';
 
@@ -34,6 +35,7 @@ class _DailyDepositState extends State<DailyDeposit> {
   final TextEditingController searchController = TextEditingController();
   final Map<String, TextEditingController> _amountControllers = {};
   final Map<String, String> _selectedPaymentMethods = {};
+  Map<String, bool> isSelected = {};
   String? paymentOrderID;
   String? accountNumber;
   String? custName;
@@ -42,12 +44,32 @@ class _DailyDepositState extends State<DailyDeposit> {
   String? _ddListingUrl;
   String selectedMethod = "";
   final String paymentCollectionType = "SB";
+  final branches = [
+    {
+      'id': '1',
+      'name': 'North Paravur Branch',
+      'description': 'Default branch',
+    },
+    {
+      'id': '2',
+      'name': 'Ernakulam Branch',
+      'description': 'Ernakulam, Kerala',
+    },
+    {
+      'id': '3',
+      'name': 'Aluva Branch',
+      'description': 'Aluva, Kerala',
+    },
+  ];
+
 
 
   @override
   void initState() {
-   _ddListingUrl = widget.eCollectUrlList.where((url)=>
-       url.contains(ConditionVariables.getSBCustomerunderAgentList.name)).first;
+    _ddListingUrl = widget.eCollectUrlList
+        .where((url) =>
+            url.contains(ConditionVariables.getSBCustomerunderAgentList.name))
+        .first;
 
     context.read<DailyDepositBloc>().add(DailyEventDeposit(
         dailyDepositRequest: DailyDepositRequest(
@@ -60,6 +82,7 @@ class _DailyDepositState extends State<DailyDeposit> {
             customerName: ''),
         baseUrlValue: _ddListingUrl.toString()));
     searchController.addListener(_onSearchChanged);
+    updateValues();
     super.initState();
   }
 
@@ -75,6 +98,11 @@ class _DailyDepositState extends State<DailyDeposit> {
       () => TextEditingController(),
     );
   }
+  void updateValues(){
+    isSelected["0"] = false;
+    isSelected["1"] = false;
+    isSelected["2"] = false;
+  }
 
   void _onSearchChanged() => context
       .read<DailyDepositBloc>()
@@ -87,35 +115,568 @@ class _DailyDepositState extends State<DailyDeposit> {
     super.dispose();
   }
 
+
+  Future<Map<String, String>?> showBranchSelectionSheet(
+      BuildContext context,
+      List<Map<String, String>> branches,
+      {String? selectedBranchId}
+      ) async {
+
+    String? tempSelectedId = selectedBranchId;
+    String searchQuery = '';
+
+    const primaryColor = Color(0xFFE82071);
+
+    return showModalBottomSheet<Map<String, String>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) {
+
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+
+            final filteredBranches = branches.where((branch) {
+              return branch['name']!
+                  .toLowerCase()
+                  .contains(searchQuery.toLowerCase());
+            }).toList();
+
+            return Container(
+              height: MediaQuery.of(context).size.height * 0.75,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(26),
+                ),
+              ),
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  children: [
+
+                    // Drag Handle
+                    const SizedBox(height: 12),
+                    Container(
+                      height: 4,
+                      width: 40,
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade300,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+
+                    // Header
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 22, 20, 16),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(11),
+                            decoration: BoxDecoration(
+                              color: primaryColor.withOpacity(0.09),
+                              borderRadius: BorderRadius.circular(13),
+                            ),
+                            child: const Icon(
+                              Icons.account_balance_outlined,
+                              color: primaryColor,
+                              size: 23,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Select Branch",
+                                  style: TextStyle(
+                                    fontSize: 19,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFF20212B),
+                                  ),
+                                ),
+                                SizedBox(height: 3),
+                                Text(
+                                  "Choose the branch for collection",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Color(0xFF8A8D98),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          IconButton(
+                            onPressed: () =>
+                                Navigator.pop(sheetContext),
+                            icon: const Icon(
+                              Icons.close_rounded,
+                              color: Colors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // Search Field
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: TextField(
+                        onChanged: (value) {
+                          setModalState(() {
+                            searchQuery = value;
+                          });
+                        },
+                        decoration: InputDecoration(
+                          hintText: "Search branch...",
+                          hintStyle: TextStyle(
+                            color: Colors.grey.shade400,
+                            fontSize: 14,
+                          ),
+                          prefixIcon: const Icon(
+                            Icons.search_rounded,
+                            color: primaryColor,
+                          ),
+                          filled: true,
+                          fillColor: const Color(0xFFF6F7F9),
+                          contentPadding:
+                          const EdgeInsets.symmetric(vertical: 15),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(13),
+                            borderSide: BorderSide.none,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(13),
+                            borderSide: BorderSide(
+                              color: Colors.grey.shade100,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(13),
+                            borderSide: const BorderSide(
+                              color: primaryColor,
+                              width: 1.2,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    // Branch Count
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          const Text(
+                            "AVAILABLE BRANCHES",
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1,
+                              color: Color(0xFF9295A0),
+                            ),
+                          ),
+                          const Spacer(),
+                          Text(
+                            "${filteredBranches.length} branches",
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: Color(0xFF9295A0),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // Branch List
+                    Expanded(
+                      child: filteredBranches.isEmpty
+                          ? const Center(
+                        child: Text(
+                          "No branches found",
+                          style: TextStyle(
+                            color: Colors.grey,
+                            fontSize: 14,
+                          ),
+                        ),
+                      )
+                          : ListView.separated(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 5,
+                        ),
+                        itemCount: filteredBranches.length,
+                        separatorBuilder: (_, __) =>
+                        const SizedBox(height: 10),
+                        itemBuilder: (context, index) {
+
+                          final branch = filteredBranches[index];
+
+                          final isSelected =
+                              branch['id'] == tempSelectedId;
+
+                          return InkWell(
+                            borderRadius: BorderRadius.circular(14),
+                            onTap: () {
+                              setModalState(() {
+                                tempSelectedId = branch['id'];
+                              });
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(
+                                milliseconds: 200,
+                              ),
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? primaryColor.withOpacity(0.055)
+                                    : Colors.white,
+                                borderRadius:
+                                BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: isSelected
+                                      ? primaryColor
+                                      : const Color(0xFFEEEEF1),
+                                  width: isSelected ? 1.3 : 1,
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+
+                                  // Branch Icon
+                                  Container(
+                                    height: 44,
+                                    width: 44,
+                                    decoration: BoxDecoration(
+                                      color: isSelected
+                                          ? primaryColor.withOpacity(0.12)
+                                          : const Color(0xFFF3F4F7),
+                                      borderRadius:
+                                      BorderRadius.circular(12),
+                                    ),
+                                    child: Icon(
+                                      Icons.location_on_outlined,
+                                      color: isSelected
+                                          ? primaryColor
+                                          : Colors.blueGrey,
+                                      size: 22,
+                                    ),
+                                  ),
+
+                                  const SizedBox(width: 13),
+
+                                  // Branch Details
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          branch['name']!,
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0xFF252631),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          branch['description'] ?? '',
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Color(0xFF9295A0),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  // Selection Indicator
+                                  Icon(
+                                    isSelected
+                                        ? Icons.check_circle_rounded
+                                        : Icons.radio_button_off,
+                                    color: isSelected
+                                        ? primaryColor
+                                        : Colors.grey.shade300,
+                                    size: 22,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
+                    // Bottom Confirmation Button
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(
+                        20, 15, 20, 20,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border(
+                          top: BorderSide(
+                            color: Colors.grey.shade100,
+                          ),
+                        ),
+                      ),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 52,
+                        child: ElevatedButton(
+                          onPressed: tempSelectedId == null
+                              ? null
+                              : () {
+                            final selected = branches.firstWhere(
+                                  (branch) =>
+                              branch['id'] == tempSelectedId,
+                            );
+
+                            Navigator.pop(
+                              sheetContext,
+                              selected,
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: primaryColor,
+                            disabledBackgroundColor:
+                            Colors.grey.shade300,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(13),
+                            ),
+                          ),
+                          child: const Text(
+                            "Confirm Branch",
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.white,
-        appBar: buildAppBar(),
-        body: Column(
-          children: [
-            _buildSearchField(),
-            buildBlocConsumer(),
-            MultiBlocListener(
-              listeners: [
-                BlocListener<PaymentBloc, PaymentState>(
-                  listener: _handlePaymentState,
+      backgroundColor: Colors.white,
+      appBar: buildAppBar(),
+      body: Column(
+        children: [
+          InkWell(
+            onTap: () async {
+              final selected = await showBranchSelectionSheet(
+                context,
+                branches,
+                selectedBranchId: '1',
+              );
+
+              if (selected != null) {
+                print("Selected Branch: ${selected['name']}");
+                print("Branch ID: ${selected['id']}");
+              }
+              // showModalBottomSheet(
+              //     context: context,
+              //     builder: (context) {
+              //       return StatefulBuilder(builder: ( context, setModalState){
+              //         return Container(
+              //           width: double.infinity,
+              //           height: 300,
+              //           decoration: BoxDecoration(
+              //               borderRadius: BorderRadius.circular(20),
+              //               color: Colors.grey.shade100),
+              //           child: Column(
+              //             children: [
+              //               SizedBox(height: 10,),
+              //               Text("Select Branch",
+              //                 style: TextStyle(color: Colors.black,
+              //                     fontSize: 17, fontWeight: FontWeight.w700),),
+              //               Padding(
+              //                 padding: const EdgeInsets.all(8.0),
+              //                 child: TextField(
+              //                   decoration: InputDecoration(
+              //                       prefixIcon: Icon(Icons.search),
+              //                       border: OutlineInputBorder(
+              //                         borderRadius: BorderRadius.circular(10),
+              //                         borderSide: BorderSide(color: Colors.grey.shade50),
+              //                       ),
+              //                       hintText: "Search"
+              //                   ),
+              //                 ),
+              //               ),
+              //               Expanded(
+              //                 child: ListView.builder(
+              //                   itemCount: 3,
+              //                   itemBuilder: (BuildContext context, int index) {
+              //
+              //                    return Row(
+              //                       crossAxisAlignment: CrossAxisAlignment.center,
+              //                       mainAxisAlignment: MainAxisAlignment.center,
+              //                       children: [
+              //                         Container(
+              //                           margin: EdgeInsets.all(10),
+              //                           padding: EdgeInsets.all(10),
+              //                           decoration:
+              //                           BoxDecoration(
+              //                               color: Colors.blue.shade100,
+              //                               borderRadius: BorderRadius.circular(20)
+              //                           ),
+              //                           child: Text(index.toString()),
+              //                         ),
+              //                         SizedBox(width: 10,),
+              //                         Expanded(child:
+              //                         Column(
+              //                           crossAxisAlignment: CrossAxisAlignment.start ,
+              //                           children: [
+              //                             Text("North paravur branch",
+              //                               style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700),),
+              //                             Text("Default branch"),
+              //                           ],
+              //                         )),
+              //                         Radio<bool>(value: true,
+              //                           groupValue: isSelected.values.elementAt(index),
+              //                           onChanged: (value){
+              //                             setModalState(() {
+              //                               isSelected[index.toString()]= value!;
+              //
+              //                             });
+              //                           },
+              //                         )
+              //                       ],);
+              //                   },
+              //
+              //                 ),
+              //               ),
+              //               Padding(
+              //                 padding: const EdgeInsets.fromLTRB(50, 0,0 , 0),
+              //                 child: Divider(),
+              //               )
+              //             ],
+              //           ),
+              //         );
+              //       });
+              //
+              //     });
+              // Open branch selection bottom sheet
+            },
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: Colors.grey.shade200,
                 ),
-                BlocListener<PaymentTransactionBloc, TransactionState>(
-                  listener: _handleTransactionState,
-                ),
-              ],
-              child: SizedBox(),
-            )
-          ],
-        ));
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.03),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEAF2FF),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.location_on_outlined,
+                      color: Color(0xFF3979D8),
+                      size: 23,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "COLLECTING FROM",
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 1,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        const Text(
+                          "01 - North Paravur",
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF202124),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          "Currently selected branch",
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    color: Colors.grey.shade600,
+                    size: 26,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          _buildSearchField(),
+          buildBlocConsumer(),
+          MultiBlocListener(
+            listeners: [
+              BlocListener<PaymentBloc, PaymentState>(
+                listener: _handlePaymentState,
+              ),
+              BlocListener<PaymentTransactionBloc, TransactionState>(
+                listener: _handleTransactionState,
+              ),
+            ],
+            child: SizedBox(),
+          )
+        ],
+      ),
+    );
   }
 
   void _handlePaymentState(
     BuildContext context,
     PaymentState state,
-  )
-  {
+  ) {
     if (state is QrPaymentLoaderState) {
       showProgressDialog(context);
     }
@@ -185,8 +746,7 @@ class _DailyDepositState extends State<DailyDeposit> {
   void _handleTransactionState(
     BuildContext context,
     TransactionState state,
-  )
-  {
+  ) {
     if (state is TransactionReportSuccessState) {
       final rawData = state.transactionSuccessModel.transactionOkReport.data;
 
@@ -202,7 +762,8 @@ class _DailyDepositState extends State<DailyDeposit> {
                   id: order.id,
                   orderId: order.orderId,
                   transactionId: order.transactionId,
-                  paymentGatewayTransactionId: order.paymentGatewayTransactionId,
+                  paymentGatewayTransactionId:
+                      order.paymentGatewayTransactionId,
                   amount: order.amount,
                   currency: order.currency,
                   description: order.description,
@@ -670,7 +1231,10 @@ class _DailyDepositState extends State<DailyDeposit> {
                             borderRadius: BorderRadius.circular(11),
                           ),
                           child: Text(
-                            response.data[index].customerName?[0].toUpperCase().toString()??"No name",
+                            response.data[index].customerName?[0]
+                                    .toUpperCase()
+                                    .toString() ??
+                                "No name",
                             style: TextStyle(
                               color: home1,
                               fontSize: 15,
@@ -700,7 +1264,10 @@ class _DailyDepositState extends State<DailyDeposit> {
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  response.data[index].schemeName?.toUpperCase().toString() ?? "No scheme",
+                                  response.data[index].schemeName
+                                          ?.toUpperCase()
+                                          .toString() ??
+                                      "No scheme",
                                   style: TextStyle(
                                     color: Colors.grey.shade600,
                                     fontSize: 10,
@@ -823,7 +1390,8 @@ class _DailyDepositState extends State<DailyDeposit> {
                               response.data[index].accountNumber.toString(),
                             ),
                             inputFormatters: [
-                              FilteringTextInputFormatter.allow(RegExp(r'^[1-9]\d*\.?\d*')),
+                              FilteringTextInputFormatter.allow(
+                                  RegExp(r'^[1-9]\d*\.?\d*')),
                             ],
                             keyboardType: const TextInputType.numberWithOptions(
                               decimal: true,
@@ -876,7 +1444,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                               fontWeight: FontWeight.w600,
                               letterSpacing: 0.5,
                               //color: Color(0xFF64748B),
-                              color:Colors.black,
+                              color: Colors.black,
                             ),
                           ),
 
@@ -885,22 +1453,25 @@ class _DailyDepositState extends State<DailyDeposit> {
                           Row(
                             children: [
                               _paymentMethodOption(
-                                accountNumber:
-                                    response.data[index].accountNumber.toString(),
+                                accountNumber: response
+                                    .data[index].accountNumber
+                                    .toString(),
                                 title: "QR",
                                 icon: Icons.qr_code_2_rounded,
                               ),
                               const SizedBox(width: 6),
                               _paymentMethodOption(
-                                accountNumber:
-                                    response.data[index].accountNumber.toString(),
+                                accountNumber: response
+                                    .data[index].accountNumber
+                                    .toString(),
                                 title: "Cash",
                                 icon: Icons.payments_outlined,
                               ),
                               const SizedBox(width: 6),
                               _paymentMethodOption(
-                                accountNumber:
-                                    response.data[index].accountNumber.toString(),
+                                accountNumber: response
+                                    .data[index].accountNumber
+                                    .toString(),
                                 title: "Link",
                                 icon: Icons.link_rounded,
                               ),
@@ -915,8 +1486,9 @@ class _DailyDepositState extends State<DailyDeposit> {
                             height: 38,
                             child: ElevatedButton.icon(
                               onPressed: () {
-                                final accountNumber =
-                                    response.data[index].accountNumber.toString();
+                                final accountNumber = response
+                                    .data[index].accountNumber
+                                    .toString();
                                 final amount =
                                     _getAmountController(accountNumber)
                                         .text
@@ -1076,8 +1648,7 @@ class _DailyDepositState extends State<DailyDeposit> {
     required Data customer,
     required String amount,
     required String method,
-  })
-  {
+  }) {
     switch (method) {
       case "QR":
         selectedMethod = "QR";
@@ -1180,8 +1751,7 @@ class _DailyDepositState extends State<DailyDeposit> {
     required String customerName,
     required String customerAccNo,
     required String customerID,
-  })
-  {
+  }) {
     context.read<PaymentBloc>().add(
           QrPaymentEvent(
             QrPaymentRequestModel(
