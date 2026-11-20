@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/colors.dart';
 import '../../core/constants.dart';
 import '../../core/utils.dart';
+import '../../data/e_collect_bloc/branch_bloc/branch_bloc.dart';
 import '../../data/e_collect_bloc/payment_bloc/payment_bloc.dart';
 import '../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 import '../../domain/model/daily_deposit/daily_deposit_success.dart';
@@ -32,10 +33,12 @@ class DailyDeposit extends StatefulWidget {
 
 class _DailyDepositState extends State<DailyDeposit> {
   bool _isProgressShowing = false;
+  String branchDefaultID ="";
+  String branchNameListData = "";
   final TextEditingController searchController = TextEditingController();
   final Map<String, TextEditingController> _amountControllers = {};
   final Map<String, String> _selectedPaymentMethods = {};
-  Map<String, bool> isSelected = {};
+
   String? paymentOrderID;
   String? accountNumber;
   String? custName;
@@ -44,45 +47,44 @@ class _DailyDepositState extends State<DailyDeposit> {
   String? _ddListingUrl;
   String selectedMethod = "";
   final String paymentCollectionType = "SB";
-  final branches = [
-    {
-      'id': '1',
-      'name': 'North Paravur Branch',
-      'description': 'Default branch',
-    },
-    {
-      'id': '2',
-      'name': 'Ernakulam Branch',
-      'description': 'Ernakulam, Kerala',
-    },
-    {
-      'id': '3',
-      'name': 'Aluva Branch',
-      'description': 'Aluva, Kerala',
-    },
-  ];
 
 
+
+void dailyDepositApiCall(String? branchID){
+  context.read<DailyDepositBloc>().add(DailyEventDeposit(
+      dailyDepositRequest: DailyDepositRequest(
+          agentID: widget.eCollectMerchantModel.eCollectAgentId.toString(),
+          branchID: branchID.toString(),
+          pageNumber: 0,
+          pageSize: 0,
+          accountNumber: '',
+          customerName: ''),
+      baseUrlValue: _ddListingUrl.toString()));
+}
+ void branchListInitStateCall(){
+   context.read<BranchBloc>().add(BranchListEvent());
+   branchDefaultID = widget.eCollectMerchantModel.eCollectAgentBranchCode.toString();
+   final data = context.read<BranchBloc>().state;
+   if(data is BranchListSuccessState){
+     for(var x in data.branchListOkModel.branchSuccessResponse.data){
+       if(x.branchCode ==  branchDefaultID){
+         branchNameListData= "${x.branchCode} ${x.branchName}";
+       }
+     }
+
+   }
+ }
 
   @override
   void initState() {
+    branchListInitStateCall();
+
     _ddListingUrl = widget.eCollectUrlList
         .where((url) =>
             url.contains(ConditionVariables.getSBCustomerunderAgentList.name))
         .first;
-
-    context.read<DailyDepositBloc>().add(DailyEventDeposit(
-        dailyDepositRequest: DailyDepositRequest(
-            agentID: widget.eCollectMerchantModel.eCollectAgentId.toString(),
-            branchID:
-                widget.eCollectMerchantModel.eCollectAgentBranchCode.toString(),
-            pageNumber: 0,
-            pageSize: 0,
-            accountNumber: '',
-            customerName: ''),
-        baseUrlValue: _ddListingUrl.toString()));
+    dailyDepositApiCall(widget.eCollectMerchantModel.eCollectAgentBranchCode.toString());
     searchController.addListener(_onSearchChanged);
-    updateValues();
     super.initState();
   }
 
@@ -98,11 +100,7 @@ class _DailyDepositState extends State<DailyDeposit> {
       () => TextEditingController(),
     );
   }
-  void updateValues(){
-    isSelected["0"] = false;
-    isSelected["1"] = false;
-    isSelected["2"] = false;
-  }
+
 
   void _onSearchChanged() => context
       .read<DailyDepositBloc>()
@@ -116,365 +114,7 @@ class _DailyDepositState extends State<DailyDeposit> {
   }
 
 
-  Future<Map<String, String>?> showBranchSelectionSheet(
-      BuildContext context,
-      List<Map<String, String>> branches,
-      {String? selectedBranchId}
-      ) async {
 
-    String? tempSelectedId = selectedBranchId;
-    String searchQuery = '';
-
-    const primaryColor = Color(0xFFE82071);
-
-    return showModalBottomSheet<Map<String, String>>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) {
-
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-
-            final filteredBranches = branches.where((branch) {
-              return branch['name']!
-                  .toLowerCase()
-                  .contains(searchQuery.toLowerCase());
-            }).toList();
-
-            return Container(
-              height: MediaQuery.of(context).size.height * 0.75,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(26),
-                ),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Column(
-                  children: [
-
-                    // Drag Handle
-                    const SizedBox(height: 12),
-                    Container(
-                      height: 4,
-                      width: 40,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade300,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-
-                    // Header
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 22, 20, 16),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(11),
-                            decoration: BoxDecoration(
-                              color: primaryColor.withOpacity(0.09),
-                              borderRadius: BorderRadius.circular(13),
-                            ),
-                            child: const Icon(
-                              Icons.account_balance_outlined,
-                              color: primaryColor,
-                              size: 23,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-
-                          const Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Select Branch",
-                                  style: TextStyle(
-                                    fontSize: 19,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF20212B),
-                                  ),
-                                ),
-                                SizedBox(height: 3),
-                                Text(
-                                  "Choose the branch for collection",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Color(0xFF8A8D98),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          IconButton(
-                            onPressed: () =>
-                                Navigator.pop(sheetContext),
-                            icon: const Icon(
-                              Icons.close_rounded,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Search Field
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: TextField(
-                        onChanged: (value) {
-                          setModalState(() {
-                            searchQuery = value;
-                          });
-                        },
-                        decoration: InputDecoration(
-                          hintText: "Search branch...",
-                          hintStyle: TextStyle(
-                            color: Colors.grey.shade400,
-                            fontSize: 14,
-                          ),
-                          prefixIcon: const Icon(
-                            Icons.search_rounded,
-                            color: primaryColor,
-                          ),
-                          filled: true,
-                          fillColor: const Color(0xFFF6F7F9),
-                          contentPadding:
-                          const EdgeInsets.symmetric(vertical: 15),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(13),
-                            borderSide: BorderSide.none,
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(13),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade100,
-                            ),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(13),
-                            borderSide: const BorderSide(
-                              color: primaryColor,
-                              width: 1.2,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    // Branch Count
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Row(
-                        children: [
-                          const Text(
-                            "AVAILABLE BRANCHES",
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1,
-                              color: Color(0xFF9295A0),
-                            ),
-                          ),
-                          const Spacer(),
-                          Text(
-                            "${filteredBranches.length} branches",
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF9295A0),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    // Branch List
-                    Expanded(
-                      child: filteredBranches.isEmpty
-                          ? const Center(
-                        child: Text(
-                          "No branches found",
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 14,
-                          ),
-                        ),
-                      )
-                          : ListView.separated(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 5,
-                        ),
-                        itemCount: filteredBranches.length,
-                        separatorBuilder: (_, __) =>
-                        const SizedBox(height: 10),
-                        itemBuilder: (context, index) {
-
-                          final branch = filteredBranches[index];
-
-                          final isSelected =
-                              branch['id'] == tempSelectedId;
-
-                          return InkWell(
-                            borderRadius: BorderRadius.circular(14),
-                            onTap: () {
-                              setModalState(() {
-                                tempSelectedId = branch['id'];
-                              });
-                            },
-                            child: AnimatedContainer(
-                              duration: const Duration(
-                                milliseconds: 200,
-                              ),
-                              padding: const EdgeInsets.all(14),
-                              decoration: BoxDecoration(
-                                color: isSelected
-                                    ? primaryColor.withOpacity(0.055)
-                                    : Colors.white,
-                                borderRadius:
-                                BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: isSelected
-                                      ? primaryColor
-                                      : const Color(0xFFEEEEF1),
-                                  width: isSelected ? 1.3 : 1,
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-
-                                  // Branch Icon
-                                  Container(
-                                    height: 44,
-                                    width: 44,
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? primaryColor.withOpacity(0.12)
-                                          : const Color(0xFFF3F4F7),
-                                      borderRadius:
-                                      BorderRadius.circular(12),
-                                    ),
-                                    child: Icon(
-                                      Icons.location_on_outlined,
-                                      color: isSelected
-                                          ? primaryColor
-                                          : Colors.blueGrey,
-                                      size: 22,
-                                    ),
-                                  ),
-
-                                  const SizedBox(width: 13),
-
-                                  // Branch Details
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                      CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          branch['name']!,
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w700,
-                                            color: Color(0xFF252631),
-                                          ),
-                                        ),
-                                        const SizedBox(height: 5),
-                                        Text(
-                                          branch['description'] ?? '',
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            color: Color(0xFF9295A0),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  // Selection Indicator
-                                  Icon(
-                                    isSelected
-                                        ? Icons.check_circle_rounded
-                                        : Icons.radio_button_off,
-                                    color: isSelected
-                                        ? primaryColor
-                                        : Colors.grey.shade300,
-                                    size: 22,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-
-                    // Bottom Confirmation Button
-                    Container(
-                      padding: const EdgeInsets.fromLTRB(
-                        20, 15, 20, 20,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border(
-                          top: BorderSide(
-                            color: Colors.grey.shade100,
-                          ),
-                        ),
-                      ),
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 52,
-                        child: ElevatedButton(
-                          onPressed: tempSelectedId == null
-                              ? null
-                              : () {
-                            final selected = branches.firstWhere(
-                                  (branch) =>
-                              branch['id'] == tempSelectedId,
-                            );
-
-                            Navigator.pop(
-                              sheetContext,
-                              selected,
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryColor,
-                            disabledBackgroundColor:
-                            Colors.grey.shade300,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(13),
-                            ),
-                          ),
-                          child: const Text(
-                            "Confirm Branch",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
 
 
   @override
@@ -486,99 +126,397 @@ class _DailyDepositState extends State<DailyDeposit> {
         children: [
           InkWell(
             onTap: () async {
-              final selected = await showBranchSelectionSheet(
-                context,
-                branches,
-                selectedBranchId: '1',
+              final branchBloc = context.read<BranchBloc>();
+              branchBloc.add(BranchListEvent());
+              String? tempSelectedId = branchDefaultID;
+              String searchQuery = '';
+
+              const primaryColor = Color(0xFFE82071);
+               showModalBottomSheet<Map<String, String>>(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (sheetContext) {
+                  return StatefulBuilder(
+                    builder: (context, setModalState) {
+                      return BlocBuilder<BranchBloc, BranchState>(
+                        bloc: branchBloc,
+                        builder: (context, state) {
+                          if (state is BranchListSuccessState) {
+                            final allBranches = state
+                                .branchListOkModel
+                                .branchSuccessResponse
+                                .data;
+                            final filteredBranches = allBranches.where((branch) {
+                              final query = searchQuery.trim().toLowerCase();
+                              return branch.branchName
+                                  .toString()
+                                  .toLowerCase()
+                                  .contains(query) ||
+                                  (branch.branchCode ?? '')
+                                      .toLowerCase()
+                                      .contains(query);
+                            }).toList();
+
+                            return Container(
+                              height: MediaQuery.of(context).size.height * 0.75,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(26),
+                                ),
+                              ),
+                              child: SafeArea(
+                                top: false,
+                                child: Column(
+                                  children: [
+                                    // Drag Handle
+                                    const SizedBox(height: 12),
+                                    Container(
+                                      height: 4,
+                                      width: 40,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                    ),
+
+                                    // Header
+                                    Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        20, 22, 20, 16,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.all(11),
+                                            decoration: BoxDecoration(
+                                              color: primaryColor.withValues(alpha: 0.09),
+                                              borderRadius: BorderRadius.circular(13),
+                                            ),
+                                            child: const Icon(
+                                              Icons.account_balance_outlined,
+                                              color: primaryColor,
+                                              size: 23,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 12),
+
+                                          const Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  "Select Branch",
+                                                  style: TextStyle(
+                                                    fontSize: 19,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: Color(0xFF20212B),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 3),
+                                                Text(
+                                                  "Choose the branch for collection",
+                                                  style: TextStyle(
+                                                    fontSize: 12,
+                                                    color: Color(0xFF8A8D98),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+
+                                          IconButton(
+                                            onPressed: () {
+                                              Navigator.pop(sheetContext);
+                                            },
+                                            icon: const Icon(
+                                              Icons.close_rounded,
+                                              color: Colors.grey,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    // Search Field
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 20,
+                                      ),
+                                      child: TextField(
+                                        onChanged: (value) {
+                                          setModalState(() {
+                                            searchQuery = value;
+                                          });
+                                        },
+                                        decoration: InputDecoration(
+                                          hintText: "Search branch...",
+                                          hintStyle: TextStyle(
+                                            color: Colors.grey.shade400,
+                                            fontSize: 14,
+                                          ),
+                                          prefixIcon: const Icon(
+                                            Icons.search_rounded,
+                                            color: primaryColor,
+                                          ),
+                                          filled: true,
+                                          fillColor: const Color(0xFFF6F7F9),
+                                          contentPadding:
+                                          const EdgeInsets.symmetric(vertical: 15),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(13),
+                                            borderSide: BorderSide.none,
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(13),
+                                            borderSide: BorderSide(
+                                              color: Colors.grey.shade100,
+                                            ),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(13),
+                                            borderSide: const BorderSide(
+                                              color: primaryColor,
+                                              width: 1.2,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 20),
+
+                                    // Branch Count
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 20,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          const Text(
+                                            "AVAILABLE BRANCHES",
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w700,
+                                              letterSpacing: 1,
+                                              color: Color(0xFF9295A0),
+                                            ),
+                                          ),
+                                          const Spacer(),
+                                          Text(
+                                            "${filteredBranches.length} branches",
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              color: Color(0xFF9295A0),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 10),
+
+                                    // Branch List
+                                    Expanded(
+                                      child: filteredBranches.isEmpty
+                                          ? const Center(
+                                        child: Text(
+                                          "No branches found",
+                                          style: TextStyle(
+                                            color: Colors.grey,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                      )
+                                          : ListView.separated(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 20,
+                                          vertical: 5,
+                                        ),
+                                        itemCount: filteredBranches.length,
+                                        separatorBuilder: (_, __) =>
+                                        const SizedBox(height: 10),
+                                        itemBuilder: (context, index) {
+                                          final branch = filteredBranches[index];
+
+                                          final isSelected = branch.branchCode == tempSelectedId;
+
+                                          return InkWell(
+                                            borderRadius: BorderRadius.circular(14),
+                                            onTap: () {
+                                              setModalState(() {
+                                                tempSelectedId = branch.branchCode;
+                                              });
+                                              print("tempSelectedId $tempSelectedId");
+                                            },
+                                            child: AnimatedContainer(
+                                              duration: const Duration(
+                                                milliseconds: 200,
+                                              ),
+                                              padding: const EdgeInsets.all(14),
+                                              decoration: BoxDecoration(
+                                                color: isSelected
+                                                    ? primaryColor.withValues(alpha: 0.055)
+                                                    : Colors.white,
+                                                borderRadius:
+                                                BorderRadius.circular(14),
+                                                border: Border.all(
+                                                  color: isSelected
+                                                      ? primaryColor
+                                                      : const Color(0xFFEEEEF1),
+                                                  width: isSelected ? 1.3 : 1,
+                                                ),
+                                              ),
+                                              child: Row(
+                                                children: [
+                                                  // Branch Icon
+                                                  Container(
+                                                    height: 44,
+                                                    width: 44,
+                                                    decoration: BoxDecoration(
+                                                      color: isSelected
+                                                          ? primaryColor
+                                                          .withValues(alpha: 0.12)
+                                                          : const Color(0xFFF3F4F7),
+                                                      borderRadius:
+                                                      BorderRadius.circular(12),
+                                                    ),
+                                                    child:
+                                                        Center(child: Text(state.branchListOkModel.branchSuccessResponse.data[index].branchCode,
+                                                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),))
+
+                                                  ),
+
+                                                  const SizedBox(width: 13),
+
+                                                  // Branch Details
+                                                  Expanded(
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                      children: [
+                                                        Text(
+                                                          branch.branchName.toString(),
+                                                          style: const TextStyle(
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                            FontWeight.w700,
+                                                            color: Color(0xFF252631),
+                                                          ),
+                                                        ),
+                                                        const SizedBox(height: 5),
+                                                        Text(
+                                                          branch.branchAddress.trim().isEmpty ? 'No branch details found':
+                                                          branch.branchAddress,
+                                                          style: const TextStyle(
+                                                            fontSize: 12,
+                                                            color: Color(0xFF9295A0),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+
+                                                  // Selection Indicator
+                                                  Icon(
+                                                    isSelected
+                                                        ? Icons.check_circle_rounded
+                                                        : Icons.radio_button_off,
+                                                    color: isSelected
+                                                        ? primaryColor
+                                                        : Colors.grey.shade300,
+                                                    size: 22,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+
+                                    // Bottom Confirmation Button
+                                    Container(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        20, 15, 20, 20,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        border: Border(
+                                          top: BorderSide(
+                                            color: Colors.grey.shade100,
+                                          ),
+                                        ),
+                                      ),
+                                      child: SizedBox(
+                                        width: double.infinity,
+                                        height: 52,
+                                        child: ElevatedButton(
+                                          onPressed: tempSelectedId == null
+                                              ? null
+                                              : () {
+                                            final selectedBranch = allBranches
+                                                .where(
+                                                  (branch) =>
+                                              branch.branchCode ==
+                                                  tempSelectedId,
+                                            )
+                                                .firstOrNull;
+
+                                            if (selectedBranch == null) {
+                                              return;
+                                            }
+
+                                            dailyDepositApiCall(tempSelectedId);
+                                            setState(() {
+                                              branchNameListData = "${selectedBranch.branchCode} ${selectedBranch.branchName}";
+                                              branchDefaultID = selectedBranch.branchCode;
+                                            });
+                                            Navigator.pop(
+                                              sheetContext,
+                                              {
+                                                'id': selectedBranch.branchCode ?? '',
+                                                'name':
+                                                selectedBranch.branchName ?? '',
+                                              },
+                                            );
+                                          },
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: primaryColor,
+                                            disabledBackgroundColor:
+                                            Colors.grey.shade300,
+                                            elevation: 0,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.circular(13),
+                                            ),
+                                          ),
+                                          child: const Text(
+                                            "Confirm Branch",
+                                            style: TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w700,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          }
+
+                          print("BranchListSuccessState failure");
+                          return const SizedBox();
+                        },
+                      );
+                    },
+                  );
+                },
               );
 
-              if (selected != null) {
-                print("Selected Branch: ${selected['name']}");
-                print("Branch ID: ${selected['id']}");
-              }
-              // showModalBottomSheet(
-              //     context: context,
-              //     builder: (context) {
-              //       return StatefulBuilder(builder: ( context, setModalState){
-              //         return Container(
-              //           width: double.infinity,
-              //           height: 300,
-              //           decoration: BoxDecoration(
-              //               borderRadius: BorderRadius.circular(20),
-              //               color: Colors.grey.shade100),
-              //           child: Column(
-              //             children: [
-              //               SizedBox(height: 10,),
-              //               Text("Select Branch",
-              //                 style: TextStyle(color: Colors.black,
-              //                     fontSize: 17, fontWeight: FontWeight.w700),),
-              //               Padding(
-              //                 padding: const EdgeInsets.all(8.0),
-              //                 child: TextField(
-              //                   decoration: InputDecoration(
-              //                       prefixIcon: Icon(Icons.search),
-              //                       border: OutlineInputBorder(
-              //                         borderRadius: BorderRadius.circular(10),
-              //                         borderSide: BorderSide(color: Colors.grey.shade50),
-              //                       ),
-              //                       hintText: "Search"
-              //                   ),
-              //                 ),
-              //               ),
-              //               Expanded(
-              //                 child: ListView.builder(
-              //                   itemCount: 3,
-              //                   itemBuilder: (BuildContext context, int index) {
-              //
-              //                    return Row(
-              //                       crossAxisAlignment: CrossAxisAlignment.center,
-              //                       mainAxisAlignment: MainAxisAlignment.center,
-              //                       children: [
-              //                         Container(
-              //                           margin: EdgeInsets.all(10),
-              //                           padding: EdgeInsets.all(10),
-              //                           decoration:
-              //                           BoxDecoration(
-              //                               color: Colors.blue.shade100,
-              //                               borderRadius: BorderRadius.circular(20)
-              //                           ),
-              //                           child: Text(index.toString()),
-              //                         ),
-              //                         SizedBox(width: 10,),
-              //                         Expanded(child:
-              //                         Column(
-              //                           crossAxisAlignment: CrossAxisAlignment.start ,
-              //                           children: [
-              //                             Text("North paravur branch",
-              //                               style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700),),
-              //                             Text("Default branch"),
-              //                           ],
-              //                         )),
-              //                         Radio<bool>(value: true,
-              //                           groupValue: isSelected.values.elementAt(index),
-              //                           onChanged: (value){
-              //                             setModalState(() {
-              //                               isSelected[index.toString()]= value!;
-              //
-              //                             });
-              //                           },
-              //                         )
-              //                       ],);
-              //                   },
-              //
-              //                 ),
-              //               ),
-              //               Padding(
-              //                 padding: const EdgeInsets.fromLTRB(50, 0,0 , 0),
-              //                 child: Divider(),
-              //               )
-              //             ],
-              //           ),
-              //         );
-              //       });
-              //
-              //     });
-              // Open branch selection bottom sheet
             },
             borderRadius: BorderRadius.circular(14),
             child: Container(
@@ -592,7 +530,7 @@ class _DailyDepositState extends State<DailyDeposit> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.03),
+                    color: Colors.black.withValues(alpha: 0.03),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
@@ -627,8 +565,8 @@ class _DailyDepositState extends State<DailyDeposit> {
                           ),
                         ),
                         const SizedBox(height: 5),
-                        const Text(
-                          "01 - North Paravur",
+                         Text(
+                          branchNameListData,
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -655,6 +593,8 @@ class _DailyDepositState extends State<DailyDeposit> {
               ),
             ),
           ),
+
+
           _buildSearchField(),
           buildBlocConsumer(),
           MultiBlocListener(
@@ -667,7 +607,7 @@ class _DailyDepositState extends State<DailyDeposit> {
               ),
             ],
             child: SizedBox(),
-          )
+          ),
         ],
       ),
     );
@@ -1547,6 +1487,10 @@ class _DailyDepositState extends State<DailyDeposit> {
           ),
         );
       }
+      else if(state is DailyDepositFailureState){
+        return Expanded(child: Center(child: Text("No customer list data found",
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: grey),),));
+      }
 
       return SizedBox();
     }, listener: (BuildContext context, DailyDepositState state) {
@@ -1555,6 +1499,12 @@ class _DailyDepositState extends State<DailyDeposit> {
         showProgressDialog(context);
       }
       if (state is DailyDepositSuccessState) {
+        if (_isProgressShowing) {
+          _isProgressShowing = false;
+          Navigator.pop(context);
+        }
+      }
+      else if(state is DailyDepositFailureState){
         if (_isProgressShowing) {
           _isProgressShowing = false;
           Navigator.pop(context);

@@ -4,7 +4,7 @@ class DailyDepositFailure {
   DailyDepositFailure({required this.customerList});
 
   factory DailyDepositFailure.fromJsonToModel(Map<String, dynamic> json) {
-    return DailyDepositFailure(customerList: json["CustomerList"]);
+    return DailyDepositFailure(customerList: CustomerList.fromJsonToModel(json["CustomerList"] as Map<String, dynamic>));
   }
 }
 

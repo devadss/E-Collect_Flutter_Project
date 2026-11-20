@@ -3,6 +3,7 @@ import 'package:e_Collect/data/e_collect_bloc/authentication_bloc/authentication
 import 'package:e_Collect/data/e_collect_bloc/payment_bloc/payment_bloc.dart';
 import 'package:e_Collect/data/e_collect_bloc/shared_data_bloc/shared_data_bloc.dart';
 import 'package:e_Collect/data/non_integrated_bloc/non_integrated_bloc.dart';
+import 'package:e_Collect/data/repository/branch_list_repo.dart';
 import 'package:e_Collect/data/repository/daily_deposit/dailly_deposit_repo.dart';
 import 'package:e_Collect/data/repository/e_collect_repository/payment_repository/payment_repository.dart';
 import 'package:e_Collect/data/repository/non_integrated_repository/non_integrated_repository.dart';
@@ -17,6 +18,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/utils.dart';
 import 'data/customer_list_bloc/customer_list_bloc.dart';
+import 'data/e_collect_bloc/branch_bloc/branch_bloc.dart';
 import 'data/e_collect_bloc/daily_deposit_bloc/daily_deposit_bloc.dart';
 import 'data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 import 'data/rdcl_duelist_bloc/rdcl_duelist_bloc.dart';
@@ -54,6 +56,7 @@ Future<void> main() async {
   runApp(
     MultiRepositoryProvider(
       providers: [
+        RepositoryProvider(create: (_) => BranchListRepo()),
         RepositoryProvider(create: (_) => DailyDepositRepo()),
         RepositoryProvider(create: (_) => AuthenticationRepository()),
         RepositoryProvider(create: (_) => PaymentRepository()),
@@ -64,8 +67,14 @@ Future<void> main() async {
       ],
       child: MultiBlocProvider(
         providers: [
+
           BlocProvider(
             create: (context) => SharedDataBloc(
+            ),
+          ),
+          BlocProvider(
+            create: (context) => BranchBloc(
+              context.read<BranchListRepo>(),
             ),
           ),
           BlocProvider(
