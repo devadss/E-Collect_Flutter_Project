@@ -137,7 +137,58 @@ class NavItem{
      print('Update check failed: $e');
    }
  }
+ Column noCustomerListUi() {
+   return Column(
+     crossAxisAlignment: CrossAxisAlignment.center,
+     mainAxisAlignment: MainAxisAlignment.center,
+     children: [
+       Center(
+         child: Container(
+           height: 76,
+           width: 76,
+           decoration: BoxDecoration(
+             color: const Color(0xFFFCE8EF),
+             shape: BoxShape.circle,
+           ),
+           child: Icon(
+             Icons.people_outline_rounded,
+             size: 36,
+             color: Color(0xFFE83278),
+           ),
+         ),
+       ),
 
+       const SizedBox(height: 18),
+
+       const Text(
+         "Unable to load data",
+         style: TextStyle(
+           fontSize: 18,
+           fontWeight: FontWeight.w700,
+           color: Color(0xFF252B3A),
+         ),
+       ),
+
+       const SizedBox(height: 8),
+
+       const Padding(
+         padding: EdgeInsets.symmetric(horizontal: 30),
+         child: Text(
+"No customer records found. There are currently no customers listed under the selected branch",
+           textAlign: TextAlign.center,
+           style: TextStyle(
+             fontSize: 13,
+             height: 1.5,
+             color: Color(0xFF87909F),
+           ),
+         ),
+       ),
+
+       const SizedBox(height: 20),
+
+     ],
+   );
+ }
 void showInSnackBar(String value, BuildContext context) {
   var snackBar = SnackBar(
     content: Text(

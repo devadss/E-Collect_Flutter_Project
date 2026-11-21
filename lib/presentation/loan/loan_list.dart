@@ -254,11 +254,19 @@ class _LoanListState extends State<LoanList> {
                                         ),
                                       ),
                                       const Spacer(),
-                                      Text(
-                                        "${filteredBranches.length} branches",
-                                        style: const TextStyle(
-                                          fontSize: 11,
-                                          color: Color(0xFF9295A0),
+                                      Container(
+                                       padding: EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(10),
+                                          color: home1.withValues(alpha: 0.1)
+                                        ),
+                                        child: Text(
+                                          "${filteredBranches.length} branches",
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: home1,
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -334,7 +342,11 @@ class _LoanListState extends State<LoanList> {
                                                   ),
                                                   child:
                                                   Center(child: Text(state.branchListOkModel.branchSuccessResponse.data[index].branchCode,
-                                                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),))
+                                                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17,
+                                                      color: isSelected
+                                                          ? primaryColor
+                                                          : Colors.black,
+                                                    ),))
 
                                               ),
 
@@ -355,15 +367,17 @@ class _LoanListState extends State<LoanList> {
                                                         color: Color(0xFF252631),
                                                       ),
                                                     ),
-                                                    const SizedBox(height: 5),
+                                                   const SizedBox(height: 5),
+
                                                     Text(
-                                                      branch.branchAddress.trim().isEmpty ? 'No branch details found':
+                                                      branch.branchAddress.trim().isEmpty ? 'No branch information is currently available':
                                                       branch.branchAddress,
                                                       style: const TextStyle(
                                                         fontSize: 12,
                                                         color: Color(0xFF9295A0),
                                                       ),
                                                     ),
+
                                                   ],
                                                 ),
                                               ),
@@ -1425,7 +1439,8 @@ class _LoanListState extends State<LoanList> {
                   );
                 }
                 else if (state is LoanCustomerListFailState) {
-                  return Text("Error fetching data");
+                  return
+                    Expanded(child: noCustomerListUi());
                 }
                 return Text("");
               },
@@ -1545,6 +1560,7 @@ class _LoanListState extends State<LoanList> {
       ),
     );
   }
+
 }
 
 Widget _buildSkeleton({double width = 100, double height = 12}) {

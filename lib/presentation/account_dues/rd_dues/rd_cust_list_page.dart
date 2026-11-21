@@ -186,7 +186,8 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
   Widget _buildCustomerList(List<Customer> customers) {
     return Expanded(
       child: customers.isEmpty
-          ? _buildEmptyState()
+          ? ult.noCustomerListUi()
+
           : ListView.separated(
               itemCount: customers.length,
               separatorBuilder: (context, index) => const SizedBox(height: 5),
@@ -198,21 +199,7 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
     );
   }
 
-  Widget _buildEmptyState() {
-    return const Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.search_off, size: 64, color: Colors.grey),
-          SizedBox(height: 16),
-          Text(
-            "No customers found",
-            style: TextStyle(fontSize: 18, color: Colors.grey),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   Widget _buildCustomerItem(Customer customer) {
     final accountNumber = customer.depGlobalAccNo;
@@ -820,11 +807,19 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
                                         ),
                                       ),
                                       const Spacer(),
-                                      Text(
-                                        "${filteredBranches.length} branches",
-                                        style: const TextStyle(
-                                          fontSize: 11,
-                                          color: Color(0xFF9295A0),
+                                      Container(
+                                        padding: EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(10),
+                                            color: home1.withValues(alpha: 0.1)
+                                        ),
+                                        child: Text(
+                                          "${filteredBranches.length} branches",
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: home1,
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -900,7 +895,10 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
                                                   ),
                                                   child:
                                                   Center(child: Text(state.branchListOkModel.branchSuccessResponse.data[index].branchCode,
-                                                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),))
+                                                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17,
+                                                      color: isSelected
+                                                          ? primaryColor
+                                                          : Colors.black,),))
 
                                               ),
 
@@ -923,7 +921,7 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
                                                     ),
                                                     const SizedBox(height: 5),
                                                     Text(
-                                                      branch.branchAddress.trim().isEmpty ? 'No branch details found':
+                                                      branch.branchAddress.trim().isEmpty ? 'No branch information is currently available':
                                                       branch.branchAddress,
                                                       style: const TextStyle(
                                                         fontSize: 12,

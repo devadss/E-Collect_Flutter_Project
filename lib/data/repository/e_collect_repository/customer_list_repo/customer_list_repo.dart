@@ -107,7 +107,10 @@ print({
     "sch_code": schemeCode,
     "acno": accNo
   });
-    if (data.statusCode == 200) {
+print("fetchLoanCutomerList : ${data.body}");
+var d = data.body.toString();
+
+    if (data.statusCode == 200 && !d.contains("No results found!")) {
       return LoanCustomerListSuccessModel(
           IntegratedLoanListResponse.fromJson(jsonDecode(data.body)));
     } else {
