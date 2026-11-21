@@ -13,6 +13,7 @@ import '../../../domain/model/e_collect/transaction_report/transaction_ok_report
 import '../../merchant/history/ecollect_transaction_detail.dart';
 import '../../paymentlink_request_ui.dart';
 import '../../qr_code/widgets/generate_qr_code_page.dart';
+import '../../reminder_page/reminder_page.dart';
 
 class RdDetailsModel {
   final String? custName;
@@ -157,6 +158,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
                 ),
               ),
               _buildBottomCTA(),
+              _buildBottomReminder()
             ],
           ),
         ),
@@ -1025,16 +1027,6 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: const Border(
-          top: BorderSide(color: border),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 15,
-            offset: const Offset(0, -5),
-          ),
-        ],
       ),
       child: SafeArea(
         top: false,
@@ -1075,6 +1067,62 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+  Widget _buildBottomReminder() {
+    return Container(
+      margin: EdgeInsets.fromLTRB(20, 0, 20, 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: home1.withValues(alpha: 0.6)),
+
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          width: double.infinity,
+          height: 54,
+          child: ElevatedButton(
+            onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>
+                  ReminderPage(reminderData:
+                  ReminderData(customerName: customerName,
+                      customerId: widget.rdDetailsModel.accNo.toString(),
+                      customerPendingAmount: "", customerMobileNumber: ""),
+
+              )));
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: home1,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.notifications,
+                  size: 20,
+                  color: home1,
+                ),
+                const SizedBox(width: 9),
+                const Text(
+                  "Set Reminder",
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+
               ],
             ),
           ),

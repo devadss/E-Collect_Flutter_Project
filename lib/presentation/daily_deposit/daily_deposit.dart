@@ -18,6 +18,7 @@ import '../merchant/pages/payment_link_page.dart'
     show textPrimary, textSecondary;
 import '../paymentlink_request_ui.dart';
 import '../qr_code/widgets/generate_qr_code_page.dart';
+import '../reminder_page/reminder_page.dart';
 
 class DailyDeposit extends StatefulWidget {
   final List<String> eCollectUrlList;
@@ -1280,10 +1281,24 @@ void dailyDepositApiCall(String? branchID){
                             ),
                           ],
                         ),
-                        Icon(
-                          Icons.account_balance,
-                          size: 13,
-                          color: home1,
+                        InkWell(
+                          onTap: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (context)=>
+                                ReminderPage(reminderData:
+                                ReminderData(customerName:state.dailyDepositOkModel.
+                                dailyDepositSuccess.customerList.data[index].customerName,
+                                    customerId: state.dailyDepositOkModel
+                                        .dailyDepositSuccess.customerList.data[index].accountNumber,
+                                    customerPendingAmount:
+                                    "00.0", customerMobileNumber:""),
+
+                                )));
+                          },
+                          child: Icon(
+                            Icons.notifications,
+                            size: 17,
+                            color: home1,
+                          ),
                         ),
                       ],
                     ),

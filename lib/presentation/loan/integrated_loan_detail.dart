@@ -15,6 +15,7 @@ import '../../domain/model/e_collect/transaction_report/transaction_ok_report.da
 import '../merchant/history/ecollect_transaction_detail.dart';
 import '../paymentlink_request_ui.dart';
 import '../qr_code/widgets/generate_qr_code_page.dart';
+import '../reminder_page/reminder_page.dart';
 //THE LOAN CUSTOMER DETAILS PAGE 2 OF 2....
 class IntegratedLoanDetailModel{
   final String loanDate;
@@ -533,9 +534,66 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                 ),
 
                 const SizedBox(height: 20),
-
+                _buildBottomReminder()
                 // LOCATION
              //   _buildLocationButton(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBottomReminder() {
+    return Container(
+      margin: EdgeInsets.fromLTRB(0, 0, 0, 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: home1.withValues(alpha: 0.6)),
+
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          width: double.infinity,
+          height: 54,
+          child: ElevatedButton(
+            onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>
+                  ReminderPage(reminderData:
+                  ReminderData(customerName: widget.integratedLoanDetailModel.name,
+                      customerId: widget.integratedLoanDetailModel.loanNumber,
+                      customerPendingAmount: widget.integratedLoanDetailModel.loanAmount, customerMobileNumber:""),
+
+                  )));
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: home1,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.notifications,
+                  size: 20,
+                  color: home1,
+                ),
+                const SizedBox(width: 9),
+                const Text(
+                  "Set Reminder",
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+
               ],
             ),
           ),
