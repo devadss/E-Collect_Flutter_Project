@@ -264,7 +264,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
             eCollectMerchantName: eCollectUserName,
             eCollectAgentNumber: eCollectMerchantNumber,
             eCollectAgentEmail: eCollectMerchantEmail,
-            eCollectExternalAgentId: eCollectAgentID,
+            eCollectExternalAgentId: eCollectAgentID, eCollectBranchName: eCollectBranchName,
           ),
         ),
 
@@ -287,7 +287,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
               eCollectAgentMerchantID: eCollectMerchantId,
               eCollectExternalAgentId: eCollectAgentID,
               eCollectAgentId: eCollectAgentID),
-            eCollectUrlList: eCollectUrlList,)
+            eCollectUrlList: eCollectUrlList, defaultBranchName: eCollectBranchName, defaultBranchID: eCollectBranchID,)
 
       ),);
     }
@@ -308,7 +308,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                   eCollectAgentEmail: eCollectMerchantEmail,
                   eCollectAgentBranchCode: eCollectBranchID,
                   eCollectAgentMerchantID: eCollectMerchantId,
-                  eCollectToken: eCollectUserToken,
+                  eCollectToken: eCollectUserToken, eCollectBranchName: eCollectBranchName,
                 ),
               ),
             )

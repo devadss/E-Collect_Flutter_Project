@@ -8,6 +8,7 @@ import '../../../core/colors.dart';
 import '../../../core/constants.dart';
 import '../../../data/customer_list_bloc/customer_list_bloc.dart';
 import 'package:flutter/material.dart';
+import '../../../data/e_collect_bloc/branch_bloc/branch_bloc.dart';
 import '../../../domain/model/agent_customer_details_model.dart';
 import '../../../domain/model/customer_list_model/customer_list_model.dart';
 
@@ -20,6 +21,7 @@ class RdDueDetailPage extends StatefulWidget {
   final String eCollectAgentID;
   final String eCollectUserToken;
   final String eCollectExternalAgentId;
+  final String eCollectBranchName;
   final List<String> eCollectUrlList;
 
   const RdDueDetailPage(
@@ -32,7 +34,7 @@ class RdDueDetailPage extends StatefulWidget {
       required this.eCollectMerchantName,
       required this.eCollectAgentNumber,
       required this.eCollectAgentEmail,
-      required this.eCollectExternalAgentId});
+      required this.eCollectExternalAgentId, required this.eCollectBranchName});
 
   @override
   State<RdDueDetailPage> createState() => _RdDueDetailPageState();
@@ -49,13 +51,24 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
   bool _isProgressShowing = false;
   final TextEditingController searchController = TextEditingController();
   RdCustomerListSuccessModel? originalData;
+  String? _branchListUrl;
+  String branchDefaultID ="";
+  String branchNameListData = "";
 
+  void branchListInitStateCall(){
+    _branchListUrl = widget.eCollectUrlList.where((url) =>
+        url.contains(ConditionVariables.BranchList.name))
+        .first;
+    branchDefaultID = widget.eCollectBranchID.toString();
+    branchNameListData= "$branchDefaultID ${widget.eCollectBranchName}";
+  }
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance
         .addPostFrameCallback((_) => loadSharedPrefs(context));
     searchController.addListener(_onSearchChanged);
+    branchListInitStateCall();
   }
 
   @override
@@ -624,6 +637,482 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
       ],
     );
   }
+
+  SizedBox branchSelectionUi(BuildContext context) {
+    return SizedBox(
+      child: InkWell(
+        onTap: () async {
+          final branchBloc = context.read<BranchBloc>();
+          branchBloc.add(BranchListEvent(_branchListUrl.toString()));
+          String? tempSelectedId = branchDefaultID;
+          String searchQuery = '';
+
+          const primaryColor = Color(0xFFE82071);
+          showModalBottomSheet<Map<String, String>>(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (sheetContext) {
+              return StatefulBuilder(
+                builder: (context, setModalState) {
+                  return BlocBuilder<BranchBloc, BranchState>(
+                    bloc: branchBloc,
+                    builder: (context, state) {
+                      if (state is BranchListSuccessState) {
+                        final allBranches = state
+                            .branchListOkModel
+                            .branchSuccessResponse
+                            .data;
+                        final filteredBranches = allBranches.where((branch) {
+                          final query = searchQuery.trim().toLowerCase();
+                          return branch.branchName
+                              .toString()
+                              .toLowerCase()
+                              .contains(query) ||
+                              (branch.branchCode ?? '')
+                                  .toLowerCase()
+                                  .contains(query);
+                        }).toList();
+
+                        return Container(
+                          height: MediaQuery.of(context).size.height * 0.75,
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(26),
+                            ),
+                          ),
+                          child: SafeArea(
+                            top: false,
+                            child: Column(
+                              children: [
+                                // Drag Handle
+                                const SizedBox(height: 12),
+                                Container(
+                                  height: 4,
+                                  width: 40,
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey.shade300,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+
+                                // Header
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    20, 22, 20, 16,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(11),
+                                        decoration: BoxDecoration(
+                                          color: primaryColor.withValues(alpha: 0.09),
+                                          borderRadius: BorderRadius.circular(13),
+                                        ),
+                                        child: const Icon(
+                                          Icons.account_balance_outlined,
+                                          color: primaryColor,
+                                          size: 23,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+
+                                      const Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "Select Branch",
+                                              style: TextStyle(
+                                                fontSize: 19,
+                                                fontWeight: FontWeight.w700,
+                                                color: Color(0xFF20212B),
+                                              ),
+                                            ),
+                                            SizedBox(height: 3),
+                                            Text(
+                                              "Choose the branch for collection",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: Color(0xFF8A8D98),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+
+                                      IconButton(
+                                        onPressed: () {
+                                          Navigator.pop(sheetContext);
+                                        },
+                                        icon: const Icon(
+                                          Icons.close_rounded,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                // Search Field
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                  ),
+                                  child: TextField(
+                                    onChanged: (value) {
+                                      setModalState(() {
+                                        searchQuery = value;
+                                      });
+                                    },
+                                    decoration: InputDecoration(
+                                      hintText: "Search branch...",
+                                      hintStyle: TextStyle(
+                                        color: Colors.grey.shade400,
+                                        fontSize: 14,
+                                      ),
+                                      prefixIcon: const Icon(
+                                        Icons.search_rounded,
+                                        color: primaryColor,
+                                      ),
+                                      filled: true,
+                                      fillColor: const Color(0xFFF6F7F9),
+                                      contentPadding:
+                                      const EdgeInsets.symmetric(vertical: 15),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(13),
+                                        borderSide: BorderSide.none,
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(13),
+                                        borderSide: BorderSide(
+                                          color: Colors.grey.shade100,
+                                        ),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(13),
+                                        borderSide: const BorderSide(
+                                          color: primaryColor,
+                                          width: 1.2,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 20),
+
+                                // Branch Count
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      const Text(
+                                        "AVAILABLE BRANCHES",
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 1,
+                                          color: Color(0xFF9295A0),
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      Text(
+                                        "${filteredBranches.length} branches",
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          color: Color(0xFF9295A0),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                const SizedBox(height: 10),
+
+                                // Branch List
+                                Expanded(
+                                  child: filteredBranches.isEmpty
+                                      ? const Center(
+                                    child: Text(
+                                      "No branches found",
+                                      style: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  )
+                                      : ListView.separated(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                      vertical: 5,
+                                    ),
+                                    itemCount: filteredBranches.length,
+                                    separatorBuilder: (_, __) =>
+                                    const SizedBox(height: 10),
+                                    itemBuilder: (context, index) {
+                                      final branch = filteredBranches[index];
+
+                                      final isSelected = branch.branchCode == tempSelectedId;
+
+                                      return InkWell(
+                                        borderRadius: BorderRadius.circular(14),
+                                        onTap: () {
+                                          setModalState(() {
+                                            tempSelectedId = branch.branchCode;
+                                          });
+                                          print("tempSelectedId $tempSelectedId");
+                                        },
+                                        child: AnimatedContainer(
+                                          duration: const Duration(
+                                            milliseconds: 200,
+                                          ),
+                                          padding: const EdgeInsets.all(14),
+                                          decoration: BoxDecoration(
+                                            color: isSelected
+                                                ? primaryColor.withValues(alpha: 0.055)
+                                                : Colors.white,
+                                            borderRadius:
+                                            BorderRadius.circular(14),
+                                            border: Border.all(
+                                              color: isSelected
+                                                  ? primaryColor
+                                                  : const Color(0xFFEEEEF1),
+                                              width: isSelected ? 1.3 : 1,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              // Branch Icon
+                                              Container(
+                                                  height: 44,
+                                                  width: 44,
+                                                  decoration: BoxDecoration(
+                                                    color: isSelected
+                                                        ? primaryColor
+                                                        .withValues(alpha: 0.12)
+                                                        : const Color(0xFFF3F4F7),
+                                                    borderRadius:
+                                                    BorderRadius.circular(12),
+                                                  ),
+                                                  child:
+                                                  Center(child: Text(state.branchListOkModel.branchSuccessResponse.data[index].branchCode,
+                                                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),))
+
+                                              ),
+
+                                              const SizedBox(width: 13),
+
+                                              // Branch Details
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      branch.branchName.toString(),
+                                                      style: const TextStyle(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                        FontWeight.w700,
+                                                        color: Color(0xFF252631),
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 5),
+                                                    Text(
+                                                      branch.branchAddress.trim().isEmpty ? 'No branch details found':
+                                                      branch.branchAddress,
+                                                      style: const TextStyle(
+                                                        fontSize: 12,
+                                                        color: Color(0xFF9295A0),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+
+                                              // Selection Indicator
+                                              Icon(
+                                                isSelected
+                                                    ? Icons.check_circle_rounded
+                                                    : Icons.radio_button_off,
+                                                color: isSelected
+                                                    ? primaryColor
+                                                    : Colors.grey.shade300,
+                                                size: 22,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+
+                                // Bottom Confirmation Button
+                                Container(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    20, 15, 20, 20,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    border: Border(
+                                      top: BorderSide(
+                                        color: Colors.grey.shade100,
+                                      ),
+                                    ),
+                                  ),
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    height: 52,
+                                    child: ElevatedButton(
+                                      onPressed: tempSelectedId == null
+                                          ? null
+                                          : () {
+                                        final selectedBranch = allBranches
+                                            .where(
+                                              (branch) =>
+                                          branch.branchCode ==
+                                              tempSelectedId,
+                                        )
+                                            .firstOrNull;
+
+                                        if (selectedBranch == null) {
+                                          return;
+                                        }
+
+
+                                        setState(() {
+                                          branchNameListData = "${selectedBranch.branchCode} ${selectedBranch.branchName}";
+                                          branchDefaultID = selectedBranch.branchCode;
+                                        });
+                                        context.read<CustomerListBloc>().add(RdCustomerListFetchEvent(
+                                            _rdListingUrl!, widget.eCollectAgentID, branchDefaultID));
+
+                                        Navigator.pop(
+                                          sheetContext,
+                                          {
+                                            'id': selectedBranch.branchCode ?? '',
+                                            'name':
+                                            selectedBranch.branchName ?? '',
+                                          },
+                                        );
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: primaryColor,
+                                        disabledBackgroundColor:
+                                        Colors.grey.shade300,
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(13),
+                                        ),
+                                      ),
+                                      child: const Text(
+                                        "Confirm Branch",
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w700,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+
+                      return const SizedBox();
+                    },
+                  );
+                },
+              );
+            },
+          );
+
+        },
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: Colors.grey.shade200,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 8,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(11),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEAF2FF),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.location_on_outlined,
+                  color: Color(0xFF3979D8),
+                  size: 23,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "COLLECTING FROM",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      branchNameListData,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF202124),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      "Currently selected branch",
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: Colors.grey.shade600,
+                size: 26,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -634,6 +1123,7 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
             if (state is RdCustomerListSuccessState) {
               return Column(
                 children: [
+                  branchSelectionUi(context),
                   _buildSearchField(),
                   _buildCustomerList(state
                       .rdCustomerListSuccessModel.rdCustomerListModel.data),

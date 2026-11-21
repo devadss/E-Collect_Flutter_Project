@@ -153,6 +153,7 @@ void showInSnackBar(String value, BuildContext context) {
   ScaffoldMessenger.of(context).showSnackBar(snackBar);
 }
 
+
  void showProgressDialog(
      BuildContext context, {
        String title = "Please wait...",

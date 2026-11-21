@@ -14,6 +14,7 @@ enum ConditionVariables{
   getRDCustomerunderAgentList,
   getLoanCustUnderAgent,
   getLoanAccountHolder,
+  BranchList
 }
 
 class SharedPrefKeys {

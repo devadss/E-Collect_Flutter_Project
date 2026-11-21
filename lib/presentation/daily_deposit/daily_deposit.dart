@@ -21,11 +21,13 @@ import '../qr_code/widgets/generate_qr_code_page.dart';
 
 class DailyDeposit extends StatefulWidget {
   final List<String> eCollectUrlList;
+  final String defaultBranchName;
+  final String defaultBranchID;
   final EcollectMerchantModel eCollectMerchantModel;
   const DailyDeposit(
       {super.key,
       required this.eCollectMerchantModel,
-      required this.eCollectUrlList});
+      required this.eCollectUrlList, required this.defaultBranchName, required this.defaultBranchID});
 
   @override
   State<DailyDeposit> createState() => _DailyDepositState();
@@ -33,12 +35,9 @@ class DailyDeposit extends StatefulWidget {
 
 class _DailyDepositState extends State<DailyDeposit> {
   bool _isProgressShowing = false;
-  String branchDefaultID ="";
-  String branchNameListData = "";
   final TextEditingController searchController = TextEditingController();
   final Map<String, TextEditingController> _amountControllers = {};
   final Map<String, String> _selectedPaymentMethods = {};
-
   String? paymentOrderID;
   String? accountNumber;
   String? custName;
@@ -47,8 +46,9 @@ class _DailyDepositState extends State<DailyDeposit> {
   String? _ddListingUrl;
   String selectedMethod = "";
   final String paymentCollectionType = "SB";
-
-
+  String? _branchListUrl;
+  String branchDefaultID ="";
+  String branchNameListData = "";
 
 void dailyDepositApiCall(String? branchID){
   context.read<DailyDepositBloc>().add(DailyEventDeposit(
@@ -61,30 +61,27 @@ void dailyDepositApiCall(String? branchID){
           customerName: ''),
       baseUrlValue: _ddListingUrl.toString()));
 }
- void branchListInitStateCall(){
-   context.read<BranchBloc>().add(BranchListEvent());
-   branchDefaultID = widget.eCollectMerchantModel.eCollectAgentBranchCode.toString();
-   final data = context.read<BranchBloc>().state;
-   if(data is BranchListSuccessState){
-     for(var x in data.branchListOkModel.branchSuccessResponse.data){
-       if(x.branchCode ==  branchDefaultID){
-         branchNameListData= "${x.branchCode} ${x.branchName}";
-       }
-     }
 
-   }
+ void branchListInitStateCall(){
+   _branchListUrl = widget.eCollectUrlList.where((url) =>
+       url.contains(ConditionVariables.BranchList.name))
+       .first;
+   branchDefaultID = widget.eCollectMerchantModel.eCollectAgentBranchCode.toString();
+   branchNameListData= "$branchDefaultID ${widget.defaultBranchName}";
  }
 
   @override
   void initState() {
-    branchListInitStateCall();
 
-    _ddListingUrl = widget.eCollectUrlList
-        .where((url) =>
+    _ddListingUrl = widget.eCollectUrlList.where((url) =>
             url.contains(ConditionVariables.getSBCustomerunderAgentList.name))
         .first;
+
+
+
     dailyDepositApiCall(widget.eCollectMerchantModel.eCollectAgentBranchCode.toString());
     searchController.addListener(_onSearchChanged);
+    branchListInitStateCall();
     super.initState();
   }
 
@@ -113,10 +110,6 @@ void dailyDepositApiCall(String? branchID){
     super.dispose();
   }
 
-
-
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -124,10 +117,33 @@ void dailyDepositApiCall(String? branchID){
       appBar: buildAppBar(),
       body: Column(
         children: [
-          InkWell(
+          branchSelectionUi(context),
+          _buildSearchField(),
+
+
+          buildBlocConsumer(),
+          MultiBlocListener(
+            listeners: [
+              BlocListener<PaymentBloc, PaymentState>(
+                listener: _handlePaymentState,
+              ),
+              BlocListener<PaymentTransactionBloc, TransactionState>(
+                listener: _handleTransactionState,
+              ),
+            ],
+            child: SizedBox(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  SizedBox branchSelectionUi(BuildContext context) {
+    return SizedBox(
+          child: InkWell(
             onTap: () async {
               final branchBloc = context.read<BranchBloc>();
-              branchBloc.add(BranchListEvent());
+              branchBloc.add(BranchListEvent(_branchListUrl.toString()));
               String? tempSelectedId = branchDefaultID;
               String searchQuery = '';
 
@@ -508,7 +524,6 @@ void dailyDepositApiCall(String? branchID){
                             );
                           }
 
-                          print("BranchListSuccessState failure");
                           return const SizedBox();
                         },
                       );
@@ -593,24 +608,7 @@ void dailyDepositApiCall(String? branchID){
               ),
             ),
           ),
-
-
-          _buildSearchField(),
-          buildBlocConsumer(),
-          MultiBlocListener(
-            listeners: [
-              BlocListener<PaymentBloc, PaymentState>(
-                listener: _handlePaymentState,
-              ),
-              BlocListener<PaymentTransactionBloc, TransactionState>(
-                listener: _handleTransactionState,
-              ),
-            ],
-            child: SizedBox(),
-          ),
-        ],
-      ),
-    );
+        );
   }
 
   void _handlePaymentState(
@@ -1598,7 +1596,8 @@ void dailyDepositApiCall(String? branchID){
     required Data customer,
     required String amount,
     required String method,
-  }) {
+  })
+  {
     switch (method) {
       case "QR":
         selectedMethod = "QR";
@@ -1634,7 +1633,8 @@ void dailyDepositApiCall(String? branchID){
     required String accountNumber,
     required String title,
     required IconData icon,
-  }) {
+  })
+  {
     final isSelected = _selectedPaymentMethods[accountNumber] == title;
     return Expanded(
       child: InkWell(
