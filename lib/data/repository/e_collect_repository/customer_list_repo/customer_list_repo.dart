@@ -28,7 +28,7 @@ class CustomerListRepo {
         }),
         headers: {"Content-Type": "application/json"});
     if (printStatementStatus) {
-      print(uri);
+     print(uri);
       print({
         "agent_id": agentId,
         "branch_id": branchId,

@@ -18,7 +18,7 @@ class NotificationService {
 
   static Future<void> initialize(VoidCallback onSuccessfulPayment) async {
     if(printStatementStatus){
-      print("Notification service initialized.");
+     // print("Notification service initialized.");
     }
 
     // Initialize Flutter Local Notifications
@@ -53,7 +53,7 @@ class NotificationService {
           message.notification!.body,
         );
         if(printStatementStatus){
-          print("NotificationService ${message.notification!.body}");
+         // print("NotificationService ${message.notification!.body}");
         }
 
         // Check for successful payment message
@@ -105,7 +105,7 @@ class NotificationService {
 
   static Future<void> handleNewToken() async {
     String? token = await _firebaseMessaging.getToken();
-    debugPrint("FCM Token: $token");
+ //   debugPrint("FCM Token: $token");
     // Send this token to your backend for user identification
   }
 

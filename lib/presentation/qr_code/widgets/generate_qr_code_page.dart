@@ -231,7 +231,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
   // ===========================================================================
 
   void _initializeFirebaseMessaging() {
-    debugPrint('_initializeFirebaseMessaging');
+   // debugPrint('_initializeFirebaseMessaging');
 
     _firebaseMessageSubscription?.cancel();
 
@@ -270,7 +270,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
 
 
   Future<void> _testVoice() async {
-    debugPrint('🔊 _testVoice called');
+   // debugPrint('🔊 _testVoice called');
 
     final sentence = 'Payment has been completed successfully.';
 
@@ -350,7 +350,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
                                   listener: (BuildContext context, TransactionState state) {
                                     if (state is TransactionReportSuccessState) {
                                       final rawData = state.transactionSuccessModel.transactionOkReport.data;
-                                      print("ORDER ID = ${widget.orderID}");
+                                      //print("ORDER ID = ${widget.orderID}");
                                       for (var orderid in rawData) {
                                         if (orderid.paymentGatewayTransactionId
                                             .contains(widget.orderID) ||
@@ -972,7 +972,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
         ),
       );
     } catch (e) {
-      debugPrint('Share QR error: $e');
+     // debugPrint('Share QR error: $e');
 
       if (!mounted) return;
 
@@ -1523,7 +1523,7 @@ class _NewQrCodePageState extends State<NewQrCodePage>
   }
 
   void getHistoryData(String? message) {
-    debugPrint('Printing: ${message ?? ''}');
+   // debugPrint('Printing: ${message ?? ''}');
     if (!mounted) return;
     context
         .read<PaymentTransactionBloc>()

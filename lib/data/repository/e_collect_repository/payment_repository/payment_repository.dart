@@ -30,10 +30,10 @@ class PaymentRepository {
         "Content-Type":"application/json"
       }
     );
-    print("eCollectToken $eCollectToken");
-    print("PAYMENT body: ${jsonEncode(qrPaymentRequestModel)}");
-    print("PAYMENT RES: ${data.body}");
-    print("PAYMENT QR CALL");
+    // print("eCollectToken $eCollectToken");
+    // print("PAYMENT body: ${jsonEncode(qrPaymentRequestModel)}");
+    // print("PAYMENT RES: ${data.body}");
+    // print("PAYMENT QR CALL");
     if(data.statusCode == 200){
       return QrPaymentSuccess(PaymentResponseSuccess.fromJson(jsonDecode(data.body)));
     }else{

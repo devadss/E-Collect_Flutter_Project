@@ -1390,15 +1390,15 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
     final LocationDetails? details = await LocationFinder.init();
 
     if (details != null) {
-      print('Location: ${details.toString()}');
+   //   print('Location: ${details.toString()}');
       setState(() {
         agentLocation = details.address.toString();
       });
 
       // Use the fields available on LocationDetails
-      print(details);
+    //  print(details);
     } else {
-      print('Could not fetch location or permission denied.');
+    //  print('Could not fetch location or permission denied.');
     }
   }
 
@@ -2396,9 +2396,9 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
 
 
   void getHistoryData(String? message) {
-    debugPrint(
-      "Printing: ${message ?? ''}",
-    );
+    // debugPrint(
+    //   "Printing: ${message ?? ''}",
+    // );
 
     context.read<PaymentTransactionBloc>().add(
       GetTransactionByMerchant(

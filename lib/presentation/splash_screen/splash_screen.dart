@@ -61,7 +61,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await messaging.requestPermission();
 
     var fcmToken = await messaging.getToken();
-    print("FCM Token: $fcmToken");
+  //  print("FCM Token: $fcmToken");
   }
 
   Future<void> getSharedData() async {
@@ -233,7 +233,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: BlocListener<AuthenticationBloc, AuthenticationState>(
               listener: (BuildContext context, AuthenticationState state) {
                 if (state is TokenVerificationSuccessState) {
-                  print("TOKEN SUCCESS");
+                //  print("TOKEN SUCCESS");
 
                   var data = state.tokenVerificationSuccessModel
                       .tokenValidationSuccessResponse;
@@ -281,7 +281,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   );
                 }
                 else if (state is TokenVerificationFailureState) {
-                  print("TOKEN FAIL");
+               //   print("TOKEN FAIL");
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(

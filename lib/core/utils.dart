@@ -134,7 +134,7 @@ class NavItem{
        // await InAppUpdate.startFlexibleUpdate();
      }
    } catch (e) {
-     print('Update check failed: $e');
+   //  print('Update check failed: $e');
    }
  }
  Column noCustomerListUi() {

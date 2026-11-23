@@ -774,9 +774,9 @@ Divider(color: grey.shade300,),
   }
 
   void getHistoryData(String? message) {
-    debugPrint(
-      "Printing: ${message ?? ''}",
-    );
+    // debugPrint(
+    //   "Printing: ${message ?? ''}",
+    // );
 
     context.read<PaymentTransactionBloc>().add(
           GetTransactionByMerchant(
@@ -1173,8 +1173,8 @@ Divider(color: grey.shade300,),
   })
   {
     final merchant = widget.ecollectMerchantModelData;
-    print(
-        "merchant.eCollectAgentBranchCod = ${merchant.eCollectAgentBranchCode}");
+    // print(
+    //     "merchant.eCollectAgentBranchCod = ${merchant.eCollectAgentBranchCode}");
     final loan = widget.loanData;
 
     return QrPaymentRequestModel(

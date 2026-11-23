@@ -25,10 +25,10 @@ class TransactionReportRepository {
       "Content-Type": "application/json"
     });
 
-    print("$baseUrl$transactionReportEndpoint$merchantID");
-    print("Bearer $eCollectToken");
-    print("TransactionReport status code ${request.statusCode}");
-    print("TransactionReport ${request.body}");
+    // print("$baseUrl$transactionReportEndpoint$merchantID");
+    // print("Bearer $eCollectToken");
+    // print("TransactionReport status code ${request.statusCode}");
+    // print("TransactionReport ${request.body}");
     if (request.statusCode == 200) {
       return TransactionSuccessModel(
           TransactionOkReport.fromJson(jsonDecode(request.body)));

@@ -95,7 +95,7 @@ class AuthenticationRepository {
             {"userId": id, "mobileNumber": mobileNumber, "otp": otp}),
         headers: contentType);
     print("mobOtpVerificationRepository ${request.body}");
-    print(uri);
+    //print(uri);
     return request.statusCode != 200
         ? OtpVerificationFailureModel(
             OtpVerificationErrorResponse.fromJson(jsonDecode(request.body)))
@@ -117,7 +117,7 @@ class AuthenticationRepository {
     final request = await http.post(uri,
         body: jsonEncode(merchantRegistrationRequestModel),
         headers: {"Content-Type": "application/json"});
-    print(request.body);
+     print(request.body);
     if (request.statusCode == 200) {
       return OnboardOkModel(
           MerchantRegistrationSuccess.fromJson(jsonDecode(request.body)));
@@ -142,7 +142,7 @@ class AuthenticationRepository {
     final Uri uri = Uri.parse("$baseUrl$_basicRegistrationEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode(basicUserRegisterModel), headers: contentType);
-    print(request.body);
+   print(request.body);
     return request.statusCode == 200
         ? BasicRegistrationSuccessModel(
             BasicRegistrationSuccessResponse.fromJson(jsonDecode(request.body)))
@@ -158,12 +158,12 @@ class AuthenticationRepository {
     }else{
       baseUrl = liveUrl;
     }
-    print("TOKEN-VERIFICATION requested url = $baseUrl");
+  print("TOKEN-VERIFICATION requested url = $baseUrl");
     final Uri uri = Uri.parse("$baseUrl$_tokenValidationEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({"token": tokenValue}), headers: contentType);
     print("TOKEN RESPONSE = ${request.body}");
-    print("TOKEN STATUS = ${request.statusCode}");
+ print("TOKEN STATUS = ${request.statusCode}");
     var data = request.body.toString();
 
       if(request.statusCode == 200 && data.contains("true")){
@@ -190,8 +190,8 @@ class AuthenticationRepository {
     final Uri uri = Uri.parse("$baseUrl$_tokenRegenerationEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({"token": tokenValue, "refreshToken":refToken}), headers: contentType);
-    print("TOKEN-REGENERATION response = ${request.body}");
-    print("TOKEN-REGENERATION response = ${{"token": tokenValue, "refreshToken":refToken}}");
+ print("TOKEN-REGENERATION response = ${request.body}");
+  print("TOKEN-REGENERATION response = ${{"token": tokenValue, "refreshToken":refToken}}");
     return request.statusCode == 200
         ? TokenRegenerationSuccessModel(
         ECollectTokenGenSuccess.fromJson(jsonDecode(request.body)))
@@ -218,7 +218,7 @@ class AuthenticationRepository {
     }else{
       baseUrl = liveUrl;
     }
-    print("FCM_UNREGISTER requested url = $baseUrl");
+   print("FCM_UNREGISTER requested url = $baseUrl");
     final Uri uri = Uri.parse("$baseUrl$_fcmUnregisterEndPoint");
     final http.Response request = await http.post(uri,
         body: jsonEncode({
@@ -231,7 +231,7 @@ class AuthenticationRepository {
         headers: {
           'Authorization': "Bearer $eCollectToken",
       "Content-Type": "application/json", });
-    print("FcmUnregisterEvent : ${request.body}");
+   print("FcmUnregisterEvent : ${request.body}");
 
     return request.statusCode == 200
         ? FcmUnregisterSuccess(

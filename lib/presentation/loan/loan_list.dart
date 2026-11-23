@@ -306,7 +306,7 @@ class _LoanListState extends State<LoanList> {
                                           setModalState(() {
                                             tempSelectedId = branch.branchCode;
                                           });
-                                          print("tempSelectedId $tempSelectedId");
+                                        //  print("tempSelectedId $tempSelectedId");
                                         },
                                         child: AnimatedContainer(
                                           duration: const Duration(
@@ -1464,7 +1464,7 @@ class _LoanListState extends State<LoanList> {
                       Navigator.pop(context);
                       iscustListDialog = false;
                     }
-                    print("LoanCustomerListFailState");
+                   // print("LoanCustomerListFailState");
                   }
 
 

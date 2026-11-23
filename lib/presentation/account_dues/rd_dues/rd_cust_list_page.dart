@@ -859,7 +859,7 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
                                           setModalState(() {
                                             tempSelectedId = branch.branchCode;
                                           });
-                                          print("tempSelectedId $tempSelectedId");
+                                         // print("tempSelectedId $tempSelectedId");
                                         },
                                         child: AnimatedContainer(
                                           duration: const Duration(

@@ -45,7 +45,7 @@ class _GooglePinCodePageState extends State<GooglePinCodePage> {
 
 
     if(fcmToken.isEmpty){
-      print("Saving fcm");
+     // print("Saving fcm");
       if(!mounted) return;
       await saveFcmToken(custID, context, "GPIN", fcmToken, token,contactNum, "");
 
@@ -63,7 +63,7 @@ class _GooglePinCodePageState extends State<GooglePinCodePage> {
 
       if (!canCheckBiometrics && !isDeviceSupported) {
         if (printStatementStatus) {
-          debugPrint('No biometric or device auth support');
+         // debugPrint('No biometric or device auth support');
         }
 
         return;
@@ -80,7 +80,7 @@ class _GooglePinCodePageState extends State<GooglePinCodePage> {
       // ❌ STOP immediately if widget disposed or auth failed
       if (!mounted || result != true) {
         if (printStatementStatus) {
-          debugPrint('Authentication canceled or failed');
+         // debugPrint('Authentication canceled or failed');
         }
 
         return;
@@ -94,8 +94,8 @@ class _GooglePinCodePageState extends State<GooglePinCodePage> {
       // ❌ NEVER allow navigation on exception
       authenticated = false;
       if (printStatementStatus) {
-        debugPrint(
-            'PlatformException during biometric auth: ${e.code} - ${e.message}');
+        // debugPrint(
+        //     'PlatformException during biometric auth: ${e.code} - ${e.message}');
       }
     } catch (e) {
       authenticated = false;
@@ -108,17 +108,17 @@ class _GooglePinCodePageState extends State<GooglePinCodePage> {
   Future<void> validateMpinFingerAuth() async {
     if (!mounted) return; // ✅ very important before using context
     if (fcmToken.isNotEmpty && authenticated == true) {
-      print("State one");
+    //  print("State one");
       Navigator.push(context,
           MaterialPageRoute(builder: (BuildContext context) =>
 
               BottomNavBar()));
               //BottomNavBarDummy()));
     } else if (fcmToken.isEmpty && authenticated == true) {
-      print("State two");
+     // print("State two");
       //  await saveFcmToken(custID, context, "GPIN", fcmToken, subAgentContactNum, mpin);
     } else {
-      print("State three");
+    //  print("State three");
       if (!mounted) return; // ✅ re-check before using context again
     }
   }
