@@ -12,32 +12,50 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
       : super(PaymentTransactionInitialState()) {
     on<GetTransactionByMerchant>((event, emit) async {
       emit(TransactionReportLoaderState());
-      final data = await reportRepository.getTransactionReportByMerchantId(event.merchantID, event.eCollectToken);
+      final data = await reportRepository.getTransactionReportByMerchantId(event.merchantID,
+          event.eCollectToken);
       if (data is TransactionSuccessModel) {
+
         var newTotal = 0.0;
         var totalSuccessTransactionCount = 0;
-        var totalPendingTransactionCount = 0;
-        var totalFailedTransactionCount = 0;
+        var totalPendingTransactionCount = 0;// Imagine as RD
+        var totalFailedTransactionCount = 0;// Imagine as LOAN
+        var totalSBTransactionCount = 0;// Imagine as LOAN
         for (var total in data.transactionOkReport.data) {
           newTotal += total.amount;
-          if(total.status.toLowerCase().startsWith("pending")){
+          // if(total.status.toLowerCase().startsWith("pending")){
+          //   totalPendingTransactionCount++;
+          // }
+
+          if(total.collectionType.toLowerCase().trim().contains("loan")){
+
+            totalFailedTransactionCount++;
+          }
+          if(total.collectionType.toLowerCase().contains("rd")){
             totalPendingTransactionCount++;
+          }
+          if(total.collectionType.toLowerCase().contains("sb")){
+            totalSBTransactionCount++;
           }
           if(total.status.toLowerCase().startsWith("success")){
             totalSuccessTransactionCount++;
           }
-          if(total.status.toLowerCase().startsWith("failed")){
-            totalFailedTransactionCount++;
-          }
+          // if(total.status.toLowerCase().startsWith("failed")){
+          //   totalFailedTransactionCount++;
+          // }
+
         }
 
         if (data.transactionOkReport.data.isNotEmpty) {
-          emit(TransactionReportSuccessState(data, newTotal, totalSuccessTransactionCount, totalFailedTransactionCount,totalPendingTransactionCount));
+          emit(TransactionReportSuccessState(data,
+              newTotal, totalSuccessTransactionCount,
+              totalFailedTransactionCount,totalPendingTransactionCount, totalSBTransactionCount));
         } else {
 
         }
       }
       else if (data is TransactionFailModel) {
+
         emit(TransactionReportFailureState(data));
       }
     });
@@ -47,7 +65,7 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
         (event.merchantID, event.fromDate, event.toDate, event.status, event.eCollectToken);
       if (data is TransactionSuccessModel) {
         emit(TransactionReportSuccessState(data,
-              0, 0, 0,0));
+              0, 0, 0,0, 0));
       }
       else if (data is TransactionFailModel) {
         emit(TransactionReportFailureState(data));

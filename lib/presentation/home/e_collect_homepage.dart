@@ -506,14 +506,16 @@ class ECollectHomepageState extends State<ECollectHomepage> {
     );
   }
 
-
   Widget _buildCollectionCard() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: BlocBuilder<PaymentTransactionBloc, TransactionState>(
         builder: (context, state) {
           String amount = "₹0.00";
           String transactionCount = "0";
+          String rdTypeCount = "0";
+          String loanTypeCount = "0";
+          String sbTypeCount = "0";
 
           if (state is TransactionReportSuccessState) {
             amount = NumberFormat.currency(
@@ -526,8 +528,12 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                 .transactionSuccessModel
                 .transactionOkReport
                 .pagination
-                .pageSize
+                .totalCount
                 .toString();
+
+            rdTypeCount = state.pendingCount.toString();
+            loanTypeCount = state.failCount.toString();
+            sbTypeCount = state.sbCount.toString();
           }
 
           return Container(
@@ -542,122 +548,102 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                   Color(0xFF102A4A),
                 ],
               ),
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: Colors.white.withValues(alpha: 0.07),
-                width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.16),
-                  blurRadius: 30,
-                  offset: const Offset(0, 14),
+                  color: Colors.black.withValues(alpha: 0.14),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
                 ),
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(18),
               child: Stack(
                 children: [
-                  // ----------------------------------------------------------
-                  // BACKGROUND DECORATION
-                  // ----------------------------------------------------------
-
+                  // Background decoration
                   Positioned(
-                    top: -70,
-                    right: -60,
+                    top: -65,
+                    right: -50,
                     child: Container(
-                      width: 190,
-                      height: 190,
+                      width: 150,
+                      height: 150,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: const Color(0xFF2563EB)
-                            .withValues(alpha: 0.08),
+                            .withValues(alpha: 0.07),
                       ),
                     ),
                   ),
 
                   Positioned(
-                    bottom: -90,
-                    left: -70,
+                    bottom: -75,
+                    left: -55,
                     child: Container(
-                      width: 180,
-                      height: 180,
+                      width: 150,
+                      height: 150,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: const Color(0xFF06B6D4)
-                            .withValues(alpha: 0.05),
+                            .withValues(alpha: 0.04),
                       ),
                     ),
                   ),
 
-                  // ----------------------------------------------------------
-                  // MAIN CONTENT
-                  // ----------------------------------------------------------
-
+                  // Main content
                   Padding(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(15),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // ----------------------------------------------------
-                        // HEADER
-                        // ----------------------------------------------------
 
+                        // HEADER
                         Row(
                           children: [
-                            // Wallet icon
                             Container(
-                              width: 42,
-                              height: 42,
+                              width: 36,
+                              height: 36,
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
                                   colors: [
                                     Color(0xFF2563EB),
                                     Color(0xFF1D4ED8),
                                   ],
                                 ),
-                                borderRadius: BorderRadius.circular(13),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: const Color(0xFF2563EB)
-                                        .withValues(alpha: 0.25),
-                                    blurRadius: 12,
-                                    offset: const Offset(0, 5),
-                                  ),
-                                ],
+                                borderRadius:
+                                BorderRadius.circular(11),
                               ),
                               child: const Icon(
                                 Icons.account_balance_wallet_rounded,
                                 color: Colors.white,
-                                size: 20,
+                                size: 18,
                               ),
                             ),
 
-                            const SizedBox(width: 12),
+                            const SizedBox(width: 10),
 
-                            // Title
                             const Expanded(
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     "Collections",
                                     style: TextStyle(
                                       color: Colors.white,
-                                      fontSize: 15,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w700,
-                                      letterSpacing: -0.2,
                                     ),
                                   ),
-                                  SizedBox(height: 3),
+                                  SizedBox(height: 2),
                                   Text(
-                                    "Today's collection overview",
+                                    "Monthly Collection Summary",
                                     style: TextStyle(
                                       color: Color(0xFF8291A8),
-                                      fontSize: 10,
+                                      fontSize: 9,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -668,37 +654,35 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                             // LIVE indicator
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 9,
-                                vertical: 6,
+                                horizontal: 8,
+                                vertical: 5,
                               ),
                               decoration: BoxDecoration(
                                 color: const Color(0xFF22C55E)
                                     .withValues(alpha: 0.09),
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius:
+                                BorderRadius.circular(20),
                                 border: Border.all(
                                   color: const Color(0xFF22C55E)
                                       .withValues(alpha: 0.16),
                                 ),
                               ),
-                              child: Row(
+                              child: const Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Container(
-                                    width: 6,
-                                    height: 6,
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFF4ADE80),
-                                      shape: BoxShape.circle,
-                                    ),
+                                  Icon(
+                                    Icons.circle,
+                                    color: Color(0xFF4ADE80),
+                                    size: 6,
                                   ),
-                                  const SizedBox(width: 5),
-                                  const Text(
+                                  SizedBox(width: 5),
+                                  Text(
                                     "LIVE",
                                     style: TextStyle(
                                       color: Color(0xFF86EFAC),
-                                      fontSize: 9,
+                                      fontSize: 8,
                                       fontWeight: FontWeight.w800,
-                                      letterSpacing: 0.7,
+                                      letterSpacing: 0.6,
                                     ),
                                   ),
                                 ],
@@ -707,28 +691,22 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                           ],
                         ),
 
-                        const SizedBox(height: 27),
+                        const SizedBox(height: 18),
 
-                        // ----------------------------------------------------
                         // AMOUNT LABEL
-                        // ----------------------------------------------------
-
                         const Text(
-                          "COLLECTED TODAY",
+                          "COLLECTED IN PREVIOUS MONTH",
                           style: TextStyle(
-                            color: Color(0xFF71839D),
+                            color: Color(0xFF8291A8),
                             fontSize: 9,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.2,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.8,
                           ),
                         ),
 
-                        const SizedBox(height: 7),
+                        const SizedBox(height: 5),
 
-                        // ----------------------------------------------------
-                        // MAIN AMOUNT
-                        // ----------------------------------------------------
-
+                        // TOTAL AMOUNT
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
@@ -737,19 +715,16 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                             maxLines: 1,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 34,
+                              fontSize: 29,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: -1.3,
+                              letterSpacing: -1,
                             ),
                           ),
                         ),
 
-                        const SizedBox(height: 9),
+                        const SizedBox(height: 7),
 
-                        // ----------------------------------------------------
                         // STATUS
-                        // ----------------------------------------------------
-
                         Row(
                           children: [
                             Container(
@@ -760,7 +735,8 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                               decoration: BoxDecoration(
                                 color: const Color(0xFF22C55E)
                                     .withValues(alpha: 0.10),
-                                borderRadius: BorderRadius.circular(7),
+                                borderRadius:
+                                BorderRadius.circular(6),
                               ),
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -768,7 +744,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                                   Icon(
                                     Icons.trending_up_rounded,
                                     color: Color(0xFF4ADE80),
-                                    size: 13,
+                                    size: 12,
                                   ),
                                   SizedBox(width: 3),
                                   Text(
@@ -783,83 +759,57 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                               ),
                             ),
 
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 7),
 
                             const Text(
                               "Collection is active",
                               style: TextStyle(
                                 color: Color(0xFF6E7F98),
-                                fontSize: 10,
+                                fontSize: 9,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                           ],
                         ),
 
-                        const SizedBox(height: 23),
+                        const SizedBox(height: 15),
 
-                        // ----------------------------------------------------
                         // DIVIDER
-                        // ----------------------------------------------------
-
                         Container(
                           height: 1,
-                          color: Colors.white.withValues(alpha: 0.07),
+                          color: Colors.white.withValues(alpha: 0.08),
                         ),
 
-                        const SizedBox(height: 17),
+                        const SizedBox(height: 13),
 
-                        // ----------------------------------------------------
                         // BOTTOM STATISTICS
-                        // ----------------------------------------------------
-
                         Row(
                           children: [
-                            // Transactions
+                            // Transaction count
                             Expanded(
-                              child: Row(
+                              flex: 2,
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    width: 38,
-                                    height: 38,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white
-                                          .withValues(alpha: 0.055),
-                                      borderRadius:
-                                      BorderRadius.circular(11),
-                                    ),
-                                    child: const Icon(
-                                      Icons.receipt_long_rounded,
-                                      color: Color(0xFF9FB0C7),
-                                      size: 18,
+                                  const Text(
+                                    "TRANSACTIONS",
+                                    style: TextStyle(
+                                      color: Color(0xFF8291A8),
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.5,
                                     ),
                                   ),
 
-                                  const SizedBox(width: 10),
+                                  const SizedBox(height: 5),
 
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                      CrossAxisAlignment.start,
-                                      children: [
-                                        const Text(
-                                          "Transactions",
-                                          style: TextStyle(
-                                            color: Color(0xFF8B9AB0),
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 3),
-                                        Text(
-                                          transactionCount,
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        ),
-                                      ],
+                                  Text(
+                                    transactionCount,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 19,
+                                      fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                 ],
@@ -869,112 +819,55 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                             // Vertical divider
                             Container(
                               width: 1,
-                              height: 38,
-                              color: Colors.white.withValues(alpha: 0.07),
+                              height: 35,
+                              color: Colors.white.withValues(alpha: 0.09),
                             ),
 
-                            const SizedBox(width: 16),
+                            const SizedBox(width: 14),
 
-                            // Successful
+                            // Collection types
                             Expanded(
-                              child: Row(
+                              flex: 3,
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    width: 38,
-                                    height: 38,
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFF22C55E)
-                                          .withValues(alpha: 0.08),
-                                      borderRadius:
-                                      BorderRadius.circular(11),
-                                    ),
-                                    child: const Icon(
-                                      Icons.check_circle_outline_rounded,
-                                      color: Color(0xFF5EE18A),
-                                      size: 18,
+                                  const Text(
+                                    "COLLECTION TYPES",
+                                    style: TextStyle(
+                                      color: Color(0xFF8291A8),
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.5,
                                     ),
                                   ),
 
-                                  const SizedBox(width: 10),
+                                  const SizedBox(height: 7),
 
-                                  const Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                      CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Status",
-                                          style: TextStyle(
-                                            color: Color(0xFF8B9AB0),
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        SizedBox(height: 3),
-                                        Text(
-                                          "Successful",
-                                          style: TextStyle(
-                                            color: Color(0xFF86EFAC),
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                  Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _buildCompactCount(
+                                        "RD",
+                                        rdTypeCount,
+                                      ),
+
+                                      _buildCompactCount(
+                                        "LOAN",
+                                        loanTypeCount,
+                                      ),
+
+                                      _buildCompactCount(
+                                        "SB",
+                                        sbTypeCount,
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
                             ),
                           ],
-                        ),
-
-                        const SizedBox(height: 18),
-
-                        // ----------------------------------------------------
-                        // BOTTOM INFO STRIP
-                        // ----------------------------------------------------
-
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.035),
-                            borderRadius: BorderRadius.circular(11),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.045),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.lock_outline_rounded,
-                                color: Color(0xFF657790),
-                                size: 13,
-                              ),
-
-                              const SizedBox(width: 7),
-
-                              const Expanded(
-                                child: Text(
-                                  "Secure payment collection",
-                                  style: TextStyle(
-                                    color: Color(0xFF7889A1),
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-
-                              const Icon(
-                                Icons.arrow_forward_ios_rounded,
-                                color: Color(0xFF60718A),
-                                size: 11,
-                              ),
-                            ],
-                          ),
                         ),
                       ],
                     ),
@@ -988,6 +881,590 @@ class ECollectHomepageState extends State<ECollectHomepage> {
     );
   }
 
+// COMPACT COLLECTION COUNT
+  Widget _buildCompactCount(String title, String count) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            color: Color(0xFF86EFAC),
+            fontSize: 9,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.3,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          count,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+
+
+  // Widget _buildCollectionCard() {
+  //   return Padding(
+  //     padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+  //     child: BlocBuilder<PaymentTransactionBloc, TransactionState>(
+  //       builder: (context, state) {
+  //         String amount = "₹0.00";
+  //         String transactionCount = "0";
+  //         String rdTypeCount = "0";
+  //         String loanTypeCount = "0";
+  //         String sbTypeCount = "0";
+  //
+  //         if (state is TransactionReportSuccessState) {
+  //           amount = NumberFormat.currency(
+  //             locale: 'en_IN',
+  //             symbol: '₹',
+  //             decimalDigits: 2,
+  //           ).format(state.finalTotal);
+  //
+  //           transactionCount = state
+  //               .transactionSuccessModel
+  //               .transactionOkReport
+  //               .pagination
+  //               .totalCount
+  //               .toString();
+  //
+  //           rdTypeCount = state.pendingCount.toString();
+  //           loanTypeCount = state.failCount.toString();
+  //           sbTypeCount = state.sbCount.toString();
+  //         }
+  //
+  //         return Container(
+  //           width: double.infinity,
+  //           decoration: BoxDecoration(
+  //             gradient: const LinearGradient(
+  //               begin: Alignment.topLeft,
+  //               end: Alignment.bottomRight,
+  //               colors: [
+  //                 Color(0xFF071426),
+  //                 Color(0xFF0C1D35),
+  //                 Color(0xFF102A4A),
+  //               ],
+  //             ),
+  //             borderRadius: BorderRadius.circular(24),
+  //             border: Border.all(
+  //               color: Colors.white.withValues(alpha: 0.07),
+  //               width: 1,
+  //             ),
+  //             boxShadow: [
+  //               BoxShadow(
+  //                 color: Colors.black.withValues(alpha: 0.16),
+  //                 blurRadius: 30,
+  //                 offset: const Offset(0, 14),
+  //               ),
+  //             ],
+  //           ),
+  //           child: ClipRRect(
+  //             borderRadius: BorderRadius.circular(24),
+  //             child: Stack(
+  //               children: [
+  //                 // ----------------------------------------------------------
+  //                 // BACKGROUND DECORATION
+  //                 // ----------------------------------------------------------
+  //
+  //                 Positioned(
+  //                   top: -70,
+  //                   right: -60,
+  //                   child: Container(
+  //                     width: 190,
+  //                     height: 190,
+  //                     decoration: BoxDecoration(
+  //                       shape: BoxShape.circle,
+  //                       color: const Color(0xFF2563EB)
+  //                           .withValues(alpha: 0.08),
+  //                     ),
+  //                   ),
+  //                 ),
+  //
+  //                 Positioned(
+  //                   bottom: -90,
+  //                   left: -70,
+  //                   child: Container(
+  //                     width: 180,
+  //                     height: 180,
+  //                     decoration: BoxDecoration(
+  //                       shape: BoxShape.circle,
+  //                       color: const Color(0xFF06B6D4)
+  //                           .withValues(alpha: 0.05),
+  //                     ),
+  //                   ),
+  //                 ),
+  //
+  //                 // ----------------------------------------------------------
+  //                 // MAIN CONTENT
+  //                 // ----------------------------------------------------------
+  //
+  //                 Padding(
+  //                   padding: const EdgeInsets.all(20),
+  //                   child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       // ----------------------------------------------------
+  //                       // HEADER
+  //                       // ----------------------------------------------------
+  //
+  //                       Row(
+  //                         children: [
+  //                           // Wallet icon
+  //                           Container(
+  //                             width: 42,
+  //                             height: 42,
+  //                             decoration: BoxDecoration(
+  //                               gradient: const LinearGradient(
+  //                                 begin: Alignment.topLeft,
+  //                                 end: Alignment.bottomRight,
+  //                                 colors: [
+  //                                   Color(0xFF2563EB),
+  //                                   Color(0xFF1D4ED8),
+  //                                 ],
+  //                               ),
+  //                               borderRadius: BorderRadius.circular(13),
+  //                               boxShadow: [
+  //                                 BoxShadow(
+  //                                   color: const Color(0xFF2563EB)
+  //                                       .withValues(alpha: 0.25),
+  //                                   blurRadius: 12,
+  //                                   offset: const Offset(0, 5),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                             child: const Icon(
+  //                               Icons.account_balance_wallet_rounded,
+  //                               color: Colors.white,
+  //                               size: 20,
+  //                             ),
+  //                           ),
+  //
+  //                           const SizedBox(width: 12),
+  //
+  //                           // Title
+  //                           const Expanded(
+  //                             child: Column(
+  //                               crossAxisAlignment: CrossAxisAlignment.start,
+  //                               children: [
+  //                                 Text(
+  //                                   "Collections",
+  //                                   style: TextStyle(
+  //                                     color: Colors.white,
+  //                                     fontSize: 15,
+  //                                     fontWeight: FontWeight.w700,
+  //                                     letterSpacing: -0.2,
+  //                                   ),
+  //                                 ),
+  //                                 SizedBox(height: 3),
+  //                                 Text(
+  //                                   "Monthly Collection Summary",
+  //                                   style: TextStyle(
+  //                                     color: Color(0xFF8291A8),
+  //                                     fontSize: 10,
+  //                                     fontWeight: FontWeight.w500,
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //
+  //                           // LIVE indicator
+  //                           Container(
+  //                             padding: const EdgeInsets.symmetric(
+  //                               horizontal: 9,
+  //                               vertical: 6,
+  //                             ),
+  //                             decoration: BoxDecoration(
+  //                               color: const Color(0xFF22C55E)
+  //                                   .withValues(alpha: 0.09),
+  //                               borderRadius: BorderRadius.circular(20),
+  //                               border: Border.all(
+  //                                 color: const Color(0xFF22C55E)
+  //                                     .withValues(alpha: 0.16),
+  //                               ),
+  //                             ),
+  //                             child: Row(
+  //                               mainAxisSize: MainAxisSize.min,
+  //                               children: [
+  //                                 Container(
+  //                                   width: 6,
+  //                                   height: 6,
+  //                                   decoration: const BoxDecoration(
+  //                                     color: Color(0xFF4ADE80),
+  //                                     shape: BoxShape.circle,
+  //                                   ),
+  //                                 ),
+  //                                 const SizedBox(width: 5),
+  //                                 const Text(
+  //                                   "LIVE",
+  //                                   style: TextStyle(
+  //                                     color: Color(0xFF86EFAC),
+  //                                     fontSize: 9,
+  //                                     fontWeight: FontWeight.w800,
+  //                                     letterSpacing: 0.7,
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //
+  //                       const SizedBox(height: 27),
+  //
+  //                       // ----------------------------------------------------
+  //                       // AMOUNT LABEL
+  //                       // ----------------------------------------------------
+  //
+  //                       const Text(
+  //                         "Collected in Previous Month",
+  //                         style: TextStyle(
+  //                           color: Color(0xFF71839D),
+  //                           fontSize: 9,
+  //                           fontWeight: FontWeight.w700,
+  //                           letterSpacing: 1.2,
+  //                         ),
+  //                       ),
+  //
+  //                       const SizedBox(height: 7),
+  //
+  //                       // ----------------------------------------------------
+  //                       // MAIN AMOUNT
+  //                       // ----------------------------------------------------
+  //
+  //                       FittedBox(
+  //                         fit: BoxFit.scaleDown,
+  //                         alignment: Alignment.centerLeft,
+  //                         child: Text(
+  //                           amount,
+  //                           maxLines: 1,
+  //                           style: const TextStyle(
+  //                             color: Colors.white,
+  //                             fontSize: 34,
+  //                             fontWeight: FontWeight.w800,
+  //                             letterSpacing: -1.3,
+  //                           ),
+  //                         ),
+  //                       ),
+  //
+  //                       const SizedBox(height: 9),
+  //
+  //                       // ----------------------------------------------------
+  //                       // STATUS
+  //                       // ----------------------------------------------------
+  //
+  //                       Row(
+  //                         children: [
+  //                           Container(
+  //                             padding: const EdgeInsets.symmetric(
+  //                               horizontal: 7,
+  //                               vertical: 4,
+  //                             ),
+  //                             decoration: BoxDecoration(
+  //                               color: const Color(0xFF22C55E)
+  //                                   .withValues(alpha: 0.10),
+  //                               borderRadius: BorderRadius.circular(7),
+  //                             ),
+  //                             child: const Row(
+  //                               mainAxisSize: MainAxisSize.min,
+  //                               children: [
+  //                                 Icon(
+  //                                   Icons.trending_up_rounded,
+  //                                   color: Color(0xFF4ADE80),
+  //                                   size: 13,
+  //                                 ),
+  //                                 SizedBox(width: 3),
+  //                                 Text(
+  //                                   "Active",
+  //                                   style: TextStyle(
+  //                                     color: Color(0xFF86EFAC),
+  //                                     fontSize: 9,
+  //                                     fontWeight: FontWeight.w700,
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //
+  //                           const SizedBox(width: 8),
+  //
+  //                           const Text(
+  //                             "Collection is active",
+  //                             style: TextStyle(
+  //                               color: Color(0xFF6E7F98),
+  //                               fontSize: 10,
+  //                               fontWeight: FontWeight.w500,
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //
+  //                       const SizedBox(height: 23),
+  //
+  //                       // ----------------------------------------------------
+  //                       // DIVIDER
+  //                       // ----------------------------------------------------
+  //
+  //                       Container(
+  //                         height: 1,
+  //                         color: Colors.white.withValues(alpha: 0.07),
+  //                       ),
+  //
+  //                       const SizedBox(height: 17),
+  //
+  //                       // ----------------------------------------------------
+  //                       // BOTTOM STATISTICS
+  //                       // ----------------------------------------------------
+  //
+  //                       Row(
+  //                         children: [
+  //                           // Transactions
+  //                           Expanded(
+  //                             child: Row(
+  //                               children: [
+  //                                 Container(
+  //                                   width: 38,
+  //                                   height: 38,
+  //                                   decoration: BoxDecoration(
+  //                                     color: Colors.white
+  //                                         .withValues(alpha: 0.055),
+  //                                     borderRadius:
+  //                                     BorderRadius.circular(11),
+  //                                   ),
+  //                                   child: const Icon(
+  //                                     Icons.receipt_long_rounded,
+  //                                     color: Color(0xFF9FB0C7),
+  //                                     size: 18,
+  //                                   ),
+  //                                 ),
+  //
+  //                                 const SizedBox(width: 10),
+  //
+  //                                 Expanded(
+  //                                   child: Column(
+  //                                     crossAxisAlignment:
+  //                                     CrossAxisAlignment.start,
+  //                                     children: [
+  //                                       const Text(
+  //                                         "Transaction count",
+  //                                         style: TextStyle(
+  //                                           color: Color(0xFF8B9AB0),
+  //                                           fontSize: 10,
+  //                                           fontWeight: FontWeight.w500,
+  //                                         ),
+  //                                       ),
+  //                                       const SizedBox(height: 3),
+  //                                       Text(
+  //                                         "$transactionCount Nos",
+  //                                         style: const TextStyle(
+  //                                           color: Colors.white,
+  //                                           fontSize: 17,
+  //                                           fontWeight: FontWeight.w800,
+  //                                         ),
+  //                                       ),
+  //                                     ],
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //
+  //                           // Vertical divider
+  //                           Container(
+  //                             width: 1,
+  //                             height: 38,
+  //                             color: Colors.white.withValues(alpha: 0.07),
+  //                           ),
+  //
+  //                           const SizedBox(width: 16),
+  //
+  //                           Expanded(
+  //                             child: Container(
+  //                               padding: const EdgeInsets.all(14),
+  //                               decoration: BoxDecoration(
+  //                                 color: const Color(0xFF111E30),
+  //                                 borderRadius: BorderRadius.circular(16),
+  //                                 border: Border.all(
+  //                                   color: Colors.white.withValues(alpha: 0.07),
+  //                                 ),
+  //                               ),
+  //                               child: Column(
+  //                                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                                 children: [
+  //                                   // Header
+  //                                   Row(
+  //                                     children: [
+  //                                       Container(
+  //                                         width: 34,
+  //                                         height: 34,
+  //                                         decoration: BoxDecoration(
+  //                                           color: const Color(0xFF22C55E)
+  //                                               .withValues(alpha: 0.12),
+  //                                           borderRadius: BorderRadius.circular(10),
+  //                                         ),
+  //                                         child: const Icon(
+  //                                           Icons.verified_rounded,
+  //                                           color: Color(0xFF4ADE80),
+  //                                           size: 18,
+  //                                         ),
+  //                                       ),
+  //                                       const SizedBox(width: 9),
+  //                                       const Expanded(
+  //                                         child: Text(
+  //                                           "Collection Status",
+  //                                           style: TextStyle(
+  //                                             color: Color(0xFFE2E8F0),
+  //                                             fontSize: 12,
+  //                                             fontWeight: FontWeight.w600,
+  //                                           ),
+  //                                         ),
+  //                                       ),
+  //                                       Container(
+  //                                         padding: const EdgeInsets.symmetric(
+  //                                           horizontal: 7,
+  //                                           vertical: 4,
+  //                                         ),
+  //                                         decoration: BoxDecoration(
+  //                                           color: const Color(0xFF22C55E)
+  //                                               .withValues(alpha: 0.10),
+  //                                           borderRadius: BorderRadius.circular(20),
+  //                                         ),
+  //                                         child: const Text(
+  //                                           "ACTIVE",
+  //                                           style: TextStyle(
+  //                                             color: Color(0xFF4ADE80),
+  //                                             fontSize: 8,
+  //                                             fontWeight: FontWeight.w700,
+  //                                             letterSpacing: 0.7,
+  //                                           ),
+  //                                         ),
+  //                                       ),
+  //                                     ],
+  //                                   ),
+  //
+  //                                   const SizedBox(height: 16),
+  //
+  //                                   // Collection counts
+  //                                   _buildStatusRow("RD", rdTypeCount),
+  //                                   const SizedBox(height: 11),
+  //                                   _buildStatusRow("LOAN", loanTypeCount),
+  //                                   const SizedBox(height: 11),
+  //                                   _buildStatusRow("SB", sbTypeCount),
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //
+  //                       const SizedBox(height: 18),
+  //
+  //                       // ----------------------------------------------------
+  //                       // BOTTOM INFO STRIP
+  //                       // ----------------------------------------------------
+  //
+  //                       Container(
+  //                         width: double.infinity,
+  //                         padding: const EdgeInsets.symmetric(
+  //                           horizontal: 12,
+  //                           vertical: 10,
+  //                         ),
+  //                         decoration: BoxDecoration(
+  //                           color: Colors.white.withValues(alpha: 0.035),
+  //                           borderRadius: BorderRadius.circular(11),
+  //                           border: Border.all(
+  //                             color: Colors.white.withValues(alpha: 0.045),
+  //                           ),
+  //                         ),
+  //                         child: Row(
+  //                           children: [
+  //                             const Icon(
+  //                               Icons.lock_outline_rounded,
+  //                               color: Color(0xFF657790),
+  //                               size: 13,
+  //                             ),
+  //
+  //                             const SizedBox(width: 7),
+  //
+  //                             const Expanded(
+  //                               child: Text(
+  //                                 "Secure payment collection",
+  //                                 style: TextStyle(
+  //                                   color: Color(0xFF7889A1),
+  //                                   fontSize: 9,
+  //                                   fontWeight: FontWeight.w500,
+  //                                 ),
+  //                               ),
+  //                             ),
+  //
+  //                             const Icon(
+  //                               Icons.arrow_forward_ios_rounded,
+  //                               color: Color(0xFF60718A),
+  //                               size: 11,
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           ),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
+  Widget _buildStatusRow(String title, String count) {
+    return Row(
+      children: [
+        Container(
+          width: 5,
+          height: 5,
+          decoration: const BoxDecoration(
+            color: Color(0xFF4ADE80),
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 9),
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              color: Color(0xFF94A3B8),
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.5,
+            ),
+          ),
+        ),
+        Text(
+          count.toString().padLeft(2, '0'),
+          style: const TextStyle(
+            color: Color(0xFFF1F5F9),
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            fontFeatures: [FontFeature.tabularFigures()],
+          ),
+        ),
+        const SizedBox(width: 5),
+        const Text(
+          "nos",
+          style: TextStyle(
+            color: Color(0xFF64748B),
+            fontSize: 9,
+          ),
+        ),
+      ],
+    );
+  }
   @override
   void dispose() {
     currentBannerIndexNotifier.dispose();

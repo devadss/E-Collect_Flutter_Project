@@ -158,7 +158,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
                 ),
               ),
               _buildBottomCTA(),
-              _buildBottomReminder()
+              //_buildBottomReminder()
             ],
           ),
         ),

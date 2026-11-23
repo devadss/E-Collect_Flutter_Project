@@ -8,9 +8,24 @@ import '../../../../domain/model/e_collect/transaction_report/transaction_report
 
 class TransactionReportRepository {
   String baseUrl = "";
- // final String baseURl = eCollectBaseUrl;
   final String transactionReportEndpoint =
       "api/Payment/transaction-history?merchantId=";
+
+  String fromToDatRange(){
+    String pastY = DateTime.now().subtract(Duration(days: 30)).year.toString();
+    String pastM = DateTime.now().subtract(Duration(days: 30)).month.toString();
+    String pastD = DateTime.now().subtract(Duration(days: 30)).day.toString();
+    String futureY = DateTime.now().year.toString();
+    String futureM= DateTime.now().month.toString();
+    String futureD= DateTime.now().day.toString();
+
+    String pastDate = "$pastY-$pastM-$pastD";
+    String futureDate = "$futureY-$futureM-$futureD";
+
+    return "$pastDate*$futureDate";
+  }
+
+
 
   Future<TransactionReport> getTransactionReportByMerchantId(
       String merchantID, String eCollectToken) async {
@@ -19,16 +34,19 @@ class TransactionReportRepository {
       }else{
         baseUrl = liveUrl;
     }
-    final uri = Uri.parse("$baseUrl$transactionReportEndpoint$merchantID");
+  var dates = fromToDatRange();
+    var s = dates.split("*");
+    final uri = Uri.parse("$baseUrl$transactionReportEndpoint$merchantID&fromDate=${s.first}&toDate=${s.last}");
     final request = await http.get(uri, headers: {
       'Authorization': "Bearer $eCollectToken",
       "Content-Type": "application/json"
     });
 
-    // print("$baseUrl$transactionReportEndpoint$merchantID");
-    // print("Bearer $eCollectToken");
-    // print("TransactionReport status code ${request.statusCode}");
-    // print("TransactionReport ${request.body}");
+    print("$baseUrl$transactionReportEndpoint$merchantID&fromDate=${s.first}&toDate=${s.last}");
+    print("Bearer $eCollectToken");
+    print("merchantID $merchantID");
+    print("TransactionReport status code ${request.statusCode}");
+    print("TransactionReport ${request.body}");
     if (request.statusCode == 200) {
       return TransactionSuccessModel(
           TransactionOkReport.fromJson(jsonDecode(request.body)));

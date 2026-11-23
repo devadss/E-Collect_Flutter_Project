@@ -52,7 +52,8 @@ class TransactionReportSuccessState extends TransactionState{
   final int successCount;
   final int failCount;
   final int pendingCount;
-  const TransactionReportSuccessState(this.transactionSuccessModel, this.finalTotal,  this.successCount,  this.failCount,   this.pendingCount);
+  final int sbCount;
+  const TransactionReportSuccessState(this.transactionSuccessModel, this.finalTotal,  this.successCount,  this.failCount,   this.pendingCount, this.sbCount);
 }
 
 class TransactionReportFailureState extends TransactionState{

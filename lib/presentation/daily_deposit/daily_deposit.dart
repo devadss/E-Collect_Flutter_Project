@@ -67,6 +67,7 @@ void dailyDepositApiCall(String? branchID){
    _branchListUrl = widget.eCollectUrlList.where((url) =>
        url.contains(ConditionVariables.BranchList.name))
        .first;
+   print("_branchListUrl $_branchListUrl");
    branchDefaultID = widget.eCollectMerchantModel.eCollectAgentBranchCode.toString();
    branchNameListData= "$branchDefaultID ${widget.defaultBranchName}";
  }
@@ -1193,40 +1194,44 @@ void dailyDepositApiCall(String? branchID){
                           ),
                         ),
                         const SizedBox(width: 10),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              response.data[index].customerName.toString(),
-                              style: const TextStyle(
-                                color: Color(0xFF172033),
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
+                        Flexible(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                maxLines: 2,
+                                response.data[index].customerName.toString(),
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Color(0xFF172033),
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 3),
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.account_balance_wallet_outlined,
-                                  size: 12,
-                                  color: Colors.grey.shade600,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  response.data[index].schemeName
-                                          ?.toUpperCase()
-                                          .toString() ??
-                                      "No scheme",
-                                  style: TextStyle(
+                              const SizedBox(height: 3),
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.account_balance_wallet_outlined,
+                                    size: 12,
                                     color: Colors.grey.shade600,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w500,
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    response.data[index].schemeName
+                                            ?.toUpperCase()
+                                            .toString() ??
+                                        "No scheme",
+                                    style: TextStyle(
+                                      color: Colors.grey.shade600,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -1281,25 +1286,25 @@ void dailyDepositApiCall(String? branchID){
                             ),
                           ],
                         ),
-                        InkWell(
-                          onTap: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (context)=>
-                                ReminderPage(reminderData:
-                                ReminderData(customerName:state.dailyDepositOkModel.
-                                dailyDepositSuccess.customerList.data[index].customerName,
-                                    customerId: state.dailyDepositOkModel
-                                        .dailyDepositSuccess.customerList.data[index].accountNumber,
-                                    customerPendingAmount:
-                                    "00.0", customerMobileNumber:""),
-
-                                )));
-                          },
-                          child: Icon(
-                            Icons.notifications,
-                            size: 17,
-                            color: home1,
-                          ),
-                        ),
+                        // InkWell(
+                        //   onTap: (){
+                        //     Navigator.push(context, MaterialPageRoute(builder: (context)=>
+                        //         ReminderPage(reminderData:
+                        //         ReminderData(customerName:state.dailyDepositOkModel.
+                        //         dailyDepositSuccess.customerList.data[index].customerName,
+                        //             customerId: state.dailyDepositOkModel
+                        //                 .dailyDepositSuccess.customerList.data[index].accountNumber,
+                        //             customerPendingAmount:
+                        //             "00.0", customerMobileNumber:""),
+                        //
+                        //         )));
+                        //   },
+                        //   child: Icon(
+                        //     Icons.notifications,
+                        //     size: 17,
+                        //     color: home1,
+                        //   ),
+                        // ),
                       ],
                     ),
 

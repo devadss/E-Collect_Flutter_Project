@@ -122,16 +122,16 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
     final LocationDetails? details = await LocationFinder.init();
 
     if (details != null) {
-      print('Location: ${details.toString()}');
+      //print('Location: ${details.toString()}');
       setState(() {
         agentLocation = details.address.toString();
       });
 
       // Use the fields available on LocationDetails
-      print(details);
+     // print(details);
     } else {
       showToast(message: "Could not fetch location or permission denied.", color: orange);
-      print('Could not fetch location or permission denied.');
+     // print('Could not fetch location or permission denied.');
     }
   }
   @override
@@ -533,8 +533,8 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                   },
                 ),
 
-                const SizedBox(height: 20),
-                _buildBottomReminder()
+               // const SizedBox(height: 20),
+               // _buildBottomReminder()
                 // LOCATION
              //   _buildLocationButton(),
               ],
@@ -601,6 +601,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
       ),
     );
   }
+
   Column customerVisitWidget() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
