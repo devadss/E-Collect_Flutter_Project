@@ -22,29 +22,37 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
         var totalFailedTransactionCount = 0;// Imagine as LOAN
         var totalSBTransactionCount = 0;// Imagine as LOAN
         for (var total in data.transactionOkReport.data) {
-          newTotal += total.amount;
+          if(total.status == "SUCCESS"){
+            newTotal += total.amount;
+          }
+
           // if(total.status.toLowerCase().startsWith("pending")){
           //   totalPendingTransactionCount++;
           // }
 
-          if(total.collectionType.toLowerCase().trim().contains("loan")){
+          if(total.collectionType.toLowerCase().trim().contains("loan") &&
+              total.status == "SUCCESS"
+          ){
 
             totalFailedTransactionCount++;
           }
-          if(total.collectionType.toLowerCase().contains("rd")){
+          if(total.collectionType.toLowerCase().contains("rd") &&
+              total.status == "SUCCESS"){
             totalPendingTransactionCount++;
           }
-          if(total.collectionType.toLowerCase().contains("sb")){
+          if(total.collectionType.toLowerCase().contains("sb")&&
+              total.status == "SUCCESS"){
             totalSBTransactionCount++;
           }
-          if(total.status.toLowerCase().startsWith("success")){
-            totalSuccessTransactionCount++;
-          }
+          // if(total.status.toLowerCase().contains("success")){
+          //   totalSuccessTransactionCount++;
+          // }
           // if(total.status.toLowerCase().startsWith("failed")){
           //   totalFailedTransactionCount++;
           // }
 
         }
+        totalSuccessTransactionCount = totalSBTransactionCount+totalPendingTransactionCount+totalFailedTransactionCount;
 
         if (data.transactionOkReport.data.isNotEmpty) {
           emit(TransactionReportSuccessState(data,

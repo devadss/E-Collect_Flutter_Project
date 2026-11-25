@@ -18,7 +18,6 @@ import '../merchant/pages/payment_link_page.dart'
     show textPrimary, textSecondary;
 import '../paymentlink_request_ui.dart';
 import '../qr_code/widgets/generate_qr_code_page.dart';
-import '../reminder_page/reminder_page.dart';
 
 class DailyDeposit extends StatefulWidget {
   final List<String> eCollectUrlList;

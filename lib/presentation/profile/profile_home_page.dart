@@ -459,7 +459,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
                           const SizedBox(height: 4),
 
                           Text(
-                            "Version 1.1.1",
+                            "Version 1.1.3",
                             style: GoogleFonts.inter(
                               fontSize: 10,
                               fontWeight: FontWeight.w500,

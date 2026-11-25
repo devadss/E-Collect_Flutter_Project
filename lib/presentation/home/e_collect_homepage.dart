@@ -524,12 +524,13 @@ class ECollectHomepageState extends State<ECollectHomepage> {
               decimalDigits: 2,
             ).format(state.finalTotal);
 
-            transactionCount = state
-                .transactionSuccessModel
-                .transactionOkReport
-                .pagination
-                .totalCount
-                .toString();
+            // transactionCount = state
+            //     .transactionSuccessModel
+            //     .transactionOkReport
+            //     .pagination
+            //     .totalCount
+            //     .toString();
+            transactionCount = state.successCount.toString();
 
             rdTypeCount = state.pendingCount.toString();
             loanTypeCount = state.failCount.toString();
