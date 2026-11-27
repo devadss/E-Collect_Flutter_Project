@@ -201,8 +201,6 @@ class ECollectHomepageState extends State<ECollectHomepage> {
 
                 _buildFintechHeader(context),
 
-                const SizedBox(height: 4),
-
                 // ------------------------------------------------
                 // MERCHANT COLLECTION CARD
                 // ------------------------------------------------
@@ -230,16 +228,31 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                 // ------------------------------------------------
                 // TREND
                 // ------------------------------------------------
+                Padding(
+                  padding: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
+                  child: BlocBuilder<PaymentTransactionBloc, TransactionState>(
+                    builder: (BuildContext context, TransactionState state) {
+                      if(state is TransactionReportSuccessState){
+                        return  collectionByPaymentMode(
+                          cashAmount: state.newTotalCash,
+                          upiAmount: state.newTotalUpi,
+                        );
+                      }
+                     return SizedBox();
+                    },
 
+
+                  ),
+                ),
                 _buildCollectionTrend(),
 
-                const SizedBox(height: 18),
+              //  const SizedBox(height: 18),
 
                 // ------------------------------------------------
                 // STATUS BREAKDOWN
                 // ------------------------------------------------
 
-                _buildStatusBreakdown(),
+             //   _buildStatusBreakdown(),
 
                 const SizedBox(height: 18),
 
@@ -262,11 +275,150 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   // ============================================================
   // FINTECH HEADER
   // ============================================================
+
+
+
+  // Widget _buildFintechHeader(BuildContext context) {
+  //   const Color brand = Color(0xFFEA307B);
+  //   const Color textColor = Color(0xFF252525);
+  //   const Color mutedColor = Color(0xFF888888);
+  //   const Color borderColor = Color(0xFFF0F0F0);
+  //
+  //   return Container(
+  //     margin: EdgeInsets.only(left: 15, right: 15),
+  //     width: double.infinity,
+  //     padding: const EdgeInsets.symmetric(
+  //       horizontal: 18,
+  //       vertical: 12,
+  //     ),
+  //     decoration:  BoxDecoration(
+  //       color: home1.withValues(alpha: 0.1),
+  //       borderRadius: BorderRadius.circular(10),
+  //       border: Border(
+  //         bottom: BorderSide(color: borderColor, width: 0.8),
+  //       ),
+  //     ),
+  //     child: Row(
+  //       children: [
+  //         // MERCHANT ICON
+  //         Container(
+  //           height: 40,
+  //           width: 40,
+  //           decoration: BoxDecoration(
+  //             color: const Color(0xFFFFF0F5),
+  //             borderRadius: BorderRadius.circular(12),
+  //           ),
+  //           child: const Icon(
+  //             Icons.person,
+  //             color: brand,
+  //             size: 21,
+  //           ),
+  //         ),
+  //
+  //         const SizedBox(width: 11),
+  //
+  //         // MERCHANT DETAILS
+  //         Expanded(
+  //           child: Column(
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             mainAxisSize: MainAxisSize.min,
+  //             children: [
+  //               Text(
+  //                 formattedName.isEmpty ? "Merchant" : formattedName,
+  //                 maxLines: 1,
+  //                 overflow: TextOverflow.ellipsis,
+  //                 style: const TextStyle(
+  //                   fontSize: 14,
+  //                   fontWeight: FontWeight.w700,
+  //                   color: textColor,
+  //                   letterSpacing: -0.2,
+  //                 ),
+  //               ),
+  //
+  //               const SizedBox(height: 4),
+  //
+  //               Row(
+  //                 children: [
+  //                   if (widget.eCollectMerchantID.isNotEmpty) ...[
+  //                     Flexible(
+  //                       child: Text(
+  //                         "MID: ${widget.eCollectMerchantID}",
+  //                         maxLines: 1,
+  //                         overflow: TextOverflow.ellipsis,
+  //                         style: const TextStyle(
+  //                           fontSize: 10,
+  //                           color: mutedColor,
+  //                           fontWeight: FontWeight.w500,
+  //                         ),
+  //                       ),
+  //                     ),
+  //                     const SizedBox(width: 8),
+  //                   ],
+  //
+  //                   Container(
+  //                     height: 6,
+  //                     width: 6,
+  //                     decoration: const BoxDecoration(
+  //                       color: Color(0xFF20A779),
+  //                       shape: BoxShape.circle,
+  //                     ),
+  //                   ),
+  //
+  //                   const SizedBox(width: 4),
+  //
+  //                   const Text(
+  //                     "Active",
+  //                     style: TextStyle(
+  //                       fontSize: 10,
+  //                       color: Color(0xFF20A779),
+  //                       fontWeight: FontWeight.w600,
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //
+  //         const SizedBox(width: 8),
+  //
+  //         // NOTIFICATIONS
+  //         Material(
+  //           color: const Color(0xFFF7F7F8),
+  //           borderRadius: BorderRadius.circular(11),
+  //           child: InkWell(
+  //             borderRadius: BorderRadius.circular(11),
+  //             onTap: () {
+  //               ScaffoldMessenger.of(context).showSnackBar(
+  //                 const SnackBar(
+  //                   content: Text("No new notifications"),
+  //                   behavior: SnackBarBehavior.floating,
+  //                 ),
+  //               );
+  //             },
+  //             child: const SizedBox(
+  //               height: 38,
+  //               width: 38,
+  //               child: Icon(
+  //                 Icons.notifications_none_rounded,
+  //                 color: Color(0xFF444444),
+  //                 size: 21,
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+
+
   Widget _buildFintechHeader(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
-      color: Colors.white,
+      color: _pageBg,
       child: Column(
         children: [
           Row(
@@ -434,73 +586,73 @@ class ECollectHomepageState extends State<ECollectHomepage> {
             ],
           ),
 
-          const SizedBox(height: 16),
+         // const SizedBox(height: 16),
 
           // Account status strip
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 10,
-            ),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFB),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: _border,
-              ),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFEAF8F0),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(
-                    Icons.verified_rounded,
-                    size: 15,
-                    color: Color(0xFF16A34A),
-                  ),
-                ),
-
-                const SizedBox(width: 9),
-
-                const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Merchant account",
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: _muted,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        "Active & ready to collect",
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: _ink,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: 18,
-                  color: _muted,
-                ),
-              ],
-            ),
-          ),
+          // Container(
+          //   width: double.infinity,
+          //   padding: const EdgeInsets.symmetric(
+          //     horizontal: 12,
+          //     vertical: 10,
+          //   ),
+          //   decoration: BoxDecoration(
+          //     color: const Color(0xFFF8FAFB),
+          //     borderRadius: BorderRadius.circular(12),
+          //     border: Border.all(
+          //       color: _border,
+          //     ),
+          //   ),
+          //   child: Row(
+          //     children: [
+          //       Container(
+          //         width: 28,
+          //         height: 28,
+          //         decoration: BoxDecoration(
+          //           color: const Color(0xFFEAF8F0),
+          //           borderRadius: BorderRadius.circular(8),
+          //         ),
+          //         child: const Icon(
+          //           Icons.verified_rounded,
+          //           size: 15,
+          //           color: Color(0xFF16A34A),
+          //         ),
+          //       ),
+          //
+          //       const SizedBox(width: 9),
+          //
+          //       const Expanded(
+          //         child: Column(
+          //           crossAxisAlignment: CrossAxisAlignment.start,
+          //           children: [
+          //             Text(
+          //               "Merchant account",
+          //               style: TextStyle(
+          //                 fontSize: 10,
+          //                 color: _muted,
+          //                 fontWeight: FontWeight.w500,
+          //               ),
+          //             ),
+          //             SizedBox(height: 2),
+          //             Text(
+          //               "Active & ready to collect",
+          //               style: TextStyle(
+          //                 fontSize: 11.5,
+          //                 color: _ink,
+          //                 fontWeight: FontWeight.w700,
+          //               ),
+          //             ),
+          //           ],
+          //         ),
+          //       ),
+          //
+          //       Icon(
+          //         Icons.chevron_right_rounded,
+          //         size: 18,
+          //         color: _muted,
+          //       ),
+          //     ],
+          //   ),
+          // ),
         ],
       ),
     );
@@ -1475,8 +1627,326 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   // COLLECTION TREND
   // ============================================================
 
+  Widget collectionByPaymentMode({
+    required double cashAmount,
+    required double upiAmount,
+  }) {
+    final double total = cashAmount + upiAmount;
+
+    final double cashPercentage =
+    total > 0 ? cashAmount / total : 0.0;
+
+    final double upiPercentage =
+    total > 0 ? upiAmount / total : 0.0;
+
+    const Color purple = Color(0xFF7542A8);
+    const Color darkPurple = Color(0xFF51277D);
+    const Color cashColor = Color(0xFF159B70);
+    const Color upiColor = home1;
+
+    String formatAmount(double amount) {
+      return "₹${amount.toStringAsFixed(2)}";
+    }
+
+    Widget paymentCard({
+      required String title,
+      required String subtitle,
+      required double amount,
+      required double percentage,
+      required Color color,
+      required Color background,
+    }) {
+      return Expanded(
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: background,
+            borderRadius: BorderRadius.circular(13),
+            border: Border.all(
+              color: color.withOpacity(0.10),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 7,
+                    height: 7,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 12),
+
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  formatAmount(amount),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF25243A),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 5),
+
+              Text(
+                "${(percentage * 100).toStringAsFixed(1)}% of total",
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: Color(0xFF9291A3),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: LinearProgressIndicator(
+                  value: percentage,
+                  minHeight: 4,
+                  backgroundColor: color.withOpacity(0.10),
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: const Color(0xFFECE8F2),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF51277D).withOpacity(0.045),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          // HEADER
+          Row(
+            children: [
+              Container(
+                height: 34,
+                width: 34,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF2EAF9),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.analytics_outlined,
+                  color: purple,
+                  size: 19,
+                ),
+              ),
+
+              const SizedBox(width: 10),
+
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Collection Analytics",
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF28243A),
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      "Collection by payment mode",
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Color(0xFF9995A6),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 9,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF5F0FA),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Text(
+                  "Overview",
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w600,
+                    color: darkPurple,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          Row(
+            children: [
+              const Text(
+                "Collection Distribution",
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF353147),
+                ),
+              ),
+
+              const Spacer(),
+
+              Text(
+                total > 0 ? "100% allocated" : "No collections",
+                style: const TextStyle(
+                  fontSize: 9,
+                  color: Color(0xFF9995A6),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 10),
+
+          // SEGMENTED BAR
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: SizedBox(
+              height: 9,
+              child: Row(
+                children: [
+                  if (cashPercentage > 0)
+                    Expanded(
+                      flex: (cashPercentage * 10000).round(),
+                      child: Container(
+                        color: cashColor,
+                      ),
+                    ),
+
+                  if (upiPercentage > 0)
+                    Expanded(
+                      flex: (upiPercentage * 10000).round(),
+                      child: Container(
+                        color: upiColor,
+                      ),
+                    ),
+
+                  if (total <= 0)
+                    Expanded(
+                      child: Container(
+                        color: const Color(0xFFEDEAF2),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // PAYMENT CARDS
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              paymentCard(
+                title: "CASH",
+                subtitle: "Physical payments",
+                amount: cashAmount,
+                percentage: cashPercentage,
+                color: cashColor,
+                background: const Color(0xFFF1F8F4),
+              ),
+
+              const SizedBox(width: 10),
+
+              paymentCard(
+                title: "UPI / QR",
+                subtitle: "Digital payments",
+                amount: upiAmount,
+                percentage: upiPercentage,
+                color: upiColor,
+                background: const Color(0xFFF5F0FA),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 5),
+
+          // FOOTER
+          Row(
+            children: [
+              const Icon(
+                Icons.info_outline,
+                size: 12,
+                color: Colors.orange,
+              ),
+
+              const SizedBox(width: 5),
+
+              const Expanded(
+                child: Text(
+                  "Breakdown of collected payment amounts",
+                  style: TextStyle(
+                    fontSize: 9,
+                    color: Color(0xFFAAA5B4),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildCollectionTrend() {
     return Padding(
+      
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
         width: double.infinity,
@@ -1529,7 +1999,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
             const SizedBox(height: 16),
 
             SizedBox(
-              height: 210,
+              height: 150,
               child: BlocConsumer<PaymentTransactionBloc, TransactionState>(
                 listener: (context, state) {
                   if (state is TransactionReportLoaderState) {

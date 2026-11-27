@@ -17,13 +17,24 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
       if (data is TransactionSuccessModel) {
 
         var newTotal = 0.0;
+        var newTotalCash = 0.0;
+        var newTotalUpi = 0.0;
         var totalSuccessTransactionCount = 0;
         var totalPendingTransactionCount = 0;// Imagine as RD
         var totalFailedTransactionCount = 0;// Imagine as LOAN
         var totalSBTransactionCount = 0;// Imagine as LOAN
+        var cashTransactionCount = 0;// Imagine as LOAN
+        var upiTransactionCount = 0;// Imagine as LOAN
         for (var total in data.transactionOkReport.data) {
           if(total.status == "SUCCESS"){
             newTotal += total.amount;
+            if(total.paymentChannel.contains("UPI")||
+                total.paymentChannel.contains("Unified Payments Intent Interface")){
+              newTotalUpi += total.amount;
+            }
+            if(total.paymentChannel.contains("CASH")){
+              newTotalCash += total.amount;
+            }
           }
 
           // if(total.status.toLowerCase().startsWith("pending")){
@@ -55,8 +66,12 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
         totalSuccessTransactionCount = totalSBTransactionCount+totalPendingTransactionCount+totalFailedTransactionCount;
 
         if (data.transactionOkReport.data.isNotEmpty) {
-          emit(TransactionReportSuccessState(data,
-              newTotal, totalSuccessTransactionCount,
+          emit(TransactionReportSuccessState(
+              data,
+              newTotal,
+              newTotalCash,
+              newTotalUpi,
+              totalSuccessTransactionCount,
               totalFailedTransactionCount,totalPendingTransactionCount, totalSBTransactionCount));
         } else {
 
@@ -73,7 +88,7 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
         (event.merchantID, event.fromDate, event.toDate, event.status, event.eCollectToken);
       if (data is TransactionSuccessModel) {
         emit(TransactionReportSuccessState(data,
-              0, 0, 0,0, 0));
+              0, 0, 0,0, 0, 0,0));
       }
       else if (data is TransactionFailModel) {
         emit(TransactionReportFailureState(data));

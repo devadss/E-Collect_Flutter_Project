@@ -1057,12 +1057,12 @@ class _RdDueDetailPageState extends State<RdDueDetailPage> {
               Container(
                 padding: const EdgeInsets.all(11),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF2FF),
+                  color: home1.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
-                  Icons.location_on_outlined,
-                  color: Color(0xFF3979D8),
+                  Icons.account_balance,
+                  color: home1,
                   size: 23,
                 ),
               ),

@@ -49,11 +49,15 @@ class TransactionReportLoaderState extends TransactionState{
 class TransactionReportSuccessState extends TransactionState{
   final TransactionSuccessModel transactionSuccessModel;
   final double finalTotal;
+  final double newTotalCash;
+  final double newTotalUpi;
   final int successCount;
   final int failCount;
   final int pendingCount;
   final int sbCount;
-  const TransactionReportSuccessState(this.transactionSuccessModel, this.finalTotal,  this.successCount,  this.failCount,   this.pendingCount, this.sbCount);
+  const TransactionReportSuccessState(this.transactionSuccessModel, this.finalTotal,
+      this.newTotalCash, this.newTotalUpi,
+      this.successCount,  this.failCount,   this.pendingCount, this.sbCount);
 }
 
 class TransactionReportFailureState extends TransactionState{
