@@ -63,13 +63,15 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
       if (x.contains(rdcLCustomerListCode)) {
 
           _rdclUrl = x;
-
+         print("full url : $_rdclUrl");
       } else if (x.contains(rdcLCustomerDetailCode)) {
 
           _rdclDetailUrl = x;
 
       }
     }
+    // p1 = 1 , p1 = 1 , p2 = 0 ,p1 = over
+
 
     if (!mounted) return;
     context.read<CustomerListBloc>().add(

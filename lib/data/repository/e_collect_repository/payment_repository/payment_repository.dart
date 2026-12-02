@@ -15,7 +15,8 @@ class PaymentRepository {
   final String linkEndpoint = "api/payment/PaymentLink";
   final String cashEndpoint = "api/payment/Cash_Collection";
   Future<PaymentResponse> qrPaymentApiIntentCall(QrPaymentRequestModel qrPaymentRequestModel, String eCollectToken) async {
-    if(qrPaymentRequestModel.merchantId == 22){
+  //  if(qrPaymentRequestModel.merchantId == 22){
+    if(qrPaymentRequestModel.merchantId == 28){
       baseUrl = uatUrl;
     }else{
       baseUrl = liveUrl;
@@ -43,7 +44,8 @@ class PaymentRepository {
   }
 
   Future<PaymentResponse> linkPaymentApiIntentCall(QrPaymentRequestModel qrPaymentRequestModel,String eCollectToken) async {
-    if(qrPaymentRequestModel.merchantId == 22){
+    //if(qrPaymentRequestModel.merchantId == 22){
+    if(qrPaymentRequestModel.merchantId == 28){
       baseUrl = uatUrl;
     }else{
       baseUrl = liveUrl;
@@ -70,7 +72,8 @@ class PaymentRepository {
   }
 
   Future<PaymentResponse> cashPaymentApiIntentCall(QrPaymentRequestModel qrPaymentRequestModel,String eCollectToken) async {
-    if(qrPaymentRequestModel.merchantId == 22){
+    //if(qrPaymentRequestModel.merchantId == 22){
+    if(qrPaymentRequestModel.merchantId == 28){
       baseUrl = uatUrl;
     }else{
       baseUrl = liveUrl;

@@ -95,6 +95,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     eCollectActiveStatus = result[14] as bool;
     eCollectVerifyStatus = result[15] as bool;
     if (!mounted) return;
+    print("type : $type");
     setState(() {
       this.integrationStatus = integrationStatus;
       this.branCode = branCode;

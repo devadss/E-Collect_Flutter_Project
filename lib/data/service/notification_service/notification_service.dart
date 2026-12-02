@@ -118,7 +118,8 @@ class NotificationService {
       BuildContext context,
       String navPage,
       String mobnum) async {
-    if(mobnum == "22"){
+    //if(mobnum == "22"){
+    if(mobnum == "28"){
       baseUrl = uatUrl;
     }else{
       baseUrl = liveUrl;

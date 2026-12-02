@@ -1,9 +1,6 @@
 import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
-
 import 'package:http/http.dart' as http;
-
 import '../../../../core/utils.dart';
 import '../../../../domain/model/agent_customer_details_model.dart';
 import '../../../../domain/model/customer_list_model/customer_list_fail_model.dart';
@@ -11,6 +8,7 @@ import '../../../../domain/model/customer_list_model/customer_list_model.dart';
 import '../../../../domain/model/customer_list_model/customer_list_success.dart';
 import '../../../../domain/model/integrated_loan_detail_model.dart';
 import '../../../../domain/model/integrated_loan_list_model.dart';
+
 
 class CustomerListRepo {
   Future<CustomerListModel> fetchCustList(String baseUrl, String agentId,
