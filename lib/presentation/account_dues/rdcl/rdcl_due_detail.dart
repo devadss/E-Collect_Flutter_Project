@@ -59,6 +59,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
   bool isChecked = false;
   String? selectedMethod;
   String? paymentOrderID;
+  String? customerName;
 
   @override
   void initState() {
@@ -68,11 +69,9 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
         "", widget.rdclDetailModel.eCollectAgentBranchCode!, widget.rdclDetailModel.customerAccountNumber!, "", '0', '0'));
   }
 
-  TextStyle _labelTextStyle() =>
-      const TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: black);
+  TextStyle _labelTextStyle() => const TextStyle(fontWeight: FontWeight.w600, fontSize: 16, color: black);
 
-  TextStyle valueTextStyle() => const TextStyle(
-      fontWeight: FontWeight.w500, fontSize: 16, color: black87);
+  TextStyle valueTextStyle() => const TextStyle(fontWeight: FontWeight.w500, fontSize: 16, color: black87);
 
   Widget _buildPaymentOptionButton({
     required IconData icon,
@@ -233,7 +232,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                                 agentBranch:
                                     int.parse(widget.rdclDetailModel.eCollectAgentBranchCode!)),
                             customerDetails: CustomerDetails(
-                                customerName: widget.rdclDetailModel.customeName!,
+                                customerName: customerName!,
                                 customerPhone: widget.rdclDetailModel.eCollectAgentNumber!,
                                 customerAccno: widget.rdclDetailModel.customerAccountNumber!,
                                 customerId: widget.rdclDetailModel.custId!,
@@ -256,7 +255,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                     Navigator.pop(context);
                     paymentConfirmation(
                         context,
-                        widget.rdclDetailModel.customeName!,
+                        customerName!,
                         widget.rdclDetailModel.customerAccountNumber!,
                         widget.rdclDetailModel.custId!,
                         "",
@@ -281,7 +280,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                                 agentBranch:
                                     int.parse(widget.rdclDetailModel.eCollectAgentBranchCode!)),
                             customerDetails: CustomerDetails(
-                                customerName: widget.rdclDetailModel.customeName!,
+                                customerName: customerName!,
                                 customerPhone: widget.rdclDetailModel.eCollectAgentNumber!,
                                 customerAccno: widget.rdclDetailModel.customerAccountNumber!,
                                 customerId: widget.rdclDetailModel.custId!,
@@ -466,7 +465,9 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
       String title,
       String value, {
         Color? valueColor,
-      }) {return Padding(
+      })
+  {
+    return Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: Row(
       children: [
@@ -514,8 +515,6 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
   }
 //===============================================================================
 
-
-
   Future<void> paymentConfirmation(
     BuildContext context,
     String name,
@@ -523,7 +522,8 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
     String custId,
     String email,
     String amt,
-  ) {
+  )
+  {
     return showDialog(
       context: context,
       barrierDismissible: false,
@@ -644,7 +644,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                                       agentBranch:
                                           int.parse(widget.rdclDetailModel.eCollectAgentBranchCode!)),
                                   customerDetails: CustomerDetails(
-                                      customerName: widget.rdclDetailModel.customeName!,
+                                      customerName: customerName!,
                                       customerPhone: widget.rdclDetailModel.eCollectAgentNumber!,
                                       customerAccno: widget.rdclDetailModel.customerAccountNumber!,
                                       customerId: widget.rdclDetailModel.custId!,
@@ -721,501 +721,214 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
   }
 
 
-
   Future<void> _showBottomBar(BuildContext context) async {
-    return showModalBottomSheet(
+    amountController.clear();
+
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        decoration: const BoxDecoration(
-          color: white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
-        ),
-        child: Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
-            left: 24,
-            right: 24,
-            top: 24,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey[300],
-                  borderRadius: BorderRadius.circular(2),
+      builder: (sheetContext) {
+        final maxDue = duemAount?.toDouble() ?? 0.0;
+
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            final enteredAmount =
+                double.tryParse(amountController.text) ?? 0;
+            final isValid =
+                enteredAmount > 0 && enteredAmount <= maxDue;
+
+            return Container(
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                top: 9,
+                bottom: MediaQuery.of(context).viewInsets.bottom + 12,
+              ),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(22),
                 ),
               ),
-              const SizedBox(height: 24),
-              Text(
-                "Enter Payment Amount",
-                style: GoogleFonts.poppins(
-                  color: home1,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                "Maximum due: Rs. ${duemAount?.toStringAsFixed(2)}",
-                style: GoogleFonts.poppins(
-                  color: Colors.grey[600],
-                  fontSize: 14,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.grey[50],
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: home1.withValues(alpha: 0.2)),
-                ),
-                child: TextField(
-                  controller: amountController,
-                  keyboardType: TextInputType.number,
-                  style: GoogleFonts.poppins(
-                    color: home1,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  textAlign: TextAlign.center,
-                  decoration: InputDecoration(
-                    prefixText: 'Rs. ',
-                    prefixStyle: GoogleFonts.poppins(
-                      color: Colors.grey[400],
-                      fontSize: 24,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 20,
-                    ),
-                  ),
-                  onChanged: (value) {
-                    int enteredAmount = int.tryParse(value) ?? 0;
-                    double? maxDueAmount = duemAount?.toDouble();
-
-                    if (enteredAmount > maxDueAmount!) {
-                      setState(() {
-                        amountController.text = duemAount.toString();
-                      });
-                    }
-                  },
-                ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.pop(context),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        side: BorderSide(color: home1.withValues(alpha: 0.3)),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                      child: Text(
-                        "Cancel",
-                        style: GoogleFonts.poppins(
-                          color: Colors.grey[600],
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        amountController.text.toString().isNotEmpty
-                            ? _proceedButtonClick()
-                            : Navigator.pop(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: home1,
-                        foregroundColor: white,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        elevation: 0,
-                      ),
-                      child: Text(
-                        "Proceed",
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[50],
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => {
-              Navigator.pop(context)
-          },
-        ),
-        centerTitle: true,
-        title: const Text(
-          "Account Details",
-          style: TextStyle(
-            color: home1,
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-      body: Column(
-        children: [
-          // Customer Info Card
-      Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: BlocBuilder<RdclDuelistBloc, RdclDuelistState>(
-        builder: (context, state) {
-          if (state is RdclDueListLoaderState) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          }
-
-          if (state is !RdclDueListSuccessState) {
-            return Center(child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Opacity(
-                    opacity: 0.2,
-                    child: Image.asset("assets/images/no_data.png")),
-                 Row(
-                   children: [
-                     Icon(Icons.warning_amber),
-                     Text(textAlign: TextAlign.center,"No Details Found for the Account Number: ${widget.rdclDetailModel.customerAccountNumber}",
-                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: Colors.grey),),
-                   ],
-                 )
-              ],
-            )
-
-            );
-          }
-
-          final list = state
-              .rdclDulistSuccess
-              .rdclduesListSuccessModel
-              .rdclDuesList1
-              ?.data;
-
-          if (list == null || list.isEmpty) {
-            return Center(child: const Text("No Details Found"));
-          }
-
-          final item = list.first;
-
-          duemAount = item.dueAmount;
-
-          final totalInstallments =
-              int.tryParse(item.totalInstallment?.toString() ?? '0') ?? 0;
-
-          final paidInstallments =
-              int.tryParse(item.paidInstallments?.toString() ?? '0') ?? 0;
-
-          final dueInstallments =
-              int.tryParse(item.dueInstallments?.toString() ?? '0') ?? 0;
-
-          final paidAmount =
-              double.tryParse(item.paidAmount?.toString() ?? '0') ?? 0;
-
-          final progress = totalInstallments > 0
-              ? (paidInstallments / totalInstallments).clamp(0.0, 1.0)
-              : 0.0;
-
-          final currency = NumberFormat.currency(
-            locale: 'en_IN',
-            symbol: '₹',
-            decimalDigits: 2,
-          );
-
-          return Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: const Color(0xFFE5E7EB),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.035),
-                  blurRadius: 14,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Material(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.circular(18),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+              child: SingleChildScrollView(
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
-                    // ==================================================
-                    // HEADER
-                    // ==================================================
-                    Row(
-                      children: [
-
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: home1.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(11),
-                          ),
-                          child: Icon(
-                            Icons.account_balance_outlined,
-                            color: home1,
-                            size: 20,
-                          ),
+                    Center(
+                      child: Container(
+                        width: 32,
+                        height: 3,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFDDE1E8),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-
-                        const SizedBox(width: 12),
-
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
-                            children: [
-
-                              Text(
-                                "RDCL ACCOUNT",
-                                style: TextStyle(
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 1.0,
-                                  color: home1,
-                                ),
-                              ),
-
-                              const SizedBox(height: 4),
-
-                              Text(
-                                item.name?.trim() ?? "",
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF171A1F),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 22,
-                          color: Colors.grey.shade400,
-                        ),
-                      ],
+                      ),
                     ),
+                    const SizedBox(height: 12),
 
-                    const SizedBox(height: 20),
-
-                    // ==================================================
-                    // ACCOUNT / OPEN DATE
-                    // ==================================================
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-
-                        Expanded(
-                          child: _financialColumn(
-                            label: "ACCOUNT NUMBER",
-                            value: item.accNo ?? "",
-                            valueSize: 17,
-                          ),
+                    const Center(
+                      child: Text(
+                        "Make a Payment",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF172B4D),
                         ),
-
-                        const SizedBox(width: 20),
-
-                        _financialColumn(
-                          label: "OPEN DATE",
-                          value: _formatDate(item.openDate.toString()),
-                          alignEnd: true,
-                          valueSize: 13,
-                        ),
-                      ],
+                      ),
                     ),
-
-                    const SizedBox(height: 18),
-
-                    _divider(),
-
-                    const SizedBox(height: 18),
-
-                    // ==================================================
-                    // DUE AMOUNT
-                    // ==================================================
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
-                            children: [
-
-                              _label("AMOUNT DUE"),
-
-                              const SizedBox(height: 5),
-
-                              Text(
-                                currency.format(item.dueAmount),
-                                style: const TextStyle(
-                                  fontSize: 25,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF171A1F),
-                                ),
-                              ),
-                            ],
-                          ),
+                    const SizedBox(height: 2),
+                    const Center(
+                      child: Text(
+                        "Enter the amount you wish to pay",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: Color(0xFF8792A5),
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 13),
 
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-
-                            Checkbox(
-                              value: isChecked,
-                              onChanged: (value) {
-                                setState(() {
-                                  isChecked = value ?? false;
-                                });
-
-                                if (isChecked) {
-                                  _showBottomBar(context);
-                                } else {
-                                  Navigator.of(context).pop();
-                                }
-                              },
-                              activeColor: home1,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                              visualDensity: VisualDensity.compact,
+                    // Outstanding amount
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 9,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF1F6),
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            "OUTSTANDING AMOUNT",
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF9D456A),
                             ),
-
-                            Text(
-                              "Select",
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.grey.shade600,
-                              ),
+                          ),
+                          Text(
+                            "₹ ${maxDue.toStringAsFixed(2)}",
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFD91D68),
                             ),
-                          ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 13),
+
+                    const Text(
+                      "PAYMENT AMOUNT",
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.5,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+
+                    // Amount input
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFAFBFD),
+                        borderRadius: BorderRadius.circular(11),
+                        border: Border.all(
+                          color: const Color(0xFFEA307B),
+                          width: 1.1,
                         ),
-                      ],
+                      ),
+                      child: TextField(
+                        controller: amountController,
+                        keyboardType:
+                        const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF172B4D),
+                        ),
+                        decoration: const InputDecoration(
+                          prefixText: "₹ ",
+                          prefixStyle: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFFEA307B),
+                          ),
+                          hintText: "0.00",
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 9,
+                          ),
+                        ),
+                        onChanged: (_) => setSheetState(() {}),
+                      ),
                     ),
 
-                    const SizedBox(height: 18),
-
-                    _divider(),
-
-                    const SizedBox(height: 17),
-
-                    // ==================================================
-                    // MONEY SUMMARY
-                    // ==================================================
-                    Row(
-                      children: [
-
-                        Expanded(
-                          child: _financialColumn(
-                            label: "PAID AMOUNT",
-                            value: currency.format(paidAmount),
-                            valueSize: 14,
+                    if (enteredAmount > maxDue)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 4),
+                        child: Text(
+                          "Amount cannot exceed outstanding balance",
+                          style: TextStyle(
+                            fontSize: 9,
+                            color: Colors.red,
                           ),
                         ),
+                      ),
 
-                        Container(
-                          width: 1,
-                          height: 34,
-                          color: const Color(0xFFEDEFF2),
-                        ),
+                    const SizedBox(height: 12),
 
-                        Expanded(
-                          child: _financialColumn(
-                            label: "INSTALLMENT AMOUNT",
-                            value: currency.format(item.installAmt),
-                            alignEnd: true,
-                            valueSize: 14,
-                          ),
-                        ),
-                      ],
+                    const Text(
+                      "QUICK SELECT",
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF64748B),
+                      ),
                     ),
+                    const SizedBox(height: 7),
 
-                    const SizedBox(height: 17),
-
-                    _divider(),
-
-                    const SizedBox(height: 17),
-
-                    // ==================================================
-                    // INSTALLMENT SUMMARY
-                    // ==================================================
                     Row(
                       children: [
-
                         Expanded(
-                          child: _financialColumn(
-                            label: "TOTAL INST.",
-                            value: "$totalInstallments",
-                            valueSize: 14,
+                          child: _quickAmountButton(
+                            "₹500",
+                            500,
+                            maxDue,
+                            setSheetState,
+                            amountController,
                           ),
                         ),
-
+                        const SizedBox(width: 7),
                         Expanded(
-                          child: _financialColumn(
-                            label: "PAID INST.",
-                            value: "$paidInstallments",
-                            valueSize: 14,
-                            alignCenter: true,
+                          child: _quickAmountButton(
+                            "₹2,500",
+                            2500,
+                            maxDue,
+                            setSheetState,
+                            amountController,
                           ),
                         ),
-
+                        const SizedBox(width: 7),
                         Expanded(
-                          child: _financialColumn(
-                            label: "DUE INST.",
-                            value: "$dueInstallments",
-                            valueSize: 14,
-                            alignEnd: true,
+                          child: _quickAmountButton(
+                            "Full Due",
+                            maxDue,
+                            maxDue,
+                            setSheetState,
+                            amountController,
                           ),
                         ),
                       ],
@@ -1223,198 +936,2021 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
 
                     const SizedBox(height: 15),
 
-                    // ==================================================
-                    // PROGRESS
-                    // ==================================================
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 5,
-                        backgroundColor: const Color(0xFFEEF0F2),
-                        valueColor:
-                        AlwaysStoppedAnimation<Color>(home1),
+                    // Proceed button
+                    SizedBox(
+                      width: double.infinity,
+                      height: 43,
+                      child: ElevatedButton(
+                        onPressed: isValid
+                            ? () {
+                          _proceedButtonClick();
+                        }
+                            : null,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFEA307B),
+                          disabledBackgroundColor:
+                          const Color(0xFFE4E7EC),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Proceed to Payment",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            SizedBox(width: 7),
+                            Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 15,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
 
-                    const SizedBox(height: 7),
+                    const SizedBox(height: 9),
 
-                    Row(
-                      mainAxisAlignment:
-                      MainAxisAlignment.spaceBetween,
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-
+                        Icon(
+                          Icons.shield_outlined,
+                          color: Color(0xFF16A36A),
+                          size: 12,
+                        ),
+                        SizedBox(width: 4),
                         Text(
-                          "${(progress * 100).toStringAsFixed(1)}% paid",
+                          "Secure payment processing",
                           style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey.shade500,
+                            fontSize: 9,
+                            color: Color(0xFF8792A5),
                           ),
-                        ),
-
-                        Text(
-                          "$dueInstallments installments remaining",
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: Colors.grey.shade500,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 17),
-
-                    _divider(),
-
-                    const SizedBox(height: 14),
-
-                    // ==================================================
-                    // ACCOUNT METADATA
-                    // ==================================================
-                    Row(
-                      children: [
-
-                        Expanded(
-                          child: _financialColumn(
-                            label: "CUSTOMER ID",
-                            value: item.custId?.toString() ?? "-",
-                            valueSize: 12,
-                          ),
-                        ),
-
-                        _financialColumn(
-                          label: "BRANCH CODE",
-                          value: item.brCode?.toString() ?? "-",
-                          valueSize: 12,
-                          alignEnd: true,
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        );
+      },
+    );
+  }
+
+
+  Widget _quickAmountButton(
+      String label,
+      double amount,
+      double maxDue,
+      StateSetter setSheetState,
+      TextEditingController controller,
+      ) {
+    final valid = amount > 0 && amount <= maxDue;
+
+    return OutlinedButton(
+      onPressed: valid
+          ? () {
+        controller.text = amount.toStringAsFixed(2);
+        setSheetState(() {});
+      }
+          : null,
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        foregroundColor: const Color(0xFFEA307B),
+        side: const BorderSide(color: Color(0xFFF0B6CE)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(9),
+        ),
       ),
-    ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+  // Future<void> _showBottomBar(BuildContext context) async {
+  //   return showModalBottomSheet(
+  //     context: context,
+  //     isScrollControlled: true,
+  //     backgroundColor: Colors.transparent,
+  //     builder: (context) => Container(
+  //       decoration: const BoxDecoration(
+  //         color: white,
+  //         borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+  //       ),
+  //       child: Padding(
+  //         padding: EdgeInsets.only(
+  //           bottom: MediaQuery.of(context).viewInsets.bottom,
+  //           left: 24,
+  //           right: 24,
+  //           top: 24,
+  //         ),
+  //         child: Column(
+  //           mainAxisSize: MainAxisSize.min,
+  //           children: [
+  //             Container(
+  //               width: 40,
+  //               height: 4,
+  //               decoration: BoxDecoration(
+  //                 color: Colors.grey[300],
+  //                 borderRadius: BorderRadius.circular(2),
+  //               ),
+  //             ),
+  //             const SizedBox(height: 24),
+  //             Text(
+  //               "Enter Payment Amount",
+  //               style: GoogleFonts.poppins(
+  //                 color: home1,
+  //                 fontSize: 20,
+  //                 fontWeight: FontWeight.w700,
+  //               ),
+  //             ),
+  //             const SizedBox(height: 8),
+  //             Text(
+  //               "Maximum due: Rs. ${duemAount?.toStringAsFixed(2)}",
+  //               style: GoogleFonts.poppins(
+  //                 color: Colors.grey[600],
+  //                 fontSize: 14,
+  //               ),
+  //             ),
+  //             const SizedBox(height: 24),
+  //             Container(
+  //               decoration: BoxDecoration(
+  //                 color: Colors.grey[50],
+  //                 borderRadius: BorderRadius.circular(20),
+  //                 border: Border.all(color: home1.withValues(alpha: 0.2)),
+  //               ),
+  //               child: TextField(
+  //                 controller: amountController,
+  //                 keyboardType: TextInputType.number,
+  //                 style: GoogleFonts.poppins(
+  //                   color: home1,
+  //                   fontSize: 24,
+  //                   fontWeight: FontWeight.w700,
+  //                 ),
+  //                 textAlign: TextAlign.center,
+  //                 decoration: InputDecoration(
+  //                   prefixText: 'Rs. ',
+  //                   prefixStyle: GoogleFonts.poppins(
+  //                     color: Colors.grey[400],
+  //                     fontSize: 24,
+  //                     fontWeight: FontWeight.w600,
+  //                   ),
+  //                   border: InputBorder.none,
+  //                   contentPadding: const EdgeInsets.symmetric(
+  //                     horizontal: 16,
+  //                     vertical: 20,
+  //                   ),
+  //                 ),
+  //                 onChanged: (value) {
+  //                   int enteredAmount = int.tryParse(value) ?? 0;
+  //                   double? maxDueAmount = duemAount?.toDouble();
+  //
+  //                   if (enteredAmount > maxDueAmount!) {
+  //                     setState(() {
+  //                       amountController.text = duemAount.toString();
+  //                     });
+  //                   }
+  //                 },
+  //               ),
+  //             ),
+  //             const SizedBox(height: 24),
+  //             Row(
+  //               children: [
+  //                 Expanded(
+  //                   child: OutlinedButton(
+  //                     onPressed: () => Navigator.pop(context),
+  //                     style: OutlinedButton.styleFrom(
+  //                       padding: const EdgeInsets.symmetric(vertical: 16),
+  //                       side: BorderSide(color: home1.withValues(alpha: 0.3)),
+  //                       shape: RoundedRectangleBorder(
+  //                         borderRadius: BorderRadius.circular(16),
+  //                       ),
+  //                     ),
+  //                     child: Text(
+  //                       "Cancel",
+  //                       style: GoogleFonts.poppins(
+  //                         color: Colors.grey[600],
+  //                         fontWeight: FontWeight.w600,
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //                 const SizedBox(width: 12),
+  //                 Expanded(
+  //                   child: ElevatedButton(
+  //                     onPressed: () {
+  //                       amountController.text.toString().isNotEmpty
+  //                           ? _proceedButtonClick()
+  //                           : Navigator.pop(context);
+  //                     },
+  //                     style: ElevatedButton.styleFrom(
+  //                       backgroundColor: home1,
+  //                       foregroundColor: white,
+  //                       padding: const EdgeInsets.symmetric(vertical: 16),
+  //                       shape: RoundedRectangleBorder(
+  //                         borderRadius: BorderRadius.circular(16),
+  //                       ),
+  //                       elevation: 0,
+  //                     ),
+  //                     child: Text(
+  //                       "Proceed",
+  //                       style: GoogleFonts.poppins(
+  //                         fontWeight: FontWeight.w600,
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //             const SizedBox(height: 8),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
+  @override
 
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF4F6FA),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: Color(0xFF172B4D),
+            size: 19,
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+        centerTitle: true,
+        title: const Text(
+          "Account Details",
+          style: TextStyle(
+            color: Color(0xFF172B4D),
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      body: MultiBlocListener(
+        listeners: [
           BlocListener<PaymentBloc, PaymentState>(
-            listener: (BuildContext context, PaymentState state) {
+            listener: (context, state) {
               if (state is QrPaymentLoaderState) {
                 showProgressDialog(context);
               }
+
               if (state is QrPaymentSuccessState) {
                 Navigator.pop(context);
-                paymentOrderID = state.qrPaymentSuccess.paymentResponseSuccess.orderId;
-                selectedMethod == "Link"
-                    ? Navigator.push(
+
+                paymentOrderID =
+                    state.qrPaymentSuccess.paymentResponseSuccess.orderId;
+
+                if (selectedMethod == "Link") {
+                  Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (BuildContext context) =>
-                            PaymentLinkRequestUi(
-                              customerMobileNumber: "",
-                              paymentLink: state.qrPaymentSuccess
-                                  .paymentResponseSuccess.paymentUrl,
-                            )))
-                    :
-
-
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => NewQrCodePage(
-                      paymentSessionId: state.qrPaymentSuccess
-                          .paymentResponseSuccess.paymentUrl,
-                      amount: amountController.text,
-                      custName: widget.rdclDetailModel.customeName!,
-                      custPhone: "custNumber",
-                      custId: widget.rdclDetailModel.custId!, orderID: paymentOrderID!,
-                      merchantID: widget.rdclDetailModel.eCollectAgentMerchantID!, token: widget.rdclDetailModel.eCollectToken!,
+                      builder: (context) => PaymentLinkRequestUi(
+                        customerMobileNumber: "",
+                        paymentLink: state.qrPaymentSuccess
+                            .paymentResponseSuccess.paymentUrl,
+                      ),
                     ),
-                  ),
-                );
+                  );
+                } else {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => NewQrCodePage(
+                        paymentSessionId: state.qrPaymentSuccess
+                            .paymentResponseSuccess.paymentUrl,
+                        amount: amountController.text,
+                        custName: customerName!,
+                        custPhone: "custNumber",
+                        custId: widget.rdclDetailModel.custId!,
+                        orderID: paymentOrderID!,
+                        merchantID:
+                        widget.rdclDetailModel.eCollectAgentMerchantID!,
+                        token: widget.rdclDetailModel.eCollectToken!,
+                      ),
+                    ),
+                  );
+                }
               } else if (state is QrPaymentFailState) {
                 Navigator.pop(context);
                 Navigator.pop(context);
                 showAlertDialog(
-                    state.qrPaymentFail.paymentFailResponse.message, context);
-                //print(state.qrPaymentFail.paymentFailResponse.message);
+                  state.qrPaymentFail.paymentFailResponse.message,
+                  context,
+                );
               } else if (state is CashPaymentSuccessState) {
                 Navigator.pop(context);
                 Navigator.pop(context);
-                paymentOrderID = state.cashPaymentSuccess.cashPaymentSuccessResponse.transactionId;
-                _showSuccessMessage(state.cashPaymentSuccess.cashPaymentSuccessResponse.message);
-                // showAlert(
-                //     state.cashPaymentSuccess.cashPaymentSuccessResponse
-                //         .status ==
-                //         "Y"
-                //         ? "SUCCESS"
-                //         : "FAILED",
-                //     state.cashPaymentSuccess.cashPaymentSuccessResponse.message,
-                //     context);
+
+                paymentOrderID = state.cashPaymentSuccess
+                    .cashPaymentSuccessResponse.transactionId;
+
+                _showSuccessMessage(
+                  state.cashPaymentSuccess.cashPaymentSuccessResponse.message,
+                );
               } else if (state is CashPaymentFailState) {
                 Navigator.pop(context);
               }
             },
-            child: SizedBox(),
           ),
+        ],
+        child: BlocBuilder<RdclDuelistBloc, RdclDuelistState>(
+          builder: (context, state) {
+            if (state is RdclDueListLoaderState) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
+            if (state is! RdclDueListSuccessState) {
+              return _emptyState();
+            }
+
+            final list = state.rdclDulistSuccess
+                .rdclduesListSuccessModel.rdclDuesList1?.data;
+
+            if (list == null || list.isEmpty) {
+              return _emptyState();
+            }
+
+            final item = list.first;
+
+            customerName = item.name;
+            duemAount = item.dueAmount;
+
+            final totalInstallments =
+                int.tryParse(item.totalInstallment?.toString() ?? '0') ?? 0;
+
+            final paidInstallments =
+                int.tryParse(item.paidInstallments?.toString() ?? '0') ?? 0;
+
+            final dueInstallments =
+                int.tryParse(item.dueInstallments?.toString() ?? '0') ?? 0;
+
+            final paidAmount =
+                double.tryParse(item.paidAmount?.toString() ?? '0') ?? 0;
+
+            final progress = totalInstallments > 0
+                ? (paidInstallments / totalInstallments).clamp(0.0, 1.0)
+                : 0.0;
+
+            final currency = NumberFormat.currency(
+              locale: 'en_IN',
+              symbol: '₹',
+              decimalDigits: 2,
+            );
+
+            return SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // COMPACT ACCOUNT HEADER WITH DUE AMOUNT
+
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xFFEA307B),
+                          Color(0xFFD91D68),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(15),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFFEA307B)
+                              .withValues(alpha: 0.15),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              height: 34,
+                              width: 34,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(9),
+                              ),
+                              child: const Icon(
+                                Icons.account_balance_rounded,
+                                color: Colors.white,
+                                size: 19,
+                              ),
+                            ),
+                            const SizedBox(width: 9),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "RDCL ACCOUNT",
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.8,
+                                      color: Colors.white.withValues(alpha: 0.8),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    item.name?.trim() ?? "",
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(
+                              Icons.verified_user_outlined,
+                              color: Colors.white70,
+                              size: 18,
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 12),
+                        Container(
+                          height: 1,
+                          color: Colors.white.withValues(alpha: 0.25),
+                        ),
+                        const SizedBox(height: 10),
+
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "ACCOUNT NUMBER",
+                                    style: TextStyle(
+                                      fontSize: 8,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.6,
+                                      color: Colors.white.withValues(alpha: 0.75),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    item.accNo ?? "",
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "OPEN DATE",
+                                  style: TextStyle(
+                                    fontSize: 8,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white.withValues(alpha: 0.75),
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  _formatDate(item.openDate.toString()),
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 11),
+
+                        // DUE AMOUNT INTEGRATED INTO HEADER
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "TOTAL AMOUNT DUE",
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.5,
+                                color: Colors.white.withValues(alpha: 0.85),
+                              ),
+                            ),
+                            Text(
+                              currency.format(item.dueAmount),
+                              style: const TextStyle(
+                                fontSize: 19,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // ACCOUNT SELECTION
+
+                  // Container(
+                  //   padding: const EdgeInsets.symmetric(
+                  //     horizontal: 11,
+                  //     vertical: 8,
+                  //   ),
+                  //   decoration: BoxDecoration(
+                  //     color: Colors.white,
+                  //     borderRadius: BorderRadius.circular(12),
+                  //     border: Border.all(color: const Color(0xFFE9EDF4)),
+                  //   ),
+                  //   child: Row(
+                  //     children: [
+                  //       SizedBox(
+                  //         width: 22,
+                  //         height: 22,
+                  //         child: Checkbox(
+                  //           value: isChecked,
+                  //           onChanged: (value) {
+                  //             final selected = value ?? false;
+                  //
+                  //             setState(() {
+                  //               isChecked = selected;
+                  //             });
+                  //
+                  //             if (selected) {
+                  //               _showBottomBar(context);
+                  //             } else {
+                  //               Navigator.of(context).pop();
+                  //             }
+                  //           },
+                  //           activeColor: const Color(0xFFEA307B),
+                  //           shape: RoundedRectangleBorder(
+                  //             borderRadius: BorderRadius.circular(4),
+                  //           ),
+                  //           visualDensity: VisualDensity.compact,
+                  //         ),
+                  //       ),
+                  //       const SizedBox(width: 7),
+                  //       const Text(
+                  //         "Select this account for payment",
+                  //         style: TextStyle(
+                  //           fontSize: 11,
+                  //           fontWeight: FontWeight.w600,
+                  //           color: Color(0xFF334155),
+                  //         ),
+                  //       ),
+                  //       const Spacer(),
+                  //       Icon(
+                  //         Icons.arrow_forward_rounded,
+                  //         size: 16,
+                  //         color: isChecked
+                  //             ? const Color(0xFFEA307B)
+                  //             : const Color(0xFF94A3B8),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isChecked
+                          ? const Color(0xFFFFE5EF)
+                          : const Color(0xFFFFF5F8),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isChecked
+                            ? const Color(0xFFEA307B)
+                            : const Color(0xFFF3B5CC),
+                        width: isChecked ? 1.5 : 1,
+                      ),
+                    ),
+                    child: InkWell(
+                      onTap: () {
+                        final selected = !isChecked;
+
+                        setState(() {
+                          isChecked = selected;
+                        });
+
+                        if (selected) {
+                          _showBottomBar(context);
+                        } else {
+                          Navigator.of(context).pop();
+                        }
+                      },
+                      borderRadius: BorderRadius.circular(10),
+                      child: Row(
+                        children: [
+                          Container(
+                            height: 34,
+                            width: 34,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEA307B).withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                            child: Icon(
+                              isChecked
+                                  ? Icons.check_circle_rounded
+                                  : Icons.touch_app_rounded,
+                              color: const Color(0xFFEA307B),
+                              size: 21,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isChecked
+                                      ? "Account Selected"
+                                      : "Select Account for Payment",
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: Color(0xFFB91C5C),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  isChecked
+                                      ? "This account is ready for payment"
+                                      : "Tap here to proceed with payment",
+                                  style: const TextStyle(
+                                    fontSize: 9,
+                                    color: Color(0xFF8B5268),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(
+                            isChecked
+                                ? Icons.check_circle
+                                : Icons.arrow_forward_ios_rounded,
+                            color: const Color(0xFFEA307B),
+                            size: 18,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 13),
+
+                  const Text(
+                    "Installment Overview",
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF172B4D),
+                    ),
+                  ),
+
+                  const SizedBox(height: 9),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _statCard(
+                          title: "TOTAL",
+                          value: "$totalInstallments",
+                          subtitle: "Installments",
+                          icon: Icons.calendar_month_rounded,
+                          color: const Color(0xFF4776D0),
+                          background: const Color(0xFFEEF3FF),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _statCard(
+                          title: "PAID",
+                          value: "$paidInstallments",
+                          subtitle: "Installments",
+                          icon: Icons.check_circle_outline_rounded,
+                          color: const Color(0xFF16A36A),
+                          background: const Color(0xFFEAF8F1),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _statCard(
+                          title: "DUE",
+                          value: "$dueInstallments",
+                          subtitle: "Installments",
+                          icon: Icons.pending_actions_rounded,
+                          color: const Color(0xFFEA307B),
+                          background: const Color(0xFFFFEDF4),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 11),
+
+                  // PAYMENT PROGRESS
+
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(13),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: const Color(0xFFE9EDF4)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "Payment Progress",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFF172B4D),
+                          ),
+                        ),
+                        const SizedBox(height: 9),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              "${(progress * 100).toStringAsFixed(1)}%",
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFFEA307B),
+                              ),
+                            ),
+                            Text(
+                              "$paidInstallments of $totalInstallments paid",
+                              style: const TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: LinearProgressIndicator(
+                            value: progress,
+                            minHeight: 6,
+                            backgroundColor: const Color(0xFFF0F1F5),
+                            valueColor:
+                            const AlwaysStoppedAnimation<Color>(
+                              Color(0xFFEA307B),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 11),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _progressInfo(
+                              "Paid Amount",
+                              currency.format(paidAmount),
+                              const Color(0xFF16A36A),
+                            ),
+                            _progressInfo(
+                              "Installment",
+                              currency.format(item.installAmt),
+                              const Color(0xFF4776D0),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // ACCOUNT INFORMATION
+
+
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(13),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(color: const Color(0xFFE9EDF4)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF172B4D).withValues(alpha: 0.035),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            height: 30,
+                            width: 30,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFEAF2),
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                            child: const Icon(
+                              Icons.badge_outlined,
+                              color: Color(0xFFEA307B),
+                              size: 17,
+                            ),
+                          ),
+                          const SizedBox(width: 9),
+                          const Expanded(
+                            child: Text(
+                              "Customer Information",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF172B4D),
+                              ),
+                            ),
+                          ),
+                          const Text(
+                            "ACCOUNT DETAILS",
+                            style: TextStyle(
+                              fontSize: 8,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.5,
+                              color: Color(0xFF94A3B8),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _detailTile(
+                              icon: Icons.person_outline_rounded,
+                              label: "CUSTOMER ID",
+                              value: item.custId?.toString() ?? "-",
+                            ),
+                          ),
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: _detailTile(
+                              icon: Icons.account_tree_outlined,
+                              label: "BRANCH CODE",
+                              value: item.brCode?.toString() ?? "-",
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+// Add this helper method inside your State class.
+
+
+
+            ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+  Widget _detailTile({
+    required IconData icon,
+    required String label,
+    required String value,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F8FC),
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(
+          color: const Color(0xFFEDF0F5),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            icon,
+            size: 16,
+            color: const Color(0xFFEA307B),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 8,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.4,
+              color: Color(0xFF94A3B8),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF172B4D),
+            ),
+          ),
         ],
       ),
     );
   }
 
+// COMPACT INSTALLMENT CARD
 
-  Widget _label(String text) {
-    return Text(
-      text,
-      style: TextStyle(
-        fontSize: 9,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 0.9,
-        color: Colors.grey.shade500,
+  Widget _statCard({
+    required String title,
+    required String value,
+    required String subtitle,
+    required IconData icon,
+    required Color color,
+    required Color background,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 8,
+        vertical: 9,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE9EDF4)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: 24,
+            width: 24,
+            decoration: BoxDecoration(
+              color: background,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, color: color, size: 13),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 8,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.4,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF172B4D),
+            ),
+          ),
+          Text(
+            subtitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 8,
+              color: Color(0xFF94A3B8),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _financialColumn({
-    required String label,
-    required String value,
-    double valueSize = 14,
-    bool alignEnd = false,
-    bool alignCenter = false,
-  }) {
-    CrossAxisAlignment alignment;
+  // Widget build(BuildContext context) {
+  //   return Scaffold(
+  //     backgroundColor: const Color(0xFFF4F6FA),
+  //
+  //     appBar: AppBar(
+  //       backgroundColor: Colors.white,
+  //       elevation: 0,
+  //       surfaceTintColor: Colors.transparent,
+  //       leading: IconButton(
+  //         icon: const Icon(
+  //           Icons.arrow_back_ios_new_rounded,
+  //           color: Color(0xFF172B4D),
+  //           size: 19,
+  //         ),
+  //         onPressed: () => Navigator.pop(context),
+  //       ),
+  //       centerTitle: true,
+  //       title: const Text(
+  //         "Account Details",
+  //         style: TextStyle(
+  //           color: Color(0xFF172B4D),
+  //           fontSize: 18,
+  //           fontWeight: FontWeight.w700,
+  //         ),
+  //       ),
+  //     ),
+  //
+  //     body: MultiBlocListener(
+  //       listeners: [
+  //         BlocListener<PaymentBloc, PaymentState>(
+  //           listener: (context, state) {
+  //             if (state is QrPaymentLoaderState) {
+  //               showProgressDialog(context);
+  //             }
+  //
+  //             if (state is QrPaymentSuccessState) {
+  //               Navigator.pop(context);
+  //
+  //               paymentOrderID = state.qrPaymentSuccess
+  //                   .paymentResponseSuccess.orderId;
+  //
+  //               if (selectedMethod == "Link") {
+  //                 Navigator.push(
+  //                   context,
+  //                   MaterialPageRoute(
+  //                     builder: (context) => PaymentLinkRequestUi(
+  //                       customerMobileNumber: "",
+  //                       paymentLink: state.qrPaymentSuccess
+  //                           .paymentResponseSuccess.paymentUrl,
+  //                     ),
+  //                   ),
+  //                 );
+  //               } else {
+  //                 Navigator.push(
+  //                   context,
+  //                   MaterialPageRoute(
+  //                     builder: (context) => NewQrCodePage(
+  //                       paymentSessionId: state.qrPaymentSuccess
+  //                           .paymentResponseSuccess.paymentUrl,
+  //                       amount: amountController.text,
+  //                       custName: customerName!,
+  //                       custPhone: "custNumber",
+  //                       custId: widget.rdclDetailModel.custId!,
+  //                       orderID: paymentOrderID!,
+  //                       merchantID:
+  //                       widget.rdclDetailModel.eCollectAgentMerchantID!,
+  //                       token: widget.rdclDetailModel.eCollectToken!,
+  //                     ),
+  //                   ),
+  //                 );
+  //               }
+  //             } else if (state is QrPaymentFailState) {
+  //               Navigator.pop(context);
+  //               Navigator.pop(context);
+  //
+  //               showAlertDialog(
+  //                 state.qrPaymentFail.paymentFailResponse.message,
+  //                 context,
+  //               );
+  //             } else if (state is CashPaymentSuccessState) {
+  //               Navigator.pop(context);
+  //               Navigator.pop(context);
+  //
+  //               paymentOrderID = state.cashPaymentSuccess
+  //                   .cashPaymentSuccessResponse.transactionId;
+  //
+  //               _showSuccessMessage(
+  //                 state.cashPaymentSuccess
+  //                     .cashPaymentSuccessResponse.message,
+  //               );
+  //             } else if (state is CashPaymentFailState) {
+  //               Navigator.pop(context);
+  //             }
+  //           },
+  //         ),
+  //       ],
+  //
+  //       child: BlocBuilder<RdclDuelistBloc, RdclDuelistState>(
+  //         builder: (context, state) {
+  //
+  //           if (state is RdclDueListLoaderState) {
+  //             return const Center(
+  //               child: CircularProgressIndicator(),
+  //             );
+  //           }
+  //
+  //           if (state is! RdclDueListSuccessState) {
+  //             return _emptyState();
+  //           }
+  //
+  //           final list = state
+  //               .rdclDulistSuccess
+  //               .rdclduesListSuccessModel
+  //               .rdclDuesList1
+  //               ?.data;
+  //
+  //           if (list == null || list.isEmpty) {
+  //             return _emptyState();
+  //           }
+  //
+  //           final item = list.first;
+  //
+  //           customerName = item.name;
+  //           duemAount = item.dueAmount;
+  //
+  //           final totalInstallments =
+  //               int.tryParse(item.totalInstallment?.toString() ?? '0') ?? 0;
+  //
+  //           final paidInstallments =
+  //               int.tryParse(item.paidInstallments?.toString() ?? '0') ?? 0;
+  //
+  //           final dueInstallments =
+  //               int.tryParse(item.dueInstallments?.toString() ?? '0') ?? 0;
+  //
+  //           final paidAmount =
+  //               double.tryParse(item.paidAmount?.toString() ?? '0') ?? 0;
+  //
+  //           final progress = totalInstallments > 0
+  //               ? (paidInstallments / totalInstallments).clamp(0.0, 1.0)
+  //               : 0.0;
+  //
+  //           final currency = NumberFormat.currency(
+  //             locale: 'en_IN',
+  //             symbol: '₹',
+  //             decimalDigits: 2,
+  //           );
+  //
+  //           return SingleChildScrollView(
+  //             physics: const BouncingScrollPhysics(),
+  //             padding: const EdgeInsets.fromLTRB(12, 12, 12, 20),
+  //
+  //             child: Column(
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //
+  //                 // ==========================================
+  //                 // ACCOUNT HEADER - GRADIENT CARD
+  //                 // ==========================================
+  //
+  //                 Container(
+  //                   width: double.infinity,
+  //                   padding: const EdgeInsets.all(19),
+  //                   decoration: BoxDecoration(
+  //                     gradient: const LinearGradient(
+  //                       colors: [
+  //                         Color(0xFFEA307B),
+  //                         Color(0xFFD91D68),
+  //                       ],
+  //                       begin: Alignment.topLeft,
+  //                       end: Alignment.bottomRight,
+  //                     ),
+  //                     borderRadius: BorderRadius.circular(20),
+  //                     boxShadow: [
+  //                       BoxShadow(
+  //                         color: const Color(0xFFEA307B)
+  //                             .withValues(alpha: 0.20),
+  //                         blurRadius: 18,
+  //                         offset: const Offset(0, 7),
+  //                       ),
+  //                     ],
+  //                   ),
+  //
+  //                   child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //
+  //                       Row(
+  //                         children: [
+  //                           Container(
+  //                             height: 42,
+  //                             width: 42,
+  //                             decoration: BoxDecoration(
+  //                               color: Colors.white.withValues(alpha: 0.18),
+  //                               borderRadius: BorderRadius.circular(12),
+  //                             ),
+  //                             child: const Icon(
+  //                               Icons.account_balance_rounded,
+  //                               color: Colors.white,
+  //                               size: 22,
+  //                             ),
+  //                           ),
+  //
+  //                           const SizedBox(width: 12),
+  //
+  //                           Expanded(
+  //                             child: Column(
+  //                               crossAxisAlignment:
+  //                               CrossAxisAlignment.start,
+  //                               children: [
+  //                                 Text(
+  //                                   "RDCL ACCOUNT",
+  //                                   style: TextStyle(
+  //                                     fontSize: 10,
+  //                                     fontWeight: FontWeight.w800,
+  //                                     letterSpacing: 1.2,
+  //                                     color: Colors.white.withValues(
+  //                                       alpha: 0.8,
+  //                                     ),
+  //                                   ),
+  //                                 ),
+  //
+  //                                 const SizedBox(height: 4),
+  //
+  //                                 Text(
+  //                                   item.name?.trim() ?? "",
+  //                                   maxLines: 1,
+  //                                   overflow: TextOverflow.ellipsis,
+  //                                   style: const TextStyle(
+  //                                     fontSize: 16,
+  //                                     fontWeight: FontWeight.w700,
+  //                                     color: Colors.white,
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //
+  //                           const Icon(
+  //                             Icons.verified_user_outlined,
+  //                             color: Colors.white70,
+  //                             size: 21,
+  //                           ),
+  //                         ],
+  //                       ),
+  //
+  //                       const SizedBox(height: 22),
+  //
+  //                       Container(
+  //                         height: 1,
+  //                         color: Colors.white.withValues(alpha: 0.25),
+  //                       ),
+  //
+  //                       const SizedBox(height: 11),
+  //
+  //                       Row(
+  //                         crossAxisAlignment: CrossAxisAlignment.start,
+  //                         children: [
+  //
+  //                           Expanded(
+  //                             child: Column(
+  //                               crossAxisAlignment:
+  //                               CrossAxisAlignment.start,
+  //                               children: [
+  //                                 Text(
+  //                                   "ACCOUNT NUMBER",
+  //                                   style: TextStyle(
+  //                                     fontSize: 9,
+  //                                     fontWeight: FontWeight.w700,
+  //                                     letterSpacing: 0.8,
+  //                                     color: Colors.white.withValues(
+  //                                       alpha: 0.75,
+  //                                     ),
+  //                                   ),
+  //                                 ),
+  //
+  //                                 const SizedBox(height: 6),
+  //
+  //                                 Text(
+  //                                   item.accNo ?? "",
+  //                                   style: const TextStyle(
+  //                                     fontSize: 17,
+  //                                     fontWeight: FontWeight.w800,
+  //                                     letterSpacing: 0.5,
+  //                                     color: Colors.white,
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //
+  //                           const SizedBox(width: 10),
+  //
+  //                           Column(
+  //                             crossAxisAlignment: CrossAxisAlignment.end,
+  //                             children: [
+  //                               Text(
+  //                                 "OPEN DATE",
+  //                                 style: TextStyle(
+  //                                   fontSize: 9,
+  //                                   fontWeight: FontWeight.w700,
+  //                                   letterSpacing: 0.8,
+  //                                   color: Colors.white.withValues(
+  //                                     alpha: 0.75,
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //
+  //                               const SizedBox(height: 7),
+  //
+  //                               Text(
+  //                                 _formatDate(item.openDate.toString()),
+  //                                 style: const TextStyle(
+  //                                   fontSize: 12,
+  //                                   fontWeight: FontWeight.w700,
+  //                                   color: Colors.white,
+  //                                 ),
+  //                               ),
+  //                             ],
+  //                           ),
+  //                         ],
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //
+  //                 const SizedBox(height: 17),
+  //
+  //                 // ==========================================
+  //                 // AMOUNT DUE CARD
+  //                 // ==========================================
+  //
+  //                 Container(
+  //                   width: double.infinity,
+  //                   padding: const EdgeInsets.all(18),
+  //                   decoration: BoxDecoration(
+  //                     color: Colors.white,
+  //                     borderRadius: BorderRadius.circular(18),
+  //                     border: Border.all(
+  //                       color: const Color(0xFFE9EDF4),
+  //                     ),
+  //                     boxShadow: [
+  //                       BoxShadow(
+  //                         color: const Color(0xFF172B4D)
+  //                             .withValues(alpha: 0.035),
+  //                         blurRadius: 12,
+  //                         offset: const Offset(0, 4),
+  //                       ),
+  //                     ],
+  //                   ),
+  //
+  //                   child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                         children: [
+  //                           const Text(
+  //                             "TOTAL AMOUNT DUE",
+  //                             style: TextStyle(
+  //                               fontSize: 10,
+  //                               fontWeight: FontWeight.w800,
+  //                               letterSpacing: 0.8,
+  //                               color: Color(0xFF64748B),
+  //                             ),
+  //                           ),
+  //
+  //                           Container(
+  //                             padding: const EdgeInsets.symmetric(
+  //                               horizontal: 9,
+  //                               vertical: 5,
+  //                             ),
+  //                             decoration: BoxDecoration(
+  //                               color: const Color(0xFFFFF3E5),
+  //                               borderRadius: BorderRadius.circular(20),
+  //                             ),
+  //                             child: const Row(
+  //                               children: [
+  //                                 Icon(
+  //                                   Icons.access_time_rounded,
+  //                                   color: Color(0xFFDF8A25),
+  //                                   size: 12,
+  //                                 ),
+  //                                 SizedBox(width: 4),
+  //                                 Text(
+  //                                   "Payment Pending",
+  //                                   style: TextStyle(
+  //                                     color: Color(0xFFDF8A25),
+  //                                     fontSize: 9,
+  //                                     fontWeight: FontWeight.w700,
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //
+  //                       const SizedBox(height: 8),
+  //
+  //                       Text(
+  //                         currency.format(item.dueAmount),
+  //                         style: const TextStyle(
+  //                           fontSize: 29,
+  //                           fontWeight: FontWeight.w800,
+  //                           color: Color(0xFF172B4D),
+  //                           letterSpacing: -0.6,
+  //                         ),
+  //                       ),
+  //
+  //                       const SizedBox(height: 15),
+  //
+  //                       Container(
+  //                         height: 1,
+  //                         color: const Color(0xFFEDEFF2),
+  //                       ),
+  //
+  //                       const SizedBox(height: 12),
+  //
+  //                       InkWell(
+  //                         onTap: () {
+  //                           if (!isChecked) {
+  //                             setState(() {
+  //                               isChecked = true;
+  //                             });
+  //                             _showBottomBar(context);
+  //                           } else {
+  //                             setState(() {
+  //                               isChecked = false;
+  //                             });
+  //                             Navigator.of(context).pop();
+  //                           }
+  //                         },
+  //
+  //                         borderRadius: BorderRadius.circular(10),
+  //
+  //                         child: Row(
+  //                           children: [
+  //
+  //                             SizedBox(
+  //                               width: 22,
+  //                               height: 22,
+  //                               child: Checkbox(
+  //                                 value: isChecked,
+  //                                 onChanged: (value) {
+  //                                   setState(() {
+  //                                     isChecked = value ?? false;
+  //                                   });
+  //
+  //                                   if (isChecked) {
+  //                                     _showBottomBar(context);
+  //                                   } else {
+  //                                     Navigator.of(context).pop();
+  //                                   }
+  //                                 },
+  //                                 activeColor: const Color(0xFFEA307B),
+  //                                 shape: RoundedRectangleBorder(
+  //                                   borderRadius: BorderRadius.circular(5),
+  //                                 ),
+  //                                 visualDensity: VisualDensity.compact,
+  //                               ),
+  //                             ),
+  //
+  //                             const SizedBox(width: 8),
+  //
+  //                             const Text(
+  //                               "Select this account",
+  //                               style: TextStyle(
+  //                                 fontSize: 12,
+  //                                 fontWeight: FontWeight.w700,
+  //                                 color: Color(0xFF334155),
+  //                               ),
+  //                             ),
+  //
+  //                             const Spacer(),
+  //
+  //                             Icon(
+  //                               Icons.arrow_forward_rounded,
+  //                               color: isChecked
+  //                                   ? const Color(0xFFEA307B)
+  //                                   : const Color(0xFF94A3B8),
+  //                               size: 17,
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //
+  //                 const SizedBox(height: 14),
+  //
+  //                 // ==========================================
+  //                 // INSTALLMENT STATISTICS
+  //                 // ==========================================
+  //
+  //                 const Text(
+  //                   "Installment Overview",
+  //                   style: TextStyle(
+  //                     fontSize: 15,
+  //                     fontWeight: FontWeight.w800,
+  //                     color: Color(0xFF172B4D),
+  //                   ),
+  //                 ),
+  //
+  //                 const SizedBox(height: 12),
+  //
+  //                 Row(
+  //                   children: [
+  //
+  //                     Expanded(
+  //                       child: _statCard(
+  //                         title: "TOTAL",
+  //                         value: "$totalInstallments",
+  //                         subtitle: "Installments",
+  //                         icon: Icons.calendar_month_rounded,
+  //                         color: const Color(0xFF4776D0),
+  //                         background: const Color(0xFFEEF3FF),
+  //                       ),
+  //                     ),
+  //
+  //                     const SizedBox(width: 9),
+  //
+  //                     Expanded(
+  //                       child: _statCard(
+  //                         title: "PAID",
+  //                         value: "$paidInstallments",
+  //                         subtitle: "Installments",
+  //                         icon: Icons.check_circle_outline_rounded,
+  //                         color: const Color(0xFF16A36A),
+  //                         background: const Color(0xFFEAF8F1),
+  //                       ),
+  //                     ),
+  //
+  //                     const SizedBox(width: 9),
+  //
+  //                     Expanded(
+  //                       child: _statCard(
+  //                         title: "DUE",
+  //                         value: "$dueInstallments",
+  //                         subtitle: "Installments",
+  //                         icon: Icons.pending_actions_rounded,
+  //                         color: const Color(0xFFEA307B),
+  //                         background: const Color(0xFFFFEDF4),
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //
+  //                 const SizedBox(height: 12),
+  //
+  //                 // ==========================================
+  //                 // PAYMENT PROGRESS
+  //                 // ==========================================
+  //
+  //                 Container(
+  //                   width: double.infinity,
+  //                   padding: const EdgeInsets.all(18),
+  //                   decoration: BoxDecoration(
+  //                     color: Colors.white,
+  //                     borderRadius: BorderRadius.circular(18),
+  //                     border: Border.all(
+  //                       color: const Color(0xFFE9EDF4),
+  //                     ),
+  //                     boxShadow: [
+  //                       BoxShadow(
+  //                         color: const Color(0xFF172B4D)
+  //                             .withValues(alpha: 0.03),
+  //                         blurRadius: 10,
+  //                         offset: const Offset(0, 3),
+  //                       ),
+  //                     ],
+  //                   ),
+  //
+  //                   child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //
+  //                       const Text(
+  //                         "Payment Progress",
+  //                         style: TextStyle(
+  //                           fontSize: 14,
+  //                           fontWeight: FontWeight.w800,
+  //                           color: Color(0xFF172B4D),
+  //                         ),
+  //                       ),
+  //
+  //                       const SizedBox(height: 15),
+  //
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                         crossAxisAlignment: CrossAxisAlignment.end,
+  //                         children: [
+  //
+  //                           Text(
+  //                             "${(progress * 100).toStringAsFixed(1)}%",
+  //                             style: const TextStyle(
+  //                               fontSize: 27,
+  //                               fontWeight: FontWeight.w800,
+  //                               color: Color(0xFFEA307B),
+  //                             ),
+  //                           ),
+  //
+  //                           Text(
+  //                             "$paidInstallments of $totalInstallments paid",
+  //                             style: const TextStyle(
+  //                               fontSize: 10,
+  //                               fontWeight: FontWeight.w600,
+  //                               color: Color(0xFF64748B),
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //
+  //                       const SizedBox(height: 12),
+  //
+  //                       ClipRRect(
+  //                         borderRadius: BorderRadius.circular(20),
+  //                         child: LinearProgressIndicator(
+  //                           value: progress,
+  //                           minHeight: 9,
+  //                           backgroundColor: const Color(0xFFF0F1F5),
+  //                           valueColor:
+  //                           const AlwaysStoppedAnimation<Color>(
+  //                             Color(0xFFEA307B),
+  //                           ),
+  //                         ),
+  //                       ),
+  //
+  //                       const SizedBox(height: 16),
+  //
+  //                       Row(
+  //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                         children: [
+  //
+  //                           _progressInfo(
+  //                             "Paid Amount",
+  //                             currency.format(paidAmount),
+  //                             const Color(0xFF16A36A),
+  //                           ),
+  //
+  //                           _progressInfo(
+  //                             "Installment",
+  //                             currency.format(item.installAmt),
+  //                             const Color(0xFF4776D0),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //
+  //                 const SizedBox(height: 18),
+  //
+  //                 // ==========================================
+  //                 // CUSTOMER INFORMATION
+  //                 // ==========================================
+  //
+  //                 Container(
+  //                   width: double.infinity,
+  //                   padding: const EdgeInsets.all(18),
+  //                   decoration: BoxDecoration(
+  //                     color: Colors.white,
+  //                     borderRadius: BorderRadius.circular(18),
+  //                     border: Border.all(
+  //                       color: const Color(0xFFE9EDF4),
+  //                     ),
+  //                   ),
+  //
+  //                   child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //
+  //                       const Row(
+  //                         children: [
+  //                           Icon(
+  //                             Icons.person_outline_rounded,
+  //                             color: Color(0xFFEA307B),
+  //                             size: 19,
+  //                           ),
+  //                           SizedBox(width: 8),
+  //                           Text(
+  //                             "Account Information",
+  //                             style: TextStyle(
+  //                               fontSize: 14,
+  //                               fontWeight: FontWeight.w800,
+  //                               color: Color(0xFF172B4D),
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //
+  //                       const SizedBox(height: 17),
+  //
+  //                       _infoRow(
+  //                         "Customer ID",
+  //                         item.custId?.toString() ?? "-",
+  //                       ),
+  //
+  //                       const SizedBox(height: 13),
+  //
+  //                       _divider(),
+  //
+  //                       const SizedBox(height: 13),
+  //
+  //                       _infoRow(
+  //                         "Branch Code",
+  //                         item.brCode?.toString() ?? "-",
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           );
+  //         },
+  //       ),
+  //     ),
+  //   );
+  // }
+  //
+  //
+  // Widget _statCard({
+  //   required String title,
+  //   required String value,
+  //   required String subtitle,
+  //   required IconData icon,
+  //   required Color color,
+  //   required Color background,
+  // }) {
+  //   return Container(
+  //     padding: const EdgeInsets.symmetric(
+  //       horizontal: 8,
+  //       vertical: 10,
+  //     ),
+  //     decoration: BoxDecoration(
+  //       color: Colors.white,
+  //       borderRadius: BorderRadius.circular(15),
+  //       border: Border.all(
+  //         color: const Color(0xFFE9EDF4),
+  //       ),
+  //     ),
+  //     child: Column(
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         Container(
+  //           height: 25,
+  //           width: 25,
+  //           decoration: BoxDecoration(
+  //             color: background,
+  //             borderRadius: BorderRadius.circular(9),
+  //           ),
+  //           child: Icon(
+  //             icon,
+  //             color: color,
+  //             size: 14,
+  //           ),
+  //         ),
+  //
+  //         const SizedBox(height: 12),
+  //
+  //         Text(
+  //           title,
+  //           style: TextStyle(
+  //             fontSize: 8,
+  //             fontWeight: FontWeight.w800,
+  //             letterSpacing: 0.5,
+  //             color: color,
+  //           ),
+  //         ),
+  //
+  //         const SizedBox(height: 3),
+  //
+  //         Text(
+  //           value,
+  //           style: const TextStyle(
+  //             fontSize: 19,
+  //             fontWeight: FontWeight.w800,
+  //             color: Color(0xFF172B4D),
+  //           ),
+  //         ),
+  //
+  //         const SizedBox(height: 2),
+  //
+  //         Text(
+  //           subtitle,
+  //           maxLines: 1,
+  //           overflow: TextOverflow.ellipsis,
+  //           style: const TextStyle(
+  //             fontSize: 8,
+  //             color: Color(0xFF94A3B8),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
-    if (alignEnd) {
-      alignment = CrossAxisAlignment.end;
-    } else if (alignCenter) {
-      alignment = CrossAxisAlignment.center;
-    } else {
-      alignment = CrossAxisAlignment.start;
-    }
+  Widget _progressInfo(
+      String label,
+      String value,
+      Color color,
+      ) {
+    return Flexible(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                height: 7,
+                width: 7,
+                decoration: BoxDecoration(
+                  color: color,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 10,
+                    color: Color(0xFF64748B),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
 
-    return Column(
-      crossAxisAlignment: alignment,
+          const SizedBox(height: 5),
+
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF172B4D),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _infoRow(String label, String value) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _label(label),
-        const SizedBox(height: 5),
         Text(
-          value,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: valueSize,
-            fontWeight: FontWeight.w700,
-            color: const Color(0xFF30363D),
+          label,
+          style: const TextStyle(
+            fontSize: 12,
+            color: Color(0xFF64748B),
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: const TextStyle(
+              fontSize: 12,
+              color: Color(0xFF172B4D),
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],
     );
   }
+
+  Widget _emptyState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(25),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              "assets/images/no_data.png",
+              height: 125,
+              opacity: const AlwaysStoppedAnimation(0.3),
+            ),
+            const SizedBox(height: 15),
+            const Icon(
+              Icons.warning_amber_rounded,
+              size: 25,
+              color: Color(0xFFEA307B),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              "No Details Found",
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF172B4D),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              "Account Number: ${widget.rdclDetailModel.customerAccountNumber}",
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 11,
+                color: Color(0xFF64748B),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Widget _label(String text) {
+  //   return Text(
+  //     text,
+  //     style: TextStyle(
+  //       fontSize: 9,
+  //       fontWeight: FontWeight.w800,
+  //       letterSpacing: 0.9,
+  //       color: Colors.grey.shade500,
+  //     ),
+  //   );
+  // }
+
+  // Widget _financialColumn({
+  //   required String label,
+  //   required String value,
+  //   double valueSize = 14,
+  //   bool alignEnd = false,
+  //   bool alignCenter = false,
+  // })
+  // {
+  //   CrossAxisAlignment alignment;
+  //
+  //   if (alignEnd) {
+  //     alignment = CrossAxisAlignment.end;
+  //   } else if (alignCenter) {
+  //     alignment = CrossAxisAlignment.center;
+  //   } else {
+  //     alignment = CrossAxisAlignment.start;
+  //   }
+  //
+  //   return Column(
+  //     crossAxisAlignment: alignment,
+  //     children: [
+  //       _label(label),
+  //       const SizedBox(height: 5),
+  //       Text(
+  //         value,
+  //         maxLines: 2,
+  //         overflow: TextOverflow.ellipsis,
+  //         style: TextStyle(
+  //           fontSize: valueSize,
+  //           fontWeight: FontWeight.w700,
+  //           color: const Color(0xFF30363D),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 
   Widget _divider() {
     return Container(
@@ -1423,7 +2959,37 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
     );
   }
 
-  Widget _financialLabel(String text) {
+  String _formatDate(String? date) {
+    if (date == null || date.isEmpty) return "-";
+
+    try {
+      final parsed = DateTime.parse(date);
+
+      const months = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+      return "${parsed.day} ${months[parsed.month - 1]} ${parsed.year}";
+    } catch (_) {
+      return date;
+    }
+  }
+
+}
+
+
+/*  Widget _financialLabel(String text) {
     return Text(
       text,
       style: TextStyle(
@@ -1465,36 +3031,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
         ),
       ],
     );
-  }
-  String _formatDate(String? date) {
-    if (date == null || date.isEmpty) return "-";
-
-    try {
-      final parsed = DateTime.parse(date);
-
-      const months = [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec",
-      ];
-
-      return "${parsed.day} ${months[parsed.month - 1]} ${parsed.year}";
-    } catch (_) {
-      return date;
-    }
-  }
-
-}
-
+  }*/
 /*    Padding(
             padding: const EdgeInsets.all(16),
             child: BlocBuilder<RdclDuelistBloc, RdclDuelistState>(

@@ -29,8 +29,8 @@ class TransactionReportRepository {
 
   Future<TransactionReport> getTransactionReportByMerchantId(
       String merchantID, String eCollectToken) async {
-    //if(merchantID == "22"){
-    if(merchantID == "28"){
+    if(merchantID == uatAgentID){
+    //if(merchantID == "28"){
         baseUrl = uatUrl;
       }else{
         baseUrl = liveUrl;
@@ -58,8 +58,8 @@ class TransactionReportRepository {
 
   Future<TransactionReport> getTransactionReportByMerchantIdDateStatus(
       String merchantID, String fromDate, String toDate, String status,String eCollectToken) async {
-    //if(merchantID == "22"){
-    if(merchantID == "28"){
+    if(merchantID == uatAgentID){
+    //if(merchantID == "28"){
       baseUrl = uatUrl;
     }else{
       baseUrl = liveUrl;
