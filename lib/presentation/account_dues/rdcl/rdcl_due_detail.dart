@@ -60,6 +60,8 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
   String? selectedMethod;
   String? paymentOrderID;
   String? customerName;
+  bool iscustListDialog = false;
+
 
   @override
   void initState() {
@@ -101,7 +103,348 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
     );
   }
 
+
+
   void _proceedButtonClick() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black54,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(30),
+        ),
+      ),
+      builder: (sheetContext) {
+        return Container(
+          decoration: const BoxDecoration(
+            color: Color(0xFFF8F9FC),
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(30),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 24,
+              right: 24,
+              top: 12,
+              bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 20,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Drag indicator
+                Container(
+                  height: 5,
+                  width: 42,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                // Header
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      "Choose Payment",
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF17213B),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(sheetContext),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        size: 20,
+                      ),
+                      style: IconButton.styleFrom(
+                        backgroundColor: const Color(0xFFEAECF2),
+                        foregroundColor: const Color(0xFF45516B),
+                        padding: const EdgeInsets.all(7),
+                        minimumSize: const Size(34, 34),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 18),
+
+                // Section title
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "SELECT PAYMENT METHOD",
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.8,
+                      color: Color(0xFF7B8499),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                // QR PAYMENT
+                _fintechPaymentOption(
+                  icon: Icons.qr_code_rounded,
+                  title: "Pay via QR Code",
+                  subtitle: "Generate QR for instant payment",
+                  iconColor: const Color(0xFF6845C5),
+                  iconBackground: const Color(0xFFEDE9FF),
+                  onTap: () async {
+                    selectedMethod = "QR";
+
+                    context.read<PaymentBloc>().add(
+                      QrPaymentEvent(
+                        QrPaymentRequestModel(
+                          agentDetails: AgentDetails(
+                            agentName: widget.rdclDetailModel
+                                .eCollectMerchantName!,
+                            agentId: widget.rdclDetailModel
+                                .eCollectAgentId!,
+                            agentOrginId: widget.rdclDetailModel
+                                .eCollectAgentOriginId!,
+                            agentPhone: widget.rdclDetailModel
+                                .eCollectAgentNumber!,
+                            agentEmail: widget.rdclDetailModel
+                                .eCollectAgentEmail!,
+                            agentBranch: int.parse(
+                              widget.rdclDetailModel
+                                  .eCollectAgentBranchCode!,
+                            ),
+                          ),
+                          customerDetails: CustomerDetails(
+                            customerName: customerName!,
+                            customerPhone: widget.rdclDetailModel
+                                .eCollectAgentNumber!,
+                            customerAccno: widget.rdclDetailModel
+                                .customerAccountNumber!,
+                            customerId: widget.rdclDetailModel.custId!,
+                            customerEmail: widget.rdclDetailModel
+                                .eCollectAgentEmail!,
+                          ),
+                          collectionType: widget.rdclDetailModel
+                              .eCollectCollectionType!,
+                          amount: double.parse(amountController.text),
+                          note: 'Payment for Order',
+                          qrSource: 'MOB',
+                          source: 'COLLECTION',
+                          merchantId: int.parse(
+                            widget.rdclDetailModel
+                                .eCollectAgentMerchantID!,
+                          ),
+                        ),
+                        widget.rdclDetailModel.eCollectToken!,
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 8),
+
+                // CASH PAYMENT
+                _fintechPaymentOption(
+                  icon: Icons.account_balance_wallet_rounded,
+                  title: "Cash Payment",
+                  subtitle: "Record cash received from customer",
+                  iconColor: const Color(0xFF159B69),
+                  iconBackground: const Color(0xFFE1F8EF),
+                  onTap: () {
+                    selectedMethod = "CASH";
+
+                    Navigator.pop(sheetContext);
+
+                    paymentConfirmation(
+                      context,
+                      customerName!,
+                      widget.rdclDetailModel.customerAccountNumber!,
+                      widget.rdclDetailModel.custId!,
+                      "",
+                      amountController.text,
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 8),
+
+                // PAYMENT LINK
+                _fintechPaymentOption(
+                  icon: Icons.link_rounded,
+                  title: "Send Payment Link",
+                  subtitle: "Share payment link with customer",
+                  iconColor: const Color(0xFF2478D4),
+                  iconBackground: const Color(0xFFE3F1FF),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+
+                    context.read<PaymentBloc>().add(
+                      LinkPaymentEvent(
+                        QrPaymentRequestModel(
+                          agentDetails: AgentDetails(
+                            agentName: widget.rdclDetailModel
+                                .eCollectMerchantName!,
+                            agentId: widget.rdclDetailModel
+                                .eCollectAgentId!,
+                            agentOrginId: widget.rdclDetailModel
+                                .eCollectAgentOriginId!,
+                            agentPhone: widget.rdclDetailModel
+                                .eCollectAgentNumber!,
+                            agentEmail: widget.rdclDetailModel
+                                .eCollectAgentEmail!,
+                            agentBranch: int.parse(
+                              widget.rdclDetailModel
+                                  .eCollectAgentBranchCode!,
+                            ),
+                          ),
+                          customerDetails: CustomerDetails(
+                            customerName: customerName!,
+                            customerPhone: widget.rdclDetailModel
+                                .eCollectAgentNumber!,
+                            customerAccno: widget.rdclDetailModel
+                                .customerAccountNumber!,
+                            customerId: widget.rdclDetailModel.custId!,
+                            customerEmail: widget.rdclDetailModel
+                                .eCollectAgentEmail!,
+                          ),
+                          collectionType: widget.rdclDetailModel
+                              .eCollectCollectionType!,
+                          amount: double.parse(amountController.text),
+                          note: 'Payment for Order',
+                          qrSource: 'MOB',
+                          source: 'COLLECTION',
+                          merchantId: int.parse(
+                            widget.rdclDetailModel
+                                .eCollectAgentMerchantID!,
+                          ),
+                        ),
+                        widget.rdclDetailModel.eCollectToken!,
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 18),
+
+                // Security footer
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.lock_rounded,
+                      size: 13,
+                      color: Color(0xFF929BAE),
+                    ),
+                    SizedBox(width: 6),
+                    Text(
+                      "Secure payment processing",
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF929BAE),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+
+
+
+
+  Widget _fintechPaymentOption({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Color iconColor,
+    required Color iconBackground,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(15),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(15),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 9,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(
+              color: const Color(0xFFE9ECF3),
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                height: 38,
+                width: 38,
+                decoration: BoxDecoration(
+                  color: iconBackground,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  icon,
+                  color: iconColor,
+                  size: 22,
+                ),
+              ),
+
+              const SizedBox(width: 12),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF202A43),
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Color(0xFF8992A5),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 13,
+                color: Color(0xFF9AA2B2),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+
+/*  void _proceedButtonClick() {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -301,7 +644,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
         );
       },
     );
-  }
+  }*/
 
 //==============================================================================
   void _showSuccessMessage(String? message) {
@@ -516,176 +859,300 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
 //===============================================================================
 
   Future<void> paymentConfirmation(
-    BuildContext context,
-    String name,
-    String accNo,
-    String custId,
-    String email,
-    String amt,
-  )
-  {
+      BuildContext context,
+      String name,
+      String accNo,
+      String custId,
+      String email,
+      String amt,
+      ) {
     return showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (BuildContext context) {
+      builder: (dialogContext) {
         return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(32),
-          ),
-          elevation: 0,
           backgroundColor: Colors.transparent,
+          elevation: 0,
+          insetPadding: const EdgeInsets.symmetric(horizontal: 28),
           child: Container(
-            padding: const EdgeInsets.all(28),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: white,
-              borderRadius: BorderRadius.circular(32),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 30,
-                  offset: const Offset(0, 10),
-                ),
-              ],
+              color: const Color(0xFFF8F9FC),
+              borderRadius: BorderRadius.circular(24),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Animated icon
+
+                // Close button
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: InkWell(
+                    onTap: () => Navigator.pop(dialogContext),
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFEAECF2),
+                        shape: BoxShape.circle,
+                      ),
+                      child:  Icon(
+                        Icons.close_rounded,
+                        size: 18,
+                        color: Color(0xFF737D91),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Payment icon
                 Container(
-                  width: 90,
-                  height: 90,
+                  height: 58,
+                  width: 58,
                   decoration: BoxDecoration(
-                    color: Colors.red.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
+                    color: home1.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(18),
                   ),
                   child: const Icon(
-                    Icons.payment,
-                    color: Colors.red,
-                    size: 45,
+                    Icons.account_balance_wallet_rounded,
+                    color: home1,
+                    size: 29,
                   ),
                 ),
-                const SizedBox(height: 20),
 
-                Text(
-                  "Confirm Payment",
-                  style: GoogleFonts.poppins(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.grey[800],
-                  ),
-                ),
                 const SizedBox(height: 12),
 
+                // Title
+                const Text(
+                  "Confirm Payment",
+                  style: TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF17213B),
+                  ),
+                ),
+
+                const SizedBox(height: 4),
+
+                const Text(
+                  "Please review the payment details",
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF8992A5),
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+
+                // Payment details card
+
+
                 Container(
-                  padding: const EdgeInsets.all(16),
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 13,
+                    vertical: 11,
+                  ),
                   decoration: BoxDecoration(
-                    color: Colors.grey[50],
-                    borderRadius: BorderRadius.circular(20),
+                    color: const Color(0xFFF0F1F7),
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(
+                      color: const Color(0xFFE5E7EF),
+                    ),
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildConfirmationRow("Customer", name),
-                      const SizedBox(height: 10),
-                      _buildConfirmationRow("Amount", "Rs. $amt",
-                          isAmount: true),
+                      const Text(
+                        "PAYMENT DETAILS",
+                        style: TextStyle(
+                          color: Color(0xFF8992A5),
+                          fontSize: 9,
+                          letterSpacing: 0.8,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            "Customer",
+                            style: TextStyle(
+                              color: Color(0xFF737D91),
+                              fontSize: 11,
+                            ),
+                          ),
+                          Flexible(
+                            child: Text(
+                              name,
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                color: Color(0xFF202A43),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      const Divider(
+                        color: Color(0xFFDDE1EB),
+                        height: 1,
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                           Text(
+                            "Total Amount",
+                            style: TextStyle(
+                              color: Color(0xFF737D91),
+                              fontSize: 11,
+                            ),
+                          ),
+                          Text(
+                            "₹ $amt",
+                            style: const TextStyle(
+                              color: home1,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
 
-                Text(
+
+
+                const SizedBox(height: 17),
+
+                const Text(
                   "Do you wish to proceed with the payment?",
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins(
-                    color: Colors.grey[600],
-                    fontSize: 15,
-                    height: 1.5,
+                  style: TextStyle(
+                    color: Color(0xFF737D91),
+                    fontSize: 12,
                   ),
                 ),
-                const SizedBox(height: 28),
 
+                const SizedBox(height: 20),
+
+                // Action buttons
                 Row(
                   children: [
-                    // Cancel button
+
+                    // Cancel
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () => Navigator.pop(context),
+                        onPressed: () {
+                          Navigator.pop(dialogContext);
+                        },
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          side: BorderSide(color: home1.withValues(alpha: 0.3)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 13,
                           ),
-                          backgroundColor: Colors.transparent,
+                          side: const BorderSide(
+                            color: Color(0xFFDDE1EB),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
-                        child: Text(
-                          "No, Cancel",
-                          style: GoogleFonts.poppins(
-                            color: Colors.grey[600],
+                        child: const Text(
+                          "Cancel",
+                          style: TextStyle(
+                            color: Color(0xFF68738A),
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
 
-                    // Confirm button
+                    const SizedBox(width: 10),
+
+                    // Confirm payment
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () {
-                          context.read<PaymentBloc>().add(CashPaymentEvent(
+                          context.read<PaymentBloc>().add(
+                            CashPaymentEvent(
                               QrPaymentRequestModel(
-                                  agentDetails: AgentDetails(
-                                      agentName: widget.rdclDetailModel.eCollectMerchantName!,
-                                      agentId: widget.rdclDetailModel.eCollectAgentId!,
-                                      agentOrginId: widget.rdclDetailModel.eCollectAgentOriginId!,
-                                      agentPhone: widget.rdclDetailModel.eCollectAgentNumber!,
-                                      agentEmail: widget.rdclDetailModel.eCollectAgentEmail!,
-                                      agentBranch:
-                                          int.parse(widget.rdclDetailModel.eCollectAgentBranchCode!)),
-                                  customerDetails: CustomerDetails(
-                                      customerName: customerName!,
-                                      customerPhone: widget.rdclDetailModel.eCollectAgentNumber!,
-                                      customerAccno: widget.rdclDetailModel.customerAccountNumber!,
-                                      customerId: widget.rdclDetailModel.custId!,
-                                      customerEmail: widget.rdclDetailModel.eCollectAgentEmail!),
-                                  collectionType: widget.rdclDetailModel.eCollectCollectionType!,
-                                  amount: double.parse(amountController.text),
-                                  note: 'Payment for Order',
-                                  qrSource: 'MOB',
-                                  source: 'COLLECTION',
-                                  merchantId:
-                                      int.parse(widget.rdclDetailModel.eCollectAgentMerchantID!)),widget.rdclDetailModel. eCollectToken!));
-                          // merchantId: 1)));
-                          // getCashTrans(
-                          //   token: token,
-                          //   customerName: name,
-                          //   custPhoneNumber: customerNumber,
-                          //   custAcNumber: accNo,
-                          //   custId: custId,
-                          //   custEmail: email,
-                          //   phoneNumber: agentMobile,
-                          //   entityId: agentId,
-                          //   note: "Payment For Agent $agentName",
-                          //   amount: amt,
-                          // );
+                                agentDetails: AgentDetails(
+                                  agentName: widget.rdclDetailModel
+                                      .eCollectMerchantName!,
+                                  agentId: widget.rdclDetailModel
+                                      .eCollectAgentId!,
+                                  agentOrginId: widget.rdclDetailModel
+                                      .eCollectAgentOriginId!,
+                                  agentPhone: widget.rdclDetailModel
+                                      .eCollectAgentNumber!,
+                                  agentEmail: widget.rdclDetailModel
+                                      .eCollectAgentEmail!,
+                                  agentBranch: int.parse(
+                                    widget.rdclDetailModel
+                                        .eCollectAgentBranchCode!,
+                                  ),
+                                ),
+                                customerDetails: CustomerDetails(
+                                  customerName: customerName!,
+                                  customerPhone: widget.rdclDetailModel
+                                      .eCollectAgentNumber!,
+                                  customerAccno: widget.rdclDetailModel
+                                      .customerAccountNumber!,
+                                  customerId: widget.rdclDetailModel
+                                      .custId!,
+                                  customerEmail: widget.rdclDetailModel
+                                      .eCollectAgentEmail!,
+                                ),
+                                collectionType: widget.rdclDetailModel
+                                    .eCollectCollectionType!,
+                                amount: double.parse(
+                                  amountController.text,
+                                ),
+                                note: 'Payment for Order',
+                                qrSource: 'MOB',
+                                source: 'COLLECTION',
+                                merchantId: int.parse(
+                                  widget.rdclDetailModel
+                                      .eCollectAgentMerchantID!,
+                                ),
+                              ),
+                              widget.rdclDetailModel.eCollectToken!,
+                            ),
+                          );
+
+                          Navigator.pop(dialogContext, true);
                           Navigator.pop(context, true);
-                          Navigator.pop(context, true);
+
                           showProgressDialog(context);
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.red,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
+                          backgroundColor: home1,
+                          foregroundColor: Colors.white,
                           elevation: 0,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 13,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
-                        child: Text(
-                          "Yes, Pay",
-                          style: GoogleFonts.poppins(
-                            color: white,
-                            fontWeight: FontWeight.w600,
+                        child: const Text(
+                          "Confirm & Pay",
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -699,6 +1166,191 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
       },
     );
   }
+
+  // Future<void> paymentConfirmation(
+  //   BuildContext context,
+  //   String name,
+  //   String accNo,
+  //   String custId,
+  //   String email,
+  //   String amt,
+  // )
+  // {
+  //   return showDialog(
+  //     context: context,
+  //     barrierDismissible: false,
+  //     builder: (BuildContext context) {
+  //       return Dialog(
+  //         shape: RoundedRectangleBorder(
+  //           borderRadius: BorderRadius.circular(32),
+  //         ),
+  //         elevation: 0,
+  //         backgroundColor: Colors.transparent,
+  //         child: Container(
+  //           padding: const EdgeInsets.all(28),
+  //           decoration: BoxDecoration(
+  //             color: white,
+  //             borderRadius: BorderRadius.circular(32),
+  //             boxShadow: [
+  //               BoxShadow(
+  //                 color: Colors.black.withValues(alpha: 0.1),
+  //                 blurRadius: 30,
+  //                 offset: const Offset(0, 10),
+  //               ),
+  //             ],
+  //           ),
+  //           child: Column(
+  //             mainAxisSize: MainAxisSize.min,
+  //             children: [
+  //               // Animated icon
+  //               Container(
+  //                 width: 90,
+  //                 height: 90,
+  //                 decoration: BoxDecoration(
+  //                   color: Colors.red.withValues(alpha: 0.1),
+  //                   shape: BoxShape.circle,
+  //                 ),
+  //                 child: const Icon(
+  //                   Icons.payment,
+  //                   color: Colors.red,
+  //                   size: 45,
+  //                 ),
+  //               ),
+  //               const SizedBox(height: 20),
+  //
+  //               Text(
+  //                 "Confirm Payment",
+  //                 style: GoogleFonts.poppins(
+  //                   fontSize: 24,
+  //                   fontWeight: FontWeight.w700,
+  //                   color: Colors.grey[800],
+  //                 ),
+  //               ),
+  //               const SizedBox(height: 12),
+  //
+  //               Container(
+  //                 padding: const EdgeInsets.all(16),
+  //                 decoration: BoxDecoration(
+  //                   color: Colors.grey[50],
+  //                   borderRadius: BorderRadius.circular(20),
+  //                 ),
+  //                 child: Column(
+  //                   children: [
+  //                     _buildConfirmationRow("Customer", name),
+  //                     const SizedBox(height: 10),
+  //                     _buildConfirmationRow("Amount", "Rs. $amt",
+  //                         isAmount: true),
+  //                   ],
+  //                 ),
+  //               ),
+  //               const SizedBox(height: 24),
+  //
+  //               Text(
+  //                 "Do you wish to proceed with the payment?",
+  //                 textAlign: TextAlign.center,
+  //                 style: GoogleFonts.poppins(
+  //                   color: Colors.grey[600],
+  //                   fontSize: 15,
+  //                   height: 1.5,
+  //                 ),
+  //               ),
+  //               const SizedBox(height: 28),
+  //
+  //               Row(
+  //                 children: [
+  //                   // Cancel button
+  //                   Expanded(
+  //                     child: OutlinedButton(
+  //                       onPressed: () => Navigator.pop(context),
+  //                       style: OutlinedButton.styleFrom(
+  //                         padding: const EdgeInsets.symmetric(vertical: 16),
+  //                         side: BorderSide(color: home1.withValues(alpha: 0.3)),
+  //                         shape: RoundedRectangleBorder(
+  //                           borderRadius: BorderRadius.circular(16),
+  //                         ),
+  //                         backgroundColor: Colors.transparent,
+  //                       ),
+  //                       child: Text(
+  //                         "No, Cancel",
+  //                         style: GoogleFonts.poppins(
+  //                           color: Colors.grey[600],
+  //                           fontWeight: FontWeight.w600,
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(width: 12),
+  //
+  //                   // Confirm button
+  //                   Expanded(
+  //                     child: ElevatedButton(
+  //                       onPressed: () {
+  //                         context.read<PaymentBloc>().add(CashPaymentEvent(
+  //                             QrPaymentRequestModel(
+  //                                 agentDetails: AgentDetails(
+  //                                     agentName: widget.rdclDetailModel.eCollectMerchantName!,
+  //                                     agentId: widget.rdclDetailModel.eCollectAgentId!,
+  //                                     agentOrginId: widget.rdclDetailModel.eCollectAgentOriginId!,
+  //                                     agentPhone: widget.rdclDetailModel.eCollectAgentNumber!,
+  //                                     agentEmail: widget.rdclDetailModel.eCollectAgentEmail!,
+  //                                     agentBranch:
+  //                                         int.parse(widget.rdclDetailModel.eCollectAgentBranchCode!)),
+  //                                 customerDetails: CustomerDetails(
+  //                                     customerName: customerName!,
+  //                                     customerPhone: widget.rdclDetailModel.eCollectAgentNumber!,
+  //                                     customerAccno: widget.rdclDetailModel.customerAccountNumber!,
+  //                                     customerId: widget.rdclDetailModel.custId!,
+  //                                     customerEmail: widget.rdclDetailModel.eCollectAgentEmail!),
+  //                                 collectionType: widget.rdclDetailModel.eCollectCollectionType!,
+  //                                 amount: double.parse(amountController.text),
+  //                                 note: 'Payment for Order',
+  //                                 qrSource: 'MOB',
+  //                                 source: 'COLLECTION',
+  //                                 merchantId:
+  //                                     int.parse(widget.rdclDetailModel.eCollectAgentMerchantID!)),widget.rdclDetailModel. eCollectToken!));
+  //                         // merchantId: 1)));
+  //                         // getCashTrans(
+  //                         //   token: token,
+  //                         //   customerName: name,
+  //                         //   custPhoneNumber: customerNumber,
+  //                         //   custAcNumber: accNo,
+  //                         //   custId: custId,
+  //                         //   custEmail: email,
+  //                         //   phoneNumber: agentMobile,
+  //                         //   entityId: agentId,
+  //                         //   note: "Payment For Agent $agentName",
+  //                         //   amount: amt,
+  //                         // );
+  //                         Navigator.pop(context, true);
+  //                         Navigator.pop(context, true);
+  //                         showProgressDialog(context);
+  //                       },
+  //                       style: ElevatedButton.styleFrom(
+  //                         backgroundColor: Colors.red,
+  //                         padding: const EdgeInsets.symmetric(vertical: 16),
+  //                         shape: RoundedRectangleBorder(
+  //                           borderRadius: BorderRadius.circular(16),
+  //                         ),
+  //                         elevation: 0,
+  //                       ),
+  //                       child: Text(
+  //                         "Yes, Pay",
+  //                         style: GoogleFonts.poppins(
+  //                           color: white,
+  //                           fontWeight: FontWeight.w600,
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 
   Widget _buildConfirmationRow(String label, String value,
       {bool isAmount = false}) {
@@ -735,6 +1387,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
           builder: (context, setSheetState) {
             final enteredAmount =
                 double.tryParse(amountController.text) ?? 0;
+
             final isValid =
                 enteredAmount > 0 && enteredAmount <= maxDue;
 
@@ -756,6 +1409,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Drag indicator
                     Center(
                       child: Container(
                         width: 32,
@@ -766,8 +1420,10 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 12),
 
+                    // Header
                     const Center(
                       child: Text(
                         "Make a Payment",
@@ -778,16 +1434,19 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 2),
+
                     const Center(
                       child: Text(
-                        "Enter the amount you wish to pay",
+                        "Enter amount and select payment method",
                         style: TextStyle(
                           fontSize: 10,
                           color: Color(0xFF8792A5),
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 13),
 
                     // Outstanding amount
@@ -823,8 +1482,10 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                         ],
                       ),
                     ),
+
                     const SizedBox(height: 13),
 
+                    // Payment amount
                     const Text(
                       "PAYMENT AMOUNT",
                       style: TextStyle(
@@ -834,9 +1495,9 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                         color: Color(0xFF64748B),
                       ),
                     ),
+
                     const SizedBox(height: 6),
 
-                    // Amount input
                     Container(
                       decoration: BoxDecoration(
                         color: const Color(0xFFFAFBFD),
@@ -890,6 +1551,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
 
                     const SizedBox(height: 12),
 
+                    // Quick select
                     const Text(
                       "QUICK SELECT",
                       style: TextStyle(
@@ -898,6 +1560,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                         color: Color(0xFF64748B),
                       ),
                     ),
+
                     const SizedBox(height: 7),
 
                     Row(
@@ -934,50 +1597,191 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                       ],
                     ),
 
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 16),
 
-                    // Proceed button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 43,
-                      child: ElevatedButton(
-                        onPressed: isValid
-                            ? () {
-                          _proceedButtonClick();
-                        }
-                            : null,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFEA307B),
-                          disabledBackgroundColor:
-                          const Color(0xFFE4E7EC),
-                          foregroundColor: Colors.white,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: const Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Proceed to Payment",
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            SizedBox(width: 7),
-                            Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 15,
-                            ),
-                          ],
-                        ),
+                    // Payment methods heading
+                    const Text(
+                      "SELECT PAYMENT METHOD",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.6,
+                        color: Color(0xFF64748B),
                       ),
                     ),
 
-                    const SizedBox(height: 9),
+                    const SizedBox(height: 10),
 
+                    // Horizontal payment options
+                    if (isValid)
+                      Row(
+                        children: [
+                          // QR PAYMENT
+                          _compactPaymentOption(
+                            icon: Icons.qr_code_rounded,
+                            title: "QR Code",
+                            iconColor: const Color(0xFF6845C5),
+                            backgroundColor: const Color(0xFFEDE9FF),
+                            onTap: () {
+                              selectedMethod = "QR";
+
+                              context.read<PaymentBloc>().add(
+                                QrPaymentEvent(
+                                  QrPaymentRequestModel(
+                                    agentDetails: AgentDetails(
+                                      agentName: widget.rdclDetailModel
+                                          .eCollectMerchantName!,
+                                      agentId: widget.rdclDetailModel
+                                          .eCollectAgentId!,
+                                      agentOrginId: widget.rdclDetailModel
+                                          .eCollectAgentOriginId!,
+                                      agentPhone: widget.rdclDetailModel
+                                          .eCollectAgentNumber!,
+                                      agentEmail: widget.rdclDetailModel
+                                          .eCollectAgentEmail!,
+                                      agentBranch: int.parse(
+                                        widget.rdclDetailModel
+                                            .eCollectAgentBranchCode!,
+                                      ),
+                                    ),
+                                    customerDetails: CustomerDetails(
+                                      customerName: customerName!,
+                                      customerPhone: widget.rdclDetailModel
+                                          .eCollectAgentNumber!,
+                                      customerAccno: widget.rdclDetailModel
+                                          .customerAccountNumber!,
+                                      customerId:
+                                      widget.rdclDetailModel.custId!,
+                                      customerEmail: widget.rdclDetailModel
+                                          .eCollectAgentEmail!,
+                                    ),
+                                    collectionType: widget.rdclDetailModel
+                                        .eCollectCollectionType!,
+                                    amount: double.parse(
+                                        amountController.text),
+                                    note: 'Payment for Order',
+                                    qrSource: 'MOB',
+                                    source: 'COLLECTION',
+                                    merchantId: int.parse(
+                                      widget.rdclDetailModel
+                                          .eCollectAgentMerchantID!,
+                                    ),
+                                  ),
+                                  widget.rdclDetailModel.eCollectToken!,
+                                ),
+                              );
+                            },
+                          ),
+
+                          const SizedBox(width: 8),
+
+                          // CASH PAYMENT
+                          _compactPaymentOption(
+                            icon: Icons.account_balance_wallet_rounded,
+                            title: "Cash",
+                            iconColor: const Color(0xFF159B69),
+                            backgroundColor: const Color(0xFFE1F8EF),
+                            onTap: () {
+                              selectedMethod = "CASH";
+
+                              Navigator.pop(sheetContext);
+
+                              paymentConfirmation(
+                                context,
+                                customerName!,
+                                widget.rdclDetailModel
+                                    .customerAccountNumber!,
+                                widget.rdclDetailModel.custId!,
+                                "",
+                                amountController.text,
+                              );
+                            },
+                          ),
+
+                          const SizedBox(width: 8),
+
+                          // PAYMENT LINK
+                          _compactPaymentOption(
+                            icon: Icons.link_rounded,
+                            title: "Payment Link",
+                            iconColor: const Color(0xFF2478D4),
+                            backgroundColor: const Color(0xFFE3F1FF),
+                            onTap: () {
+                              Navigator.pop(sheetContext);
+
+                              context.read<PaymentBloc>().add(
+                                LinkPaymentEvent(
+                                  QrPaymentRequestModel(
+                                    agentDetails: AgentDetails(
+                                      agentName: widget.rdclDetailModel
+                                          .eCollectMerchantName!,
+                                      agentId: widget.rdclDetailModel
+                                          .eCollectAgentId!,
+                                      agentOrginId: widget.rdclDetailModel
+                                          .eCollectAgentOriginId!,
+                                      agentPhone: widget.rdclDetailModel
+                                          .eCollectAgentNumber!,
+                                      agentEmail: widget.rdclDetailModel
+                                          .eCollectAgentEmail!,
+                                      agentBranch: int.parse(
+                                        widget.rdclDetailModel
+                                            .eCollectAgentBranchCode!,
+                                      ),
+                                    ),
+                                    customerDetails: CustomerDetails(
+                                      customerName: customerName!,
+                                      customerPhone: widget.rdclDetailModel
+                                          .eCollectAgentNumber!,
+                                      customerAccno: widget.rdclDetailModel
+                                          .customerAccountNumber!,
+                                      customerId:
+                                      widget.rdclDetailModel.custId!,
+                                      customerEmail: widget.rdclDetailModel
+                                          .eCollectAgentEmail!,
+                                    ),
+                                    collectionType: widget.rdclDetailModel
+                                        .eCollectCollectionType!,
+                                    amount: double.parse(
+                                        amountController.text),
+                                    note: 'Payment for Order',
+                                    qrSource: 'MOB',
+                                    source: 'COLLECTION',
+                                    merchantId: int.parse(
+                                      widget.rdclDetailModel
+                                          .eCollectAgentMerchantID!,
+                                    ),
+                                  ),
+                                  widget.rdclDetailModel.eCollectToken!,
+                                ),
+                              );
+                            },
+                          ),
+                        ],
+                      )
+                    else
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 11,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF4F5F8),
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                        child: const Text(
+                          "Enter a valid payment amount to continue.",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF8792A5),
+                          ),
+                        ),
+                      ),
+
+                    const SizedBox(height: 12),
+
+                    // Security footer
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -1005,6 +1809,342 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
       },
     );
   }
+
+  Widget _compactPaymentOption({
+    required IconData icon,
+    required String title,
+    required Color iconColor,
+    required Color backgroundColor,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            vertical: 13,
+            horizontal: 3,
+          ),
+          decoration: BoxDecoration(
+            color: backgroundColor,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: iconColor.withOpacity(0.15),
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                color: iconColor,
+                size: 24,
+              ),
+              const SizedBox(height: 7),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: iconColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+
+  // Future<void> _showBottomBar(BuildContext context) async {
+  //   amountController.clear();
+  //
+  //   await showModalBottomSheet<void>(
+  //     context: context,
+  //     isScrollControlled: true,
+  //     backgroundColor: Colors.transparent,
+  //     builder: (sheetContext) {
+  //       final maxDue = duemAount?.toDouble() ?? 0.0;
+  //
+  //       return StatefulBuilder(
+  //         builder: (context, setSheetState) {
+  //           final enteredAmount =
+  //               double.tryParse(amountController.text) ?? 0;
+  //           final isValid =
+  //               enteredAmount > 0 && enteredAmount <= maxDue;
+  //
+  //           return Container(
+  //             padding: EdgeInsets.only(
+  //               left: 16,
+  //               right: 16,
+  //               top: 9,
+  //               bottom: MediaQuery.of(context).viewInsets.bottom + 12,
+  //             ),
+  //             decoration: const BoxDecoration(
+  //               color: Colors.white,
+  //               borderRadius: BorderRadius.vertical(
+  //                 top: Radius.circular(22),
+  //               ),
+  //             ),
+  //             child: SingleChildScrollView(
+  //               child: Column(
+  //                 mainAxisSize: MainAxisSize.min,
+  //                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                 children: [
+  //                   Center(
+  //                     child: Container(
+  //                       width: 32,
+  //                       height: 3,
+  //                       decoration: BoxDecoration(
+  //                         color: const Color(0xFFDDE1E8),
+  //                         borderRadius: BorderRadius.circular(10),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(height: 12),
+  //
+  //                   const Center(
+  //                     child: Text(
+  //                       "Make a Payment",
+  //                       style: TextStyle(
+  //                         fontSize: 16,
+  //                         fontWeight: FontWeight.w800,
+  //                         color: Color(0xFF172B4D),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(height: 2),
+  //                   const Center(
+  //                     child: Text(
+  //                       "Enter the amount you wish to pay",
+  //                       style: TextStyle(
+  //                         fontSize: 10,
+  //                         color: Color(0xFF8792A5),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(height: 13),
+  //
+  //                   // Outstanding amount
+  //                   Container(
+  //                     width: double.infinity,
+  //                     padding: const EdgeInsets.symmetric(
+  //                       horizontal: 13,
+  //                       vertical: 9,
+  //                     ),
+  //                     decoration: BoxDecoration(
+  //                       color: const Color(0xFFFFF1F6),
+  //                       borderRadius: BorderRadius.circular(11),
+  //                     ),
+  //                     child: Row(
+  //                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                       children: [
+  //                         const Text(
+  //                           "OUTSTANDING AMOUNT",
+  //                           style: TextStyle(
+  //                             fontSize: 9,
+  //                             fontWeight: FontWeight.w700,
+  //                             color: Color(0xFF9D456A),
+  //                           ),
+  //                         ),
+  //                         Text(
+  //                           "₹ ${maxDue.toStringAsFixed(2)}",
+  //                           style: const TextStyle(
+  //                             fontSize: 18,
+  //                             fontWeight: FontWeight.w800,
+  //                             color: Color(0xFFD91D68),
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ),
+  //                   const SizedBox(height: 13),
+  //
+  //                   const Text(
+  //                     "PAYMENT AMOUNT",
+  //                     style: TextStyle(
+  //                       fontSize: 9,
+  //                       fontWeight: FontWeight.w800,
+  //                       letterSpacing: 0.5,
+  //                       color: Color(0xFF64748B),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(height: 6),
+  //
+  //                   // Amount input
+  //                   Container(
+  //                     decoration: BoxDecoration(
+  //                       color: const Color(0xFFFAFBFD),
+  //                       borderRadius: BorderRadius.circular(11),
+  //                       border: Border.all(
+  //                         color: const Color(0xFFEA307B),
+  //                         width: 1.1,
+  //                       ),
+  //                     ),
+  //                     child: TextField(
+  //                       controller: amountController,
+  //                       keyboardType:
+  //                       const TextInputType.numberWithOptions(
+  //                         decimal: true,
+  //                       ),
+  //                       textAlign: TextAlign.center,
+  //                       style: const TextStyle(
+  //                         fontSize: 21,
+  //                         fontWeight: FontWeight.w800,
+  //                         color: Color(0xFF172B4D),
+  //                       ),
+  //                       decoration: const InputDecoration(
+  //                         prefixText: "₹ ",
+  //                         prefixStyle: TextStyle(
+  //                           fontSize: 19,
+  //                           fontWeight: FontWeight.w700,
+  //                           color: Color(0xFFEA307B),
+  //                         ),
+  //                         hintText: "0.00",
+  //                         border: InputBorder.none,
+  //                         contentPadding: EdgeInsets.symmetric(
+  //                           horizontal: 12,
+  //                           vertical: 9,
+  //                         ),
+  //                       ),
+  //                       onChanged: (_) => setSheetState(() {}),
+  //                     ),
+  //                   ),
+  //
+  //                   if (enteredAmount > maxDue)
+  //                     const Padding(
+  //                       padding: EdgeInsets.only(top: 4),
+  //                       child: Text(
+  //                         "Amount cannot exceed outstanding balance",
+  //                         style: TextStyle(
+  //                           fontSize: 9,
+  //                           color: Colors.red,
+  //                         ),
+  //                       ),
+  //                     ),
+  //
+  //                   const SizedBox(height: 12),
+  //
+  //                   const Text(
+  //                     "QUICK SELECT",
+  //                     style: TextStyle(
+  //                       fontSize: 9,
+  //                       fontWeight: FontWeight.w800,
+  //                       color: Color(0xFF64748B),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(height: 7),
+  //
+  //                   Row(
+  //                     children: [
+  //                       Expanded(
+  //                         child: _quickAmountButton(
+  //                           "₹500",
+  //                           500,
+  //                           maxDue,
+  //                           setSheetState,
+  //                           amountController,
+  //                         ),
+  //                       ),
+  //                       const SizedBox(width: 7),
+  //                       Expanded(
+  //                         child: _quickAmountButton(
+  //                           "₹2,500",
+  //                           2500,
+  //                           maxDue,
+  //                           setSheetState,
+  //                           amountController,
+  //                         ),
+  //                       ),
+  //                       const SizedBox(width: 7),
+  //                       Expanded(
+  //                         child: _quickAmountButton(
+  //                           "Full Due",
+  //                           maxDue,
+  //                           maxDue,
+  //                           setSheetState,
+  //                           amountController,
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //
+  //                   const SizedBox(height: 15),
+  //
+  //                   // Proceed button
+  //                   SizedBox(
+  //                     width: double.infinity,
+  //                     height: 43,
+  //                     child: ElevatedButton(
+  //                       onPressed: isValid
+  //                           ? () {
+  //                         _proceedButtonClick();
+  //                       }
+  //                           : null,
+  //                       style: ElevatedButton.styleFrom(
+  //                         backgroundColor: const Color(0xFFEA307B),
+  //                         disabledBackgroundColor:
+  //                         const Color(0xFFE4E7EC),
+  //                         foregroundColor: Colors.white,
+  //                         elevation: 0,
+  //                         shape: RoundedRectangleBorder(
+  //                           borderRadius: BorderRadius.circular(10),
+  //                         ),
+  //                       ),
+  //                       child: const Row(
+  //                         mainAxisAlignment: MainAxisAlignment.center,
+  //                         children: [
+  //                           Text(
+  //                             "Proceed to Payment",
+  //                             style: TextStyle(
+  //                               fontSize: 12,
+  //                               fontWeight: FontWeight.w700,
+  //                             ),
+  //                           ),
+  //                           SizedBox(width: 7),
+  //                           Icon(
+  //                             Icons.arrow_forward_rounded,
+  //                             size: 15,
+  //                           ),
+  //                         ],
+  //                       ),
+  //                     ),
+  //                   ),
+  //
+  //                   const SizedBox(height: 9),
+  //
+  //                   const Row(
+  //                     mainAxisAlignment: MainAxisAlignment.center,
+  //                     children: [
+  //                       Icon(
+  //                         Icons.shield_outlined,
+  //                         color: Color(0xFF16A36A),
+  //                         size: 12,
+  //                       ),
+  //                       SizedBox(width: 4),
+  //                       Text(
+  //                         "Secure payment processing",
+  //                         style: TextStyle(
+  //                           fontSize: 9,
+  //                           color: Color(0xFF8792A5),
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     },
+  //   );
+  // }
 
 
   Widget _quickAmountButton(
@@ -1277,11 +2417,11 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
             },
           ),
         ],
-        child: BlocBuilder<RdclDuelistBloc, RdclDuelistState>(
-          builder: (context, state) {
-            if (state is RdclDueListLoaderState) {
-              return const Center(child: CircularProgressIndicator());
-            }
+        child: BlocConsumer<RdclDuelistBloc, RdclDuelistState>(builder: (context , state){
+          {
+            // if (state is RdclDueListLoaderState) {
+            //   return const Center(child: CircularProgressIndicator());
+            // }
 
             if (state is! RdclDueListSuccessState) {
               return _emptyState();
@@ -1495,66 +2635,6 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                   ),
 
                   const SizedBox(height: 12),
-
-                  // ACCOUNT SELECTION
-
-                  // Container(
-                  //   padding: const EdgeInsets.symmetric(
-                  //     horizontal: 11,
-                  //     vertical: 8,
-                  //   ),
-                  //   decoration: BoxDecoration(
-                  //     color: Colors.white,
-                  //     borderRadius: BorderRadius.circular(12),
-                  //     border: Border.all(color: const Color(0xFFE9EDF4)),
-                  //   ),
-                  //   child: Row(
-                  //     children: [
-                  //       SizedBox(
-                  //         width: 22,
-                  //         height: 22,
-                  //         child: Checkbox(
-                  //           value: isChecked,
-                  //           onChanged: (value) {
-                  //             final selected = value ?? false;
-                  //
-                  //             setState(() {
-                  //               isChecked = selected;
-                  //             });
-                  //
-                  //             if (selected) {
-                  //               _showBottomBar(context);
-                  //             } else {
-                  //               Navigator.of(context).pop();
-                  //             }
-                  //           },
-                  //           activeColor: const Color(0xFFEA307B),
-                  //           shape: RoundedRectangleBorder(
-                  //             borderRadius: BorderRadius.circular(4),
-                  //           ),
-                  //           visualDensity: VisualDensity.compact,
-                  //         ),
-                  //       ),
-                  //       const SizedBox(width: 7),
-                  //       const Text(
-                  //         "Select this account for payment",
-                  //         style: TextStyle(
-                  //           fontSize: 11,
-                  //           fontWeight: FontWeight.w600,
-                  //           color: Color(0xFF334155),
-                  //         ),
-                  //       ),
-                  //       const Spacer(),
-                  //       Icon(
-                  //         Icons.arrow_forward_rounded,
-                  //         size: 16,
-                  //         color: isChecked
-                  //             ? const Color(0xFFEA307B)
-                  //             : const Color(0xFF94A3B8),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
 
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
@@ -1779,96 +2859,120 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                   // ACCOUNT INFORMATION
 
 
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(13),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: const Color(0xFFE9EDF4)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF172B4D).withValues(alpha: 0.035),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            height: 30,
-                            width: 30,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFFFEAF2),
-                              borderRadius: BorderRadius.circular(9),
-                            ),
-                            child: const Icon(
-                              Icons.badge_outlined,
-                              color: Color(0xFFEA307B),
-                              size: 17,
-                            ),
-                          ),
-                          const SizedBox(width: 9),
-                          const Expanded(
-                            child: Text(
-                              "Customer Information",
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                                color: Color(0xFF172B4D),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(13),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(color: const Color(0xFFE9EDF4)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF172B4D).withValues(alpha: 0.035),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              height: 30,
+                              width: 30,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFEAF2),
+                                borderRadius: BorderRadius.circular(9),
+                              ),
+                              child: const Icon(
+                                Icons.badge_outlined,
+                                color: Color(0xFFEA307B),
+                                size: 17,
                               ),
                             ),
-                          ),
-                          const Text(
-                            "ACCOUNT DETAILS",
-                            style: TextStyle(
-                              fontSize: 8,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.5,
-                              color: Color(0xFF94A3B8),
+                            const SizedBox(width: 9),
+                            const Expanded(
+                              child: Text(
+                                "Customer Information",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF172B4D),
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
+                            const Text(
+                              "ACCOUNT DETAILS",
+                              style: TextStyle(
+                                fontSize: 8,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.5,
+                                color: Color(0xFF94A3B8),
+                              ),
+                            ),
+                          ],
+                        ),
 
-                      const SizedBox(height: 12),
+                        const SizedBox(height: 12),
 
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _detailTile(
-                              icon: Icons.person_outline_rounded,
-                              label: "CUSTOMER ID",
-                              value: item.custId?.toString() ?? "-",
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _detailTile(
+                                icon: Icons.person_outline_rounded,
+                                label: "CUSTOMER ID",
+                                value: item.custId?.toString() ?? "-",
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 9),
-                          Expanded(
-                            child: _detailTile(
-                              icon: Icons.account_tree_outlined,
-                              label: "BRANCH CODE",
-                              value: item.brCode?.toString() ?? "-",
+                            const SizedBox(width: 9),
+                            Expanded(
+                              child: _detailTile(
+                                icon: Icons.account_tree_outlined,
+                                label: "BRANCH CODE",
+                                value: item.brCode?.toString() ?? "-",
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
 
 // Add this helper method inside your State class.
 
 
 
-            ],
+                ],
               ),
             );
-          },
-        ),
+          }
+        },
+            listener: (context, state){
+if (state is RdclDueListLoaderState) {
+  if(iscustListDialog == false){
+    showProgressDialog(context);
+    iscustListDialog= true;
+  }
+
+}
+else if(state is RdclDueListSuccessState){
+  if(iscustListDialog == true){
+    Navigator.pop(context);
+    iscustListDialog= false;
+  }
+}
+
+else if(state is RdclDueListFailState){
+if(iscustListDialog == true){
+Navigator.pop(context);
+iscustListDialog= false;
+}
+}
+
+        })
+
       ),
     );
   }
@@ -2864,37 +3968,79 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
   Widget _emptyState() {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(25),
+        padding: const EdgeInsets.symmetric(horizontal: 32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(
-              "assets/images/no_data.png",
-              height: 125,
-              opacity: const AlwaysStoppedAnimation(0.3),
+            // Minimal visual
+            Container(
+              height: 112,
+              width: 112,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF3F7),
+                borderRadius: BorderRadius.circular(32),
+              ),
+              child: const Icon(
+                Icons.manage_search_rounded,
+                size: 55,
+                color: Color(0xFFEA307B),
+              ),
             ),
-            const SizedBox(height: 15),
-            const Icon(
-              Icons.warning_amber_rounded,
-              size: 25,
-              color: Color(0xFFEA307B),
-            ),
-            const SizedBox(height: 8),
+
+            const SizedBox(height: 28),
+
             const Text(
-              "No Details Found",
+              "Nothing here yet",
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 22,
                 fontWeight: FontWeight.w700,
+                letterSpacing: -0.8,
                 color: Color(0xFF172B4D),
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              "Account Number: ${widget.rdclDetailModel.customerAccountNumber}",
+
+            const SizedBox(height: 10),
+
+            const Text(
+              "We couldn't find any details for this account.\nPlease check the account number and try again.",
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 11,
-                color: Color(0xFF64748B),
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.7,
+                color: Color(0xFF8A94A6),
+              ),
+            ),
+
+            const SizedBox(height: 26),
+
+            // Subtle account reference
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 9,
+              ),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF5F6F8),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.account_circle_outlined,
+                    size: 15,
+                    color: Color(0xFF8491A5),
+                  ),
+                  const SizedBox(width: 7),
+                  Text(
+                    widget.rdclDetailModel.customerAccountNumber!,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF526078),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -2902,6 +4048,48 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
       ),
     );
   }
+
+  // Widget _emptyState() {
+  //   return Center(
+  //     child: Padding(
+  //       padding: const EdgeInsets.all(25),
+  //       child: Column(
+  //         mainAxisSize: MainAxisSize.min,
+  //         children: [
+  //           Image.asset(
+  //             "assets/images/no_data.png",
+  //             height: 125,
+  //             opacity: const AlwaysStoppedAnimation(0.3),
+  //           ),
+  //           const SizedBox(height: 15),
+  //           const Icon(
+  //             Icons.warning_amber_rounded,
+  //             size: 25,
+  //             color: Color(0xFFEA307B),
+  //           ),
+  //           const SizedBox(height: 8),
+  //           const Text(
+  //             "No Details Found",
+  //             style: TextStyle(
+  //               fontSize: 15,
+  //               fontWeight: FontWeight.w700,
+  //               color: Color(0xFF172B4D),
+  //             ),
+  //           ),
+  //           const SizedBox(height: 6),
+  //           Text(
+  //             "Account Number: ${widget.rdclDetailModel.customerAccountNumber}",
+  //             textAlign: TextAlign.center,
+  //             style: const TextStyle(
+  //               fontSize: 11,
+  //               color: Color(0xFF64748B),
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   // Widget _label(String text) {
   //   return Text(

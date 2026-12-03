@@ -14,7 +14,6 @@ void showToast({required String message, required Color color}) {
       fontSize: 16.0);
 }
 
-
 Future<dynamic> showAlertDialog(
     String message,
     BuildContext context,
@@ -25,61 +24,63 @@ Future<dynamic> showAlertDialog(
     builder: (dialogContext) {
       return Dialog(
         backgroundColor: Colors.white,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 38),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(17),
+          borderRadius: BorderRadius.circular(15),
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               // Alert icon
               Container(
-                width: 42,
-                height: 42,
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
-                  color: home1.withValues(alpha: 0.07),
-                  borderRadius: BorderRadius.circular(12),
+                  color: home1.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                alignment: Alignment.center,
                 child: Icon(
                   Icons.info_outline_rounded,
-                  size: 21,
+                  size: 19,
                   color: home1,
                 ),
               ),
 
-              const SizedBox(height: 11),
+              const SizedBox(height: 9),
 
+              // Title
               const Text(
                 "Please note",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: textPrimary,
                 ),
               ),
 
-              const SizedBox(height: 6),
+              const SizedBox(height: 5),
 
+              // Message
               Text(
                 message,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 10.5,
+                  fontSize: 10,
                   fontWeight: FontWeight.w500,
                   color: textSecondary,
-                  height: 1.4,
+                  height: 1.35,
                 ),
               ),
 
-              const SizedBox(height: 15),
+              const SizedBox(height: 12),
 
+              // OK button
               SizedBox(
                 width: double.infinity,
-                height: 40,
+                height: 34,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(dialogContext).pop();
@@ -88,14 +89,15 @@ Future<dynamic> showAlertDialog(
                     backgroundColor: home1,
                     foregroundColor: Colors.white,
                     elevation: 0,
+                    padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(9),
                     ),
                   ),
                   child: const Text(
                     "OK",
                     style: TextStyle(
-                      fontSize: 10.5,
+                      fontSize: 10,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -110,25 +112,101 @@ Future<dynamic> showAlertDialog(
 }
 
 
+// Future<dynamic> showAlertDialog(
+//     String message,
+//     BuildContext context,
+//     )
+// {
+//   return showDialog(
+//     context: context,
+//     barrierColor: Colors.black.withValues(alpha: 0.45),
+//     builder: (dialogContext) {
+//       return Dialog(
+//         backgroundColor: Colors.white,
+//         insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+//         shape: RoundedRectangleBorder(
+//           borderRadius: BorderRadius.circular(17),
+//         ),
+//         child: Padding(
+//           padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
+//           child: Column(
+//             mainAxisSize: MainAxisSize.min,
+//             children: [
+//               // Alert icon
+//               Container(
+//                 width: 42,
+//                 height: 42,
+//                 decoration: BoxDecoration(
+//                   color: home1.withValues(alpha: 0.07),
+//                   borderRadius: BorderRadius.circular(12),
+//                 ),
+//                 alignment: Alignment.center,
+//                 child: Icon(
+//                   Icons.info_outline_rounded,
+//                   size: 21,
+//                   color: home1,
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 11),
+//
+//               const Text(
+//                 "Please note",
+//                 textAlign: TextAlign.center,
+//                 style: TextStyle(
+//                   fontSize: 15,
+//                   fontWeight: FontWeight.w800,
+//                   color: textPrimary,
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 6),
+//
+//               Text(
+//                 message,
+//                 textAlign: TextAlign.center,
+//                 style: const TextStyle(
+//                   fontSize: 10.5,
+//                   fontWeight: FontWeight.w500,
+//                   color: textSecondary,
+//                   height: 1.4,
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 15),
+//
+//               SizedBox(
+//                 width: double.infinity,
+//                 height: 40,
+//                 child: ElevatedButton(
+//                   onPressed: () {
+//                     Navigator.of(dialogContext).pop();
+//                   },
+//                   style: ElevatedButton.styleFrom(
+//                     backgroundColor: home1,
+//                     foregroundColor: Colors.white,
+//                     elevation: 0,
+//                     shape: RoundedRectangleBorder(
+//                       borderRadius: BorderRadius.circular(10),
+//                     ),
+//                   ),
+//                   child: const Text(
+//                     "OK",
+//                     style: TextStyle(
+//                       fontSize: 10.5,
+//                       fontWeight: FontWeight.w700,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     },
+//   );
+// }
 
-/*Future<dynamic> showAlertDialog(String message, BuildContext context) {
-  return showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-
-              },
-              child: const Text('OK'),
-            ),
-          ],
-        );
-      });
-}*/
 
 Future<void> showAlert(
     String title, String message, BuildContext context)

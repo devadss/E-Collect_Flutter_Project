@@ -2226,41 +2226,109 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   // ============================================================
   // EMPTY CHART
   // ============================================================
-
   Widget _emptyChartCard({
     String message = "No transaction data available",
   }) {
     return Center(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: 42,
+          // Compact decorative chart
+          SizedBox(
             height: 42,
-            decoration: BoxDecoration(
-              color: _blue.withValues(alpha: 0.07),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.bar_chart_rounded,
-              color: _blue,
-              size: 20,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                _emptyBar(15),
+                const SizedBox(width: 7),
+                _emptyBar(27),
+                const SizedBox(width: 7),
+                _emptyBar(19),
+                const SizedBox(width: 7),
+                _emptyBar(36),
+                const SizedBox(width: 7),
+                _emptyBar(25),
+              ],
             ),
           ),
-          const SizedBox(height: 9),
+          const SizedBox(height: 8),
+          Icon(
+            Icons.analytics_outlined,
+            color: _blue.withValues(alpha: 0.65),
+            size: 22,
+          ),
+          const SizedBox(height: 5),
           Text(
             message,
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: _muted,
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            "Insights will appear here",
+            style: TextStyle(
+              color: _muted.withValues(alpha: 0.7),
+              fontSize: 9,
             ),
           ),
         ],
       ),
     );
   }
+
+  Widget _emptyBar(double height) {
+    return Container(
+      width: 11,
+      height: height,
+      decoration: BoxDecoration(
+        color: _blue.withValues(alpha: 0.12),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(3),
+        ),
+      ),
+    );
+  }
+
+  // Widget _emptyChartCard({
+  //   String message = "No transaction data available",
+  // }) {
+  //   return Center(
+  //     child: Column(
+  //       mainAxisAlignment: MainAxisAlignment.center,
+  //       children: [
+  //         Container(
+  //           width: 42,
+  //           height: 42,
+  //           decoration: BoxDecoration(
+  //             color: _blue.withValues(alpha: 0.07),
+  //             shape: BoxShape.circle,
+  //           ),
+  //           child: const Icon(
+  //             Icons.bar_chart_rounded,
+  //             color: _blue,
+  //             size: 20,
+  //           ),
+  //         ),
+  //         const SizedBox(height: 9),
+  //         Text(
+  //           message,
+  //           textAlign: TextAlign.center,
+  //           style: const TextStyle(
+  //             color: _muted,
+  //             fontSize: 11,
+  //             fontWeight: FontWeight.w500,
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   // ============================================================
   // STATUS BREAKDOWN
@@ -2462,17 +2530,17 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   // ============================================================
   // SMALL BANNER
   // ============================================================
-
   Widget _buildSmallBanner(Size size) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           CarouselSlider.builder(
             carouselController: _carouselController,
             itemCount: bannerImages.length,
             options: CarouselOptions(
-              height: size.height * 0.13,
+              height: size.height * 0.15,
               autoPlay: true,
               autoPlayInterval: const Duration(seconds: 5),
               autoPlayAnimationDuration:
@@ -2484,28 +2552,25 @@ class ECollectHomepageState extends State<ECollectHomepage> {
               onPageChanged: (index, reason) {
                 currentBannerIndexNotifier.value = index;
               },
-              // onPageChanged: (index, reason) {
-              //   if (!mounted) return;
-              //
-              //   setState(() {
-              //     currentBannerIndex = index;
-              //   });
-              // },
             ),
             itemBuilder: (context, index, realIndex) {
               return Container(
-                margin: const EdgeInsets.only(
-                  top: 2,
-                  bottom: 2,
-                ),
+                margin: const EdgeInsets.symmetric(vertical: 2),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: _border,
+                    color: _border.withValues(alpha: 0.7),
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.035),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(11),
                   child: Image.asset(
                     bannerImages[index],
                     width: double.infinity,
@@ -2519,6 +2584,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                         child: const Icon(
                           Icons.image_not_supported_outlined,
                           color: _muted,
+                          size: 22,
                         ),
                       );
                     },
@@ -2528,7 +2594,7 @@ class ECollectHomepageState extends State<ECollectHomepage> {
             },
           ),
 
-          const SizedBox(height: 8),
+          const SizedBox(height: 7),
 
           ValueListenableBuilder<int>(
             valueListenable: currentBannerIndexNotifier,
@@ -2538,21 +2604,18 @@ class ECollectHomepageState extends State<ECollectHomepage> {
                 children: List.generate(
                   bannerImages.length,
                       (index) {
-                    final bool isActive = currentIndex == index;
+                    final isActive = currentIndex == index;
 
                     return AnimatedContainer(
-                      duration: const Duration(
-                        milliseconds: 220,
-                      ),
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 2.5,
-                      ),
-                      width: isActive ? 16 : 5,
+                      duration: const Duration(milliseconds: 250),
+                      curve: Curves.easeInOut,
+                      margin: const EdgeInsets.symmetric(horizontal: 2),
+                      width: isActive ? 18 : 5,
                       height: 4,
                       decoration: BoxDecoration(
                         color: isActive
                             ? _blue
-                            : const Color(0xFFD5DAE0),
+                            : const Color(0xFFDDE2E8),
                         borderRadius: BorderRadius.circular(10),
                       ),
                     );
@@ -2565,6 +2628,108 @@ class ECollectHomepageState extends State<ECollectHomepage> {
       ),
     );
   }
+  // Widget _buildSmallBanner(Size size) {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 16),
+  //     child: Column(
+  //       children: [
+  //         CarouselSlider.builder(
+  //           carouselController: _carouselController,
+  //           itemCount: bannerImages.length,
+  //           options: CarouselOptions(
+  //             height: size.height * 0.13,
+  //             autoPlay: true,
+  //             autoPlayInterval: const Duration(seconds: 5),
+  //             autoPlayAnimationDuration:
+  //             const Duration(milliseconds: 600),
+  //             autoPlayCurve: Curves.easeOutCubic,
+  //             viewportFraction: 1,
+  //             enlargeCenterPage: false,
+  //             padEnds: false,
+  //             onPageChanged: (index, reason) {
+  //               currentBannerIndexNotifier.value = index;
+  //             },
+  //             // onPageChanged: (index, reason) {
+  //             //   if (!mounted) return;
+  //             //
+  //             //   setState(() {
+  //             //     currentBannerIndex = index;
+  //             //   });
+  //             // },
+  //           ),
+  //           itemBuilder: (context, index, realIndex) {
+  //             return Container(
+  //               margin: const EdgeInsets.only(
+  //                 top: 2,
+  //                 bottom: 2,
+  //               ),
+  //               decoration: BoxDecoration(
+  //                 borderRadius: BorderRadius.circular(8),
+  //                 border: Border.all(
+  //                   color: _border,
+  //                 ),
+  //               ),
+  //               child: ClipRRect(
+  //                 borderRadius: BorderRadius.circular(8),
+  //                 child: Image.asset(
+  //                   bannerImages[index],
+  //                   width: double.infinity,
+  //                   height: double.infinity,
+  //                   fit: BoxFit.cover,
+  //                   filterQuality: FilterQuality.high,
+  //                   errorBuilder: (context, error, stackTrace) {
+  //                     return Container(
+  //                       color: const Color(0xFFF0F3F6),
+  //                       alignment: Alignment.center,
+  //                       child: const Icon(
+  //                         Icons.image_not_supported_outlined,
+  //                         color: _muted,
+  //                       ),
+  //                     );
+  //                   },
+  //                 ),
+  //               ),
+  //             );
+  //           },
+  //         ),
+  //
+  //         const SizedBox(height: 8),
+  //
+  //         ValueListenableBuilder<int>(
+  //           valueListenable: currentBannerIndexNotifier,
+  //           builder: (context, currentIndex, child) {
+  //             return Row(
+  //               mainAxisAlignment: MainAxisAlignment.center,
+  //               children: List.generate(
+  //                 bannerImages.length,
+  //                     (index) {
+  //                   final bool isActive = currentIndex == index;
+  //
+  //                   return AnimatedContainer(
+  //                     duration: const Duration(
+  //                       milliseconds: 220,
+  //                     ),
+  //                     margin: const EdgeInsets.symmetric(
+  //                       horizontal: 2.5,
+  //                     ),
+  //                     width: isActive ? 16 : 5,
+  //                     height: 4,
+  //                     decoration: BoxDecoration(
+  //                       color: isActive
+  //                           ? _blue
+  //                           : const Color(0xFFD5DAE0),
+  //                       borderRadius: BorderRadius.circular(10),
+  //                     ),
+  //                   );
+  //                 },
+  //               ),
+  //             );
+  //           },
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }
 
 // _statusRow(

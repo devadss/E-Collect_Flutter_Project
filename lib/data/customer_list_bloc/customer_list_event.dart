@@ -20,6 +20,13 @@ class RdCustomerListFetchEvent extends CustomerListEvent{
   final String branchId;
   const RdCustomerListFetchEvent(this.requestUrl, this.agentId, this.branchId);
 }
+
+//--------------------------RDCL FILTER----------------------------------------------
+
+class RdclCustomerListFilterEvent extends CustomerListEvent{
+  final String filterName;
+  const RdclCustomerListFilterEvent(this.filterName);
+}
 //--------------------------RD FILTER----------------------------------------------
 
 class RdCustomerListFilterEvent extends CustomerListEvent{

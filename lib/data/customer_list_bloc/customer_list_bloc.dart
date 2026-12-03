@@ -9,6 +9,7 @@ part 'customer_list_event.dart';
 class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
   final CustomerListRepo customerListRepo;
 
+  CustomerListSuccessModel? _originalRdclCustomerList;
   RdCustomerListSuccessModel? _originalRdCustomerList;
   LoanCustomerListSuccessModel? _originalLoanCustomerList;
   CustomerListBloc(this.customerListRepo)
@@ -48,6 +49,39 @@ class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
         emit(RdCustomerListFailState(data));
       }
     });
+
+    on<RdclCustomerListFilterEvent>((event, emit) {
+      if (_originalRdCustomerList == null) return;
+
+      final originalData = _originalRdCustomerList!;
+
+      final filteredCustomers =
+          originalData.rdCustomerListModel.data.where((customer) {
+        final name = (customer.custName ?? '').toLowerCase();
+        final accNo = customer.depGlobalAccNo.toString().toLowerCase() ?? '';
+
+        final query = event.filterName.toLowerCase().trim();
+
+        return name.contains(query) || accNo.contains(query);
+      }).toList();
+
+      // If search is empty, return original list
+      if (event.filterName.trim().isEmpty) {
+        emit(RdCustomerListSuccessState(originalData));
+        return;
+      }
+
+      // Create filtered model
+      final filteredCustomerModel = AgentCustomerDetailsModel(
+        // your other required fields here
+        data: filteredCustomers, totalCount: filteredCustomers.length,
+      );
+
+      final filteredResult = RdCustomerListSuccessModel(filteredCustomerModel);
+
+      emit(RdCustomerListFilteredState(filteredResult));
+    });
+
 
     on<RdCustomerListFilterEvent>((event, emit) {
       if (_originalRdCustomerList == null) return;
