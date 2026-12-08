@@ -55,8 +55,11 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
   @override
   void initState() {
     super.initState();
+
+    searchController.addListener(_onSearchChanged);
     loadSharedPrefs();
   }
+
 
   Future<void> loadSharedPrefs() async {
     for (var x in widget.rdclListModel.eCollectUrlList!) {
@@ -81,30 +84,17 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
 
   @override
   void dispose() {
-    searchController.dispose();
     _searchFocusNode.dispose();
+    searchController.removeListener(_onSearchChanged);
+    searchController.dispose();
     super.dispose();
   }
-
-  void _handleSearch() {
-    setState(() {
-      iconSwitch = !iconSwitch;
-      if (!iconSwitch) {
-        searchController.clear();
-      }
-    });
-
-    context.read<CustomerListBloc>().add(
-          CustomerListFetchEvent(
-            _rdclUrl!,
-            "",
-            widget.rdclListModel.branchid.toString(),
-            "0",
-            "0",
-            iconSwitch ? searchController.text : "",
-          ),
-        );
+  void _onSearchChanged() {
+    context
+        .read<CustomerListBloc>()
+        .add(RdclCustomerListFilterEvent(searchController.text));
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -113,12 +103,13 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
       appBar: buildAppBar(),
       body: Column(
         children: [
-          buildSearchContainer(),
+
+          _buildSearchField(),
+
           Expanded(
 
             child: BlocConsumer<CustomerListBloc, CustomerListState>(builder: (context , state){
               prefix0.CustomerList? data;
-
 
               if (state is CustomerListFailState) {
                 return Center(
@@ -220,7 +211,6 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
 
                 return ListView.builder(
                   padding: const EdgeInsets.all(16),
-                  // itemCount: data.totalCount ?? 0,
                   itemCount: data.data?.length ?? 0,
                   itemBuilder: (context, index) {
                     final customer = data?.data?[index];
@@ -256,7 +246,7 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                                       baseUrl: _rdclDetailUrl!,
                                       customerAccountNumber:
                                       customer!.rdclGlobalAccNo.toString(),
-                                      custId: customer?.custId.toString(),
+                                      custId: customer.custId.toString(),
                                       eCollectAgentNumber:
                                       widget.rdclListModel.agentPhoneNumber,
                                       eCollectMerchantName:
@@ -776,57 +766,95 @@ if(iscustListDialog == true){
     );
   }
 
-  Container buildSearchContainer() {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: Colors.grey[100],
+  Widget _buildSearchField() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+      child: TextField(
+        controller: searchController,
+        style: const TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+          color: Color(0xFF252932),
         ),
-        child: TextField(
-          controller: searchController,
-          focusNode: _searchFocusNode,
-          decoration: InputDecoration(
-            hintText: "Search customers by name...",
-            hintStyle: TextStyle(
-              color: Colors.grey[500],
-              fontSize: 15,
-            ),
-            prefixIcon: Icon(Icons.search_rounded, color: home1, size: 24),
-            suffixIcon: IconButton(
-              icon: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                child: Icon(
-                  iconSwitch ? Icons.close_rounded : Icons.send_rounded,
-                  key: ValueKey(iconSwitch),
-                  color: iconSwitch ? Colors.red : home1,
-                  size: 22,
-                ),
-              ),
-              onPressed: _handleSearch,
-            ),
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 14,
+        onChanged: (value){
+          setState(() {});
+        },
+        cursorColor: home1,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          hintText: "Search by Name / AC No",
+          hintStyle: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF9AA0AA),
+          ),
+          prefixIcon: Padding(
+            padding: const EdgeInsets.only(left: 12, right: 8),
+            child: Icon(
+              Icons.search_rounded,
+              size: 19,
+              color: home1.withValues(alpha: 0.65),
             ),
           ),
-          onSubmitted: (_) => _handleSearch(),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: 44,
+            minHeight: 44,
+          ),
+
+          suffixIcon: searchController.text.isNotEmpty
+              ? Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: IconButton(
+              splashRadius: 18,
+              icon: const Icon(
+                Icons.close_rounded,
+                size: 17,
+                color: Color(0xFF737985),
+              ),
+              onPressed: () {
+                searchController.clear();
+                setState(() {});
+              },
+            ),
+          )
+              : null,
+
+          filled: true,
+          fillColor: Colors.white,
+
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 12,
+          ),
+
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(
+              color: Color(0xFFE5E7EB),
+              width: 1,
+            ),
+          ),
+
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(
+              color: Color(0xFFE5E7EB),
+              width: 1,
+            ),
+          ),
+
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(
+              color: home1.withValues(alpha: 0.45),
+              width: 1.2,
+            ),
+          ),
         ),
       ),
     );
   }
+
 
   AppBar buildAppBar() {
     return AppBar(

@@ -15,7 +15,6 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
       final data = await reportRepository.getTransactionReportByMerchantId(event.merchantID,
           event.eCollectToken);
       if (data is TransactionSuccessModel) {
-
         var newTotal = 0.0;
         var newTotalCash = 0.0;
         var newTotalUpi = 0.0;
@@ -74,7 +73,7 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
               totalSuccessTransactionCount,
               totalFailedTransactionCount,totalPendingTransactionCount, totalSBTransactionCount));
         } else {
-
+          emit(TransactionReportFailureState(TransactionFailModel("Error")));
         }
       }
       else if (data is TransactionFailModel) {

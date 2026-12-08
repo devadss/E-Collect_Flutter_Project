@@ -5,12 +5,12 @@ const String uatUrl = "https://dev.collect.org.in/";
 /// 9526615167 : Venad Nidhi agent login
 //const String uatAccountMobileNumber = "9526615167";
 const String uatAccountMobileNumber = "9495615177";
+//const int uatAgentID = 22;
 const int uatAgentID = 28;
 const String terms = 'https://collect.org.in/terms-of-conditions.html';
 const String privacy = 'https://collect.org.in/privacy-policy.html';
 const String loanDetailUrl = "https://doorstepvenad.digicob.in/getLoanAccountHolder";
 const String dueListLabel = 'Due-List';
-
 
 enum ConditionVariables{
   getSBCustomerunderAgentList,

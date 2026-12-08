@@ -1032,7 +1032,6 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                 if (state is TransactionReportLoaderState) {
 
                   print("TransactionReportLoaderState");
-
                   if (!showProgress) {
                     showProgressDialog(context);
                     showProgress = true;
@@ -1046,6 +1045,8 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                     Navigator.of(context, rootNavigator: true).pop();
                     showProgress = false;
                   }
+
+
 
                 } else if (state is TransactionReportFailureState) {
 

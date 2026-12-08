@@ -11,12 +11,14 @@ class ECollectHomepage extends StatefulWidget {
   final String eCollectUserName;
   final String eCollectMerchantID;
   final String eCollectToken;
+  final List<String> type;
 
   const ECollectHomepage({
     super.key,
     required this.eCollectUserName,
     required this.eCollectMerchantID,
     required this.eCollectToken,
+    required this.type
   });
 
   @override
@@ -997,26 +999,40 @@ class ECollectHomepageState extends State<ECollectHomepage> {
 
                                   const SizedBox(height: 7),
 
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      _buildCompactCount(
-                                        "RD",
-                                        rdTypeCount,
-                                      ),
-
-                                      _buildCompactCount(
-                                        "LOAN",
-                                        loanTypeCount,
-                                      ),
-
-                                      _buildCompactCount(
-                                        "SB",
-                                        sbTypeCount,
-                                      ),
-                                    ],
-                                  ),
+                                  // Row(
+                                  //   mainAxisAlignment:
+                                  //   MainAxisAlignment.spaceBetween,
+                                  //   children: [
+                                  //
+                                  //
+                                  //
+                                  //     // _buildCompactCount(
+                                  //     //   "LOAN",
+                                  //     //   loanTypeCount,
+                                  //     // ),
+                                  //     //
+                                  //     // _buildCompactCount(
+                                  //     //   "SB",
+                                  //     //   sbTypeCount,
+                                  //     // ),
+                                  //   ],
+                                  // ),
+                              _buildCompactCount(
+                                "TF",
+                                rdTypeCount,
+                              )
+                                  // ListView.builder(
+                                  //   scrollDirection: Axis.horizontal,
+                                  //   itemCount: widget.type.length,
+                                  //   itemBuilder: (BuildContext context, int index) {
+                                  //     return Expanded(
+                                  //       child: _buildCompactCount(
+                                  //         widget.type[index],
+                                  //         rdTypeCount,
+                                  //       ),
+                                  //     );
+                                  //   },
+                                  // ),
                                 ],
                               ),
                             ),

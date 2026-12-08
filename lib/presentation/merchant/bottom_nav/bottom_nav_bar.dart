@@ -242,6 +242,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
             eCollectUserName: eCollectUserName,
             eCollectMerchantID: eCollectMerchantId,
             eCollectToken: eCollectUserToken,
+            type: type,
           ),
         ),
       );

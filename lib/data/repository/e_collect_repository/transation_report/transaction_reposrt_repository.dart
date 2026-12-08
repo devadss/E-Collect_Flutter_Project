@@ -29,8 +29,7 @@ class TransactionReportRepository {
 
   Future<TransactionReport> getTransactionReportByMerchantId(
       String merchantID, String eCollectToken) async {
-    if(merchantID == uatAgentID){
-    //if(merchantID == "28"){
+    if(merchantID == uatAgentID.toString()){
         baseUrl = uatUrl;
       }else{
         baseUrl = liveUrl;
@@ -48,7 +47,9 @@ class TransactionReportRepository {
     print("merchantID $merchantID");
     print("TransactionReport status code ${request.statusCode}");
     print("TransactionReport ${request.body}");
-    if (request.statusCode == 200) {
+    var data = request.body;
+    var d = data.toString().contains("totalCount :0");
+    if (request.statusCode == 200 && !d) {
       return TransactionSuccessModel(
           TransactionOkReport.fromJson(jsonDecode(request.body)));
     } else {
@@ -58,7 +59,7 @@ class TransactionReportRepository {
 
   Future<TransactionReport> getTransactionReportByMerchantIdDateStatus(
       String merchantID, String fromDate, String toDate, String status,String eCollectToken) async {
-    if(merchantID == uatAgentID){
+    if(merchantID == uatAgentID.toString()){
     //if(merchantID == "28"){
       baseUrl = uatUrl;
     }else{

@@ -2,6 +2,7 @@ import 'package:e_Collect/domain/model/integrated_loan_list_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/model/agent_customer_details_model.dart';
 import '../../domain/model/customer_list_model/customer_list_model.dart';
+import '../../domain/model/customer_list_model/customer_list_success.dart';
 import '../repository/e_collect_repository/customer_list_repo/customer_list_repo.dart';
 part 'customer_list_state.dart';
 part 'customer_list_event.dart';
@@ -25,6 +26,7 @@ class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
           event.pageSize,
           event.customerName);
       if (data is CustomerListSuccessModel) {
+        _originalRdclCustomerList = data;
         emit(CustomerListSuccessState(data));
       } else if (data is CustomerListFailModel) {
         emit(CustomerListFailState(data));
@@ -51,14 +53,14 @@ class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
     });
 
     on<RdclCustomerListFilterEvent>((event, emit) {
-      if (_originalRdCustomerList == null) return;
+      if (_originalRdclCustomerList == null) return;
 
-      final originalData = _originalRdCustomerList!;
+      final originalData = _originalRdclCustomerList!;
 
       final filteredCustomers =
-          originalData.rdCustomerListModel.data.where((customer) {
+          originalData.customerListSuccessResponse.customerList?.data?.where((customer) {
         final name = (customer.custName ?? '').toLowerCase();
-        final accNo = customer.depGlobalAccNo.toString().toLowerCase() ?? '';
+        final accNo = customer.rdclGlobalAccNo.toString().toLowerCase() ?? '';
 
         final query = event.filterName.toLowerCase().trim();
 
@@ -67,19 +69,20 @@ class CustomerListBloc extends Bloc<CustomerListEvent, CustomerListState> {
 
       // If search is empty, return original list
       if (event.filterName.trim().isEmpty) {
-        emit(RdCustomerListSuccessState(originalData));
+        emit(CustomerListSuccessState(originalData));
         return;
       }
 
       // Create filtered model
-      final filteredCustomerModel = AgentCustomerDetailsModel(
-        // your other required fields here
-        data: filteredCustomers, totalCount: filteredCustomers.length,
+      var filteredCustomerModel = CustomerListSuccessResponse(
+        customerList: CustomerList(  data: filteredCustomers, totalCount: filteredCustomers!.length)
       );
 
-      final filteredResult = RdCustomerListSuccessModel(filteredCustomerModel);
 
-      emit(RdCustomerListFilteredState(filteredResult));
+
+      final filteredResult = CustomerListSuccessModel(filteredCustomerModel);
+
+      emit(CustomerListSuccessState(filteredResult));
     });
 
 
