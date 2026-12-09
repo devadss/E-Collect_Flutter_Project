@@ -853,7 +853,9 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
   }
   void getHistoryData(String? message) {
     debugPrint('Printing: ${message ?? ''}');
-    context.read<PaymentTransactionBloc>().add(GetTransactionByMerchant(widget.rdclDetailModel.eCollectAgentMerchantID!,
+    context.read<PaymentTransactionBloc>().add(GetTransactionByMerchant(
+        widget.rdclDetailModel.eCollectAgentMerchantID!,
+        widget.rdclDetailModel.eCollectAgentId!,
         widget.rdclDetailModel.eCollectToken!));
   }
 //===============================================================================
@@ -2695,6 +2697,7 @@ class _RdclDueDetailState extends State<RdclDueDetail> {
                         orderID: paymentOrderID!,
                         merchantID:
                         widget.rdclDetailModel.eCollectAgentMerchantID!,
+                        agentID: widget.rdclDetailModel.eCollectAgentId!,
                         token: widget.rdclDetailModel.eCollectToken!,
                       ),
                     ),

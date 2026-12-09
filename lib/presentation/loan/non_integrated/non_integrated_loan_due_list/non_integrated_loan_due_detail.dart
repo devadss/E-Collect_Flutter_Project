@@ -2028,6 +2028,7 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
                         merchantID: widget
                             .ecollectMerchantModelData
                             .eCollectAgentMerchantID!,
+                        agentID: widget.ecollectMerchantModelData.eCollectAgentId!,
                         token: widget
                             .ecollectMerchantModelData
                             .eCollectToken!,
@@ -3106,6 +3107,7 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
       GetTransactionByMerchant(
         widget.ecollectMerchantModelData
             .eCollectAgentMerchantID!,
+        widget.ecollectMerchantModelData.eCollectAgentId!,
         widget.ecollectMerchantModelData
             .eCollectToken!,
       ),

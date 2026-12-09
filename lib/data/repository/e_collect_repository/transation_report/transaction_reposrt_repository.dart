@@ -28,7 +28,10 @@ class TransactionReportRepository {
 
 
   Future<TransactionReport> getTransactionReportByMerchantId(
-      String merchantID, String eCollectToken) async {
+      String merchantID,
+      String agentID,
+
+      String eCollectToken) async {
     if(merchantID == uatAgentID.toString()){
         baseUrl = uatUrl;
       }else{
@@ -36,13 +39,13 @@ class TransactionReportRepository {
     }
   var dates = fromToDatRange();
     var s = dates.split("*");
-    final uri = Uri.parse("$baseUrl$transactionReportEndpoint$merchantID&fromDate=${s.first}&toDate=${s.last}");
+    final uri = Uri.parse("$baseUrl$transactionReportEndpoint$merchantID&fromDate=${s.first}&toDate=${s.last}&agentId=$agentID");
     final request = await http.get(uri, headers: {
       'Authorization': "Bearer $eCollectToken",
       "Content-Type": "application/json"
     });
 
-    print("$baseUrl$transactionReportEndpoint$merchantID&fromDate=${s.first}&toDate=${s.last}");
+    print("$baseUrl$transactionReportEndpoint$merchantID&fromDate=${s.first}&toDate=${s.last}&agentId=$agentID");
     print("Bearer $eCollectToken");
     print("merchantID $merchantID");
     print("TransactionReport status code ${request.statusCode}");
@@ -58,7 +61,9 @@ class TransactionReportRepository {
   }
 
   Future<TransactionReport> getTransactionReportByMerchantIdDateStatus(
-      String merchantID, String fromDate, String toDate, String status,String eCollectToken) async {
+      String merchantID,
+      String agentID,
+      String fromDate, String toDate, String status,String eCollectToken) async {
     if(merchantID == uatAgentID.toString()){
     //if(merchantID == "28"){
       baseUrl = uatUrl;
@@ -66,13 +71,13 @@ class TransactionReportRepository {
       baseUrl = liveUrl;
     }
     final uri = Uri.parse(
-        "${baseUrl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status");
+        "${baseUrl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status&agentId=$agentID");
     final request =
         await http.get(uri, headers: { 'Authorization': "Bearer $eCollectToken","Content-Type": "application/json"});
 
     print("TransactionReport ${request.body}");
     print(
-        "${baseUrl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status");
+        "${baseUrl}api/Payment/transaction-history?merchantId=$merchantID&fromDate=$fromDate&toDate=$toDate&status=$status&agentId=$agentID");
     if (request.statusCode == 200) {
       return TransactionSuccessModel(
           TransactionOkReport.fromJson(jsonDecode(request.body)));

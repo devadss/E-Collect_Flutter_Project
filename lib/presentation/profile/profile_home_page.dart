@@ -147,7 +147,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
               const SizedBox(height: 8),
               Center(
                 child: _text(
-                  "e-Collect  \u2022  Version 1.1.3",
+                  "e-Collect  \u2022  Version 1.1.5",
                   size: 9.5,
                   color: textLight,
                 ),
@@ -448,7 +448,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
     const config = {
       "RD": ("Recurring Deposit", Icons.savings_outlined, blue),
       "SB": ("Daily Deposit", Icons.money_outlined, Colors.green),
-      "RDCL": ("RD Collection", Icons.payments_outlined, primary),
+      "RDCL": ("Rdcl Collection", Icons.payments_outlined, primary),
       "LOAN": (
       "Loan Collection",
       Icons.account_balance_wallet_outlined,
@@ -685,6 +685,128 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
   // LOGOUT DIALOG
   // ============================================================
 
+  // Future<void> showLogoutDialog(BuildContext context) {
+  //   return showDialog(
+  //     context: context,
+  //     barrierDismissible: true,
+  //     barrierColor: Colors.black.withValues(alpha: 0.50),
+  //     builder: (dialogContext) {
+  //       return Dialog(
+  //         backgroundColor: Colors.transparent,
+  //         elevation: 0,
+  //         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+  //         child: _fintechCard(
+  //           padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+  //           child: Column(
+  //             mainAxisSize: MainAxisSize.min,
+  //             children: [
+  //               _iconBox(
+  //                 Icons.logout_rounded,
+  //                 color: danger,
+  //                 boxSize: 52,
+  //                 size: 24,
+  //                 backgroundColor: danger.withValues(alpha: 0.08),
+  //               ),
+  //               const SizedBox(height: 17),
+  //               Text(
+  //                 "Log out?",
+  //                 style: GoogleFonts.poppins(
+  //                   color: textDark,
+  //                   fontSize: 19,
+  //                   fontWeight: FontWeight.w700,
+  //                 ),
+  //               ),
+  //               const SizedBox(height: 7),
+  //               _text(
+  //                 "Are you sure you want to log out of your account?",
+  //                 size: 12,
+  //                 color: textMedium,
+  //               ),
+  //               const SizedBox(height: 20),
+  //               Container(
+  //                 padding: const EdgeInsets.symmetric(
+  //                   horizontal: 13,
+  //                   vertical: 11,
+  //                 ),
+  //                 decoration: BoxDecoration(
+  //                   color: const Color(0xFFF8F9FB),
+  //                   borderRadius: BorderRadius.circular(11),
+  //                   border: Border.all(color: border),
+  //                 ),
+  //                 child: Row(
+  //                   children: [
+  //                     const Icon(
+  //                       Icons.lock_outline_rounded,
+  //                       color: navySoft,
+  //                       size: 17,
+  //                     ),
+  //                     const SizedBox(width: 9),
+  //                     Expanded(
+  //                       child: _text(
+  //                         "Your account remains secure. You'll need to sign in again to continue.",
+  //                         size: 10.5,
+  //                         color: textMedium,
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ),
+  //               const SizedBox(height: 20),
+  //               Row(
+  //                 children: [
+  //                   Expanded(
+  //                     child: SizedBox(
+  //                       height: 45,
+  //                       child: OutlinedButton(
+  //                         onPressed: () => Navigator.pop(dialogContext),
+  //                         style: OutlinedButton.styleFrom(
+  //                           foregroundColor: textDark,
+  //                           side: const BorderSide(color: border),
+  //                           shape: RoundedRectangleBorder(
+  //                             borderRadius: BorderRadius.circular(11),
+  //                           ),
+  //                         ),
+  //                         child: _text(
+  //                           "Cancel",
+  //                           size: 13,
+  //                           weight: FontWeight.w600,
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(width: 10),
+  //                   Expanded(
+  //                     child: SizedBox(
+  //                       height: 45,
+  //                       child: ElevatedButton(
+  //                         onPressed: () => performLogout(dialogContext),
+  //                         style: ElevatedButton.styleFrom(
+  //                           backgroundColor: danger,
+  //                           foregroundColor: Colors.white,
+  //                           elevation: 0,
+  //                           shape: RoundedRectangleBorder(
+  //                             borderRadius: BorderRadius.circular(11),
+  //                           ),
+  //                         ),
+  //                         child: _text(
+  //                           "Log out",
+  //                           size: 13,
+  //                           color: Colors.white,
+  //                           weight: FontWeight.w700,
+  //                         ),
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
+
   Future<void> showLogoutDialog(BuildContext context) {
     return showDialog(
       context: context,
@@ -694,103 +816,123 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
         return Dialog(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+          insetPadding: const EdgeInsets.symmetric(horizontal: 32),
           child: _fintechCard(
-            padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+            padding: const EdgeInsets.fromLTRB(20, 19, 20, 17),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+
+                // LOGOUT ICON
                 _iconBox(
                   Icons.logout_rounded,
                   color: danger,
-                  boxSize: 52,
-                  size: 24,
+                  boxSize: 46,
+                  size: 21,
                   backgroundColor: danger.withValues(alpha: 0.08),
                 ),
-                const SizedBox(height: 17),
+
+                const SizedBox(height: 13),
+
+                // TITLE
                 Text(
                   "Log out?",
                   style: GoogleFonts.poppins(
                     color: textDark,
-                    fontSize: 19,
+                    fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 7),
+
+                const SizedBox(height: 5),
+
+                // DESCRIPTION
                 _text(
-                  "Are you sure you want to log out of your account?",
-                  size: 12,
+                  "Are you sure you want to log out?",
+                  size: 11.5,
                   color: textMedium,
                 ),
-                const SizedBox(height: 20),
+
+                const SizedBox(height: 15),
+
+                // SECURITY INFORMATION
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 13,
-                    vertical: 11,
+                    horizontal: 11,
+                    vertical: 9,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8F9FB),
-                    borderRadius: BorderRadius.circular(11),
+                    color: const Color(0xFFF7F8FA),
+                    borderRadius: BorderRadius.circular(9),
                     border: Border.all(color: border),
                   ),
                   child: Row(
                     children: [
                       const Icon(
-                        Icons.lock_outline_rounded,
+                        Icons.shield_outlined,
                         color: navySoft,
-                        size: 17,
+                        size: 16,
                       ),
-                      const SizedBox(width: 9),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: _text(
-                          "Your account remains secure. You'll need to sign in again to continue.",
-                          size: 10.5,
+                          "Your account remains secure. Sign in again to continue.",
+                          size: 10,
                           color: textMedium,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+
+                const SizedBox(height: 16),
+
+                // ACTION BUTTONS
                 Row(
                   children: [
                     Expanded(
                       child: SizedBox(
-                        height: 45,
+                        height: 40,
                         child: OutlinedButton(
-                          onPressed: () => Navigator.pop(dialogContext),
+                          onPressed: () =>
+                              Navigator.pop(dialogContext),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: textDark,
-                            side: const BorderSide(color: border),
+                            side: BorderSide(color: border),
+                            padding: EdgeInsets.zero,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(11),
+                              borderRadius: BorderRadius.circular(9),
                             ),
                           ),
                           child: _text(
                             "Cancel",
-                            size: 13,
+                            size: 12,
                             weight: FontWeight.w600,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+
+                    const SizedBox(width: 9),
+
                     Expanded(
                       child: SizedBox(
-                        height: 45,
+                        height: 40,
                         child: ElevatedButton(
-                          onPressed: () => performLogout(dialogContext),
+                          onPressed: () =>
+                              performLogout(dialogContext),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: danger,
                             foregroundColor: Colors.white,
                             elevation: 0,
+                            padding: EdgeInsets.zero,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(11),
+                              borderRadius: BorderRadius.circular(9),
                             ),
                           ),
                           child: _text(
                             "Log out",
-                            size: 13,
+                            size: 12,
                             color: Colors.white,
                             weight: FontWeight.w700,
                           ),

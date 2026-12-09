@@ -19,13 +19,17 @@ class RdclDueDetailDataModel{
   String? eCollectUserEmail;
   String? eCollectMerchantBranchCode;
   String? eCollectMerchantID;
+  String? eCollectAgentID;
   String? eCollectUserType;
   String? eCollectTokenValue;
   String? eCollectUserToken;
   List<String>? eCollectUrlList;
   RdclDueDetailDataModel({required this.eCollectBranchCode, required this.eCollectMerchantName, required this.eCollectUserID,
   required this.eCollectUserNumber, required this.eCollectUserEmail, required this.eCollectMerchantBranchCode,
-  required this.eCollectMerchantID, required this.eCollectUserType, required this.eCollectTokenValue,
+  required this.eCollectMerchantID,
+  required this.eCollectAgentID,
+
+    required this.eCollectUserType, required this.eCollectTokenValue,
   required this.eCollectUserToken, required this.eCollectUrlList});
 }
 
@@ -1475,6 +1479,7 @@ class RdclDueDetailBlocPageState extends State<RdclDueDetailBlocPage> {
                       custName: "",
                       custPhone: "custNumber",
                       custId: "CustId", orderID: '', merchantID: widget.rdclDueDetailDataModel.eCollectMerchantID!,
+                      agentID: widget.rdclDueDetailDataModel.eCollectAgentID!,
                       token: widget.rdclDueDetailDataModel.eCollectUserToken!,
                     ),
                   ),

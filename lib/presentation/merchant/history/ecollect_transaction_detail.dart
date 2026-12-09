@@ -1064,6 +1064,14 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
                         icon: Icons.radio_button_checked_rounded,
                         valueColor: statusColor,
                       ),
+
+                      _detailDivider(),
+
+                      _detailItem(
+                        label: "Customer Name",
+                        value: widget.paymentTransaction.customerName,
+                        icon: Icons.person
+                      ),
                     ],
                   ),
 
@@ -1073,12 +1081,12 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
                   // CUSTOMER
                   // =====================================================
 
-                  _sectionTitle("Customer"),
+                  _sectionTitle("Agent"),
 
                   const SizedBox(height: 9),
 
                   _buildCustomerCard(
-                    customerName: customerName,
+                    customerName: widget.paymentTransaction.merchantName!,
                     initial: initial,
                     email: txn.customerEmail,
                     phone: txn.customerPhone,
@@ -1600,14 +1608,17 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
                     color: home1.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(11),
                   ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    initial.toUpperCase(),
-                    style: GoogleFonts.inter(
-                      color: home1,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  //alignment: Alignment.center,
+                  child: Center(
+                    child: Icon(Icons.person, color: home1,),
+                    // child: Text(
+                    //   customerName.replaceRange(0, 1, ""),
+                    //   style: GoogleFonts.inter(
+                    //     color: home1,
+                    //     fontSize: 20,
+                    //     fontWeight: FontWeight.w700,
+                    //   ),
+                    // ),
                   ),
                 ),
 
@@ -1644,7 +1655,7 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
                           const SizedBox(width: 6),
 
                           Text(
-                            "Customer",
+                            "AGENT",
                             style: GoogleFonts.inter(
                               color: const Color(0xFF8A8F98),
                               fontSize: 10.5,
@@ -1669,7 +1680,7 @@ class _EcollectTransactionDetailState extends State<EcollectTransactionDetail> {
             // =========================================================
             // CONTACT DETAILS
             // =========================================================
-
+            SizedBox(height: 10,),
             _customerContactRow(
               Icons.mail_outline_rounded,
               email,

@@ -96,6 +96,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
     eCollectVerifyStatus = result[15] as bool;
     if (!mounted) return;
     print("type : $type");
+    print("agent ID : $eCollectUserID");
     setState(() {
       this.integrationStatus = integrationStatus;
       this.branCode = branCode;
@@ -241,6 +242,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
           ECollectHomepage(
             eCollectUserName: eCollectUserName,
             eCollectMerchantID: eCollectMerchantId,
+            eCollectAgentID: eCollectUserID,
             eCollectToken: eCollectUserToken,
             type: type,
           ),
@@ -259,7 +261,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
           icon: Icons.event_repeat,
           page: RdDueDetailPage(
             eCollectBranchID: eCollectBranchID,
-            eCollectAgentID: eCollectAgentID,
+            eCollectAgentID: eCollectUserID,
             eCollectUserToken: eCollectUserToken,
             eCollectUrlList: eCollectUrlList,
             eCollectMerchantID: eCollectMerchantId,
@@ -288,7 +290,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
               eCollectAgentBranchCode: branCode,
               eCollectAgentMerchantID: eCollectMerchantId,
               eCollectExternalAgentId: eCollectAgentID,
-              eCollectAgentId: eCollectAgentID),
+              eCollectAgentId: eCollectUserID),
             eCollectUrlList: eCollectUrlList, defaultBranchName: eCollectBranchName, defaultBranchID: eCollectBranchID,)
 
       ),);
@@ -302,7 +304,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                 icon: Icons.account_balance,
                 page: LoanList(
                   eCollectBranchId: eCollectBranchID,
-                  eCollectAgentID: eCollectAgentID,
+                  eCollectAgentID: eCollectUserID,
                   eCollectLoanListingUrl: eCollectUrlList,
                   eCollectMerchantName: eCollectUserName,
                   eCollectAgentOriginID: eCollectAgentID,
@@ -325,7 +327,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                     eCollectMerchantName: eCollectUserName,
                     eCollectAgentMerchantID: eCollectMerchantId,
                     eCollectToken: eCollectUserToken,
-                    eCollectAgentID: eCollectAgentID,
+                    eCollectAgentID: eCollectUserID,
                     eCollectAgentOriginID: eCollectAgentID,
                     eCollectAgentMobNum: eCollectMerchantNumber,
                     eCollectAgentEmail: eCollectMerchantEmail,
@@ -353,7 +355,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
                 eCollectAgentBranchCode: branCode,
                 eCollectAgentMerchantID: eCollectMerchantId,
                 eCollectAgentOriginId: eCollectUserID,
-                eCollectAgentId: eCollectAgentID,
+                eCollectAgentId: eCollectUserID,
                 eCollectToken: eCollectUserToken,
                 eCollectUrlList: eCollectUrlList),
           ),
@@ -401,6 +403,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
         icon: Icons.list_alt,
         page: EcollectTransactionReport(
           eCollectMerchantID: eCollectMerchantId,
+          eCollectAgentID: eCollectUserID,
           eCollectMerchantName: eCollectUserName,
           eCollectToken: eCollectUserToken,
         ),

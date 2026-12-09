@@ -5,8 +5,9 @@ abstract class TransactionEvent {
 
 class GetTransactionByMerchant extends TransactionEvent{
   final String merchantID;
+  final String agentID;
   final String eCollectToken;
-  const GetTransactionByMerchant(this.merchantID, this.eCollectToken);
+  const GetTransactionByMerchant(this.merchantID,this.agentID, this.eCollectToken);
 }
 // class GetTransactionByMerchantDateRange extends TransactionEvent{
 //   final String merchantID;
@@ -17,11 +18,12 @@ class GetTransactionByMerchant extends TransactionEvent{
 
 class GetTransactionByMerchantDateWithStatus extends TransactionEvent{
   final String merchantID;
+  final String agentID;
   final String fromDate;
   final String toDate;
   final String status;
   final String eCollectToken;
-  const GetTransactionByMerchantDateWithStatus(this.merchantID, this.fromDate, this.toDate, this.status, this.eCollectToken);
+  const GetTransactionByMerchantDateWithStatus(this.merchantID, this.agentID,this.fromDate, this.toDate, this.status, this.eCollectToken);
 }
 
 // class GetTransactionByMerchantDate extends TransactionEvent{

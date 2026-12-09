@@ -13,18 +13,22 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
     on<GetTransactionByMerchant>((event, emit) async {
       emit(TransactionReportLoaderState());
       final data = await reportRepository.getTransactionReportByMerchantId(event.merchantID,
+          event.agentID,
           event.eCollectToken);
       if (data is TransactionSuccessModel) {
         var newTotal = 0.0;
         var newTotalCash = 0.0;
         var newTotalUpi = 0.0;
         var totalSuccessTransactionCount = 0;
-        var totalPendingTransactionCount = 0;// Imagine as RD
-        var totalFailedTransactionCount = 0;// Imagine as LOAN
-        var totalSBTransactionCount = 0;// Imagine as LOAN
+        var totalRDTransactionCount = 0;// Imagine as RD
+        var totalRdclTransactionCount = 0;// Imagine as RDCL
+        var totalLoanTransactionCount = 0;// Imagine as LOAN
+        var totalSBTransactionCount = 0;// Imagine as SB
         var cashTransactionCount = 0;// Imagine as LOAN
         var upiTransactionCount = 0;// Imagine as LOAN
+        Map<String, dynamic> transactionTotalCountList = {};
         for (var total in data.transactionOkReport.data) {
+          print("total collection type : ${total.collectionType}");
           if(total.status == "SUCCESS"){
             newTotal += total.amount;
             if(total.paymentChannel.contains("UPI")||
@@ -37,41 +41,59 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
           }
 
           // if(total.status.toLowerCase().startsWith("pending")){
-          //   totalPendingTransactionCount++;
+          //   totalRDTransactionCount++;
           // }
 
           if(total.collectionType.toLowerCase().trim().contains("loan") &&
               total.status == "SUCCESS"
           ){
+            totalLoanTransactionCount++;
+            transactionTotalCountList["loan"] = totalLoanTransactionCount;
+            print("transactionTotalCountList inside LOAN: $transactionTotalCountList");
 
-            totalFailedTransactionCount++;
           }
-          if(total.collectionType.toLowerCase().contains("rd") &&
+          if(total.collectionType.toLowerCase().contains("rd") &&!total.collectionType.toLowerCase().contains("rdcl")&&
               total.status == "SUCCESS"){
-            totalPendingTransactionCount++;
+            totalRDTransactionCount++;
+            transactionTotalCountList["rd"] = totalRDTransactionCount;
+            print("transactionTotalCountList inside RD: $transactionTotalCountList");
+            print("transactionTotalCountList inside RD collectionType: ${total.collectionType}");
+          }
+          if(total.collectionType.toLowerCase().contains("rdcl") &&
+              total.status == "SUCCESS"){
+            totalRdclTransactionCount++;
+            transactionTotalCountList["rdcl"] = totalRdclTransactionCount;
+            print("transactionTotalCountList inside RDCL: $transactionTotalCountList");
+
           }
           if(total.collectionType.toLowerCase().contains("sb")&&
               total.status == "SUCCESS"){
             totalSBTransactionCount++;
+            transactionTotalCountList["sb"] = totalSBTransactionCount;
+            print("transactionTotalCountList inside SB: $transactionTotalCountList");
+
+
           }
           // if(total.status.toLowerCase().contains("success")){
           //   totalSuccessTransactionCount++;
           // }
           // if(total.status.toLowerCase().startsWith("failed")){
-          //   totalFailedTransactionCount++;
+          //   totalLoanTransactionCount++;
           // }
 
         }
-        totalSuccessTransactionCount = totalSBTransactionCount+totalPendingTransactionCount+totalFailedTransactionCount;
+        totalSuccessTransactionCount = totalSBTransactionCount+totalRDTransactionCount+totalLoanTransactionCount+totalRdclTransactionCount;
 
+        print("transactionTotalCountList : $transactionTotalCountList");
         if (data.transactionOkReport.data.isNotEmpty) {
           emit(TransactionReportSuccessState(
               data,
               newTotal,
               newTotalCash,
               newTotalUpi,
+              totalRdclTransactionCount,
               totalSuccessTransactionCount,
-              totalFailedTransactionCount,totalPendingTransactionCount, totalSBTransactionCount));
+              totalLoanTransactionCount,totalRDTransactionCount, totalSBTransactionCount, transactionTotalCountList));
         } else {
           emit(TransactionReportFailureState(TransactionFailModel("Error")));
         }
@@ -84,10 +106,10 @@ class PaymentTransactionBloc extends Bloc<TransactionEvent, TransactionState> {
     on<GetTransactionByMerchantDateWithStatus>((event, emit) async {
       emit(TransactionReportLoaderState());
       final data = await reportRepository.getTransactionReportByMerchantIdDateStatus
-        (event.merchantID, event.fromDate, event.toDate, event.status, event.eCollectToken);
+        (event.merchantID,event.agentID, event.fromDate, event.toDate, event.status, event.eCollectToken);
       if (data is TransactionSuccessModel) {
         emit(TransactionReportSuccessState(data,
-              0, 0, 0,0, 0, 0,0));
+              0, 0, 0,0, 0, 0,0, 0, {}));
       }
       else if (data is TransactionFailModel) {
         emit(TransactionReportFailureState(data));

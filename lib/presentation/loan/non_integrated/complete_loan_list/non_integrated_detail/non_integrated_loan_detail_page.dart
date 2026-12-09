@@ -459,6 +459,7 @@ Divider(color: grey.shade300,),
                               orderID: paymentOrderID!,
                               merchantID: widget.ecollectMerchantModelData
                                   .eCollectAgentMerchantID!,
+                              agentID: widget.ecollectMerchantModelData.eCollectAgentId!,
                               token: widget
                                   .ecollectMerchantModelData.eCollectToken!,
                             ),
@@ -781,6 +782,7 @@ Divider(color: grey.shade300,),
     context.read<PaymentTransactionBloc>().add(
           GetTransactionByMerchant(
             widget.ecollectMerchantModelData.eCollectAgentMerchantID!,
+            widget.ecollectMerchantModelData.eCollectAgentId!,
             widget.ecollectMerchantModelData.eCollectToken!,
           ),
         );

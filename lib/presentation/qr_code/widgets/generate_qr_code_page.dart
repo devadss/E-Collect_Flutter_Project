@@ -22,6 +22,7 @@ class NewQrCodePage extends StatefulWidget {
   final String custId;
   final String orderID;
   final String merchantID;
+  final String agentID;
   final String token;
 
   const NewQrCodePage({
@@ -33,6 +34,7 @@ class NewQrCodePage extends StatefulWidget {
     required this.custId,
     required this.orderID,
     required this.merchantID,
+    required this.agentID,
     required this.token,
   });
 
@@ -1527,7 +1529,9 @@ class _NewQrCodePageState extends State<NewQrCodePage>
     if (!mounted) return;
     context
         .read<PaymentTransactionBloc>()
-        .add(GetTransactionByMerchant(widget.merchantID, widget.token));
+        .add(GetTransactionByMerchant(widget.merchantID,
+        widget.agentID,
+        widget.token));
   }
 //===============================================================================
 }

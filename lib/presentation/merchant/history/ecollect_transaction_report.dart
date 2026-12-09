@@ -12,12 +12,14 @@ import 'ecollect_transaction_detail.dart';
 
 class EcollectTransactionReport extends StatefulWidget {
   final String eCollectMerchantID;
+  final String eCollectAgentID;
   final String eCollectMerchantName;
   final String eCollectToken;
 
   const EcollectTransactionReport(
       {super.key,
       required this.eCollectMerchantID,
+      required this.eCollectAgentID,
       required this.eCollectMerchantName,
       required this.eCollectToken});
 
@@ -69,7 +71,9 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
   void getTransactionReport() {
     if (!mounted) return;
     context.read<PaymentTransactionBloc>().add(GetTransactionByMerchant(
-        widget.eCollectMerchantID, widget.eCollectToken));
+        widget.eCollectMerchantID,
+        widget.eCollectAgentID,
+        widget.eCollectToken));
   }
 
   @override
@@ -262,6 +266,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                                     .add(
                                   GetTransactionByMerchant(
                                     widget.eCollectMerchantID,
+                                    widget.eCollectAgentID,
                                     widget.eCollectToken,
                                   ),
                                 );
@@ -650,6 +655,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                                     .add(
                                   GetTransactionByMerchantDateWithStatus(
                                     widget.eCollectMerchantID,
+                                    widget.eCollectAgentID,
                                     range.start
                                         .toIso8601String()
                                         .replaceRange(
@@ -907,7 +913,7 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
                     height: 50,
                     width: 50,
                     decoration: BoxDecoration(
-                      color: home1,
+                      color: home1.withValues(alpha: 0.8),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Stack(
@@ -1183,199 +1189,199 @@ class EcollectTransactionReportState extends State<EcollectTransactionReport> {
 // TRANSACTION CARD
 // ═════════════════════════════════════════════════════
 
-  Widget _transactionCard(BuildContext context,
-      PaymentTransaction transaction,) {
-    final status = transaction.status.toString().toLowerCase() ?? '';
+  Widget _transactionCard(
+      BuildContext context,
+      PaymentTransaction transaction,
+      ) {
+    final String status =
+        transaction.status?.toString().toLowerCase().trim() ?? '';
 
     final bool isPending = status.startsWith("pending");
     final bool isSuccess = status.startsWith("success");
 
-    // Keep your existing business behaviour:
-    // PENDING is displayed as Cancelled.
-    final String displayStatus =
-    status == "pending" ? "Cancelled" : (transaction.status.toString() ??
-        "Unknown");
+    // Existing business behaviour: PENDING is displayed as Cancelled.
+    final String displayStatus = isPending
+        ? "Cancelled"
+        : (transaction.status?.toString() ?? "Unknown");
 
-    final Color statusColor = isPending
-        ? const Color(0xFFDC2626)
-        : isSuccess
+    final Color statusColor = isSuccess
         ? const Color(0xFF16A34A)
         : const Color(0xFFDC2626);
 
-    final Color statusBackground = isPending
-        ? const Color(0xFFFEF2F2)
-        : isSuccess
+    final Color statusBackground = isSuccess
         ? const Color(0xFFF0FDF4)
         : const Color(0xFFFEF2F2);
 
-    final String customerName =
-    transaction.customerName
-        .toString()
-        .trim()
-        .isNotEmpty == true
-        ? transaction.customerName.toString().trim()
-        : "Unknown Customer";
+    final String rawCustomerName =
+        transaction.customerName?.toString().trim() ?? '';
 
-    final String initial = customerName.isNotEmpty
-        ? customerName[0].toUpperCase()
-        : "?";
+    final String customerName =
+    rawCustomerName.isEmpty || rawCustomerName == "null"
+        ? "Unknown Customer"
+        : rawCustomerName;
+
+    final String initial = customerName[0].toUpperCase();
+
+    final String rawOrderId =
+        transaction.transactionId?.toString().trim() ?? '';
 
     final String orderId =
-    transaction.orderId
-        .toString()
-        .trim()
-        .isNotEmpty == true
-        ? transaction.orderId.toString()
-        : "N/A";
+    rawOrderId.isEmpty || rawOrderId == "null"
+        ? "N/A"
+        : rawOrderId;
 
     final String paymentMode =
-      //  transaction.paymentMode.toString().toUpperCase() ?? "N/A";
-        transaction.collectionType.toString().toUpperCase() ?? "N/A";
-print(paymentMode);
+        transaction.collectionType?.toString().toUpperCase() ?? "N/A";
+
+    final String rawChannel =
+        transaction.paymentChannel?.toString().trim().toUpperCase() ?? '';
+
     final String paymentChannel =
-        transaction.paymentChannel.toString().trim().toUpperCase() == "UNIFIED PAYMENTS INTENT INTERFACE"?"UPI":
-        transaction.paymentChannel.toString().toUpperCase() ?? "N/A";
+    rawChannel == "UNIFIED PAYMENTS INTENT INTERFACE"
+        ? "UPI"
+        : rawChannel.isEmpty || rawChannel == "NULL"
+        ? "N/A"
+        : rawChannel;
+
+    final String formattedDate =
+    DateFormat('dd MMM yyyy, hh:mm a')
+        .format(transaction.createdAt);
+
+    final IconData modeIcon = paymentMode == "LOAN"
+        ? Icons.real_estate_agent_outlined
+        : paymentMode == "RD"
+        ? Icons.savings_outlined
+        : Icons.account_balance_wallet_outlined;
+
+    final IconData channelIcon = paymentChannel == "UPI"
+        ? Icons.qr_code_rounded
+        : Icons.payments_outlined;
+
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(13),
         border: Border.all(
-          color: const Color(0xFFE8E9ED),
+          color: const Color(0xFFE9EAF0),
         ),
       ),
       child: Material(
         color: Colors.transparent,
+        borderRadius: BorderRadius.circular(13),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(13),
           onTap: () {
-            print("PASSED PAY MODE : ${transaction.collectionType}");
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) =>
-                    EcollectTransactionDetail(
-                      paymentTransaction: PaymentTransaction(
-                        id: transaction.id,
-                        orderId: transaction.orderId,
-                        transactionId: transaction.transactionId,
-                        paymentGatewayTransactionId:
-                        transaction.paymentGatewayTransactionId,
-                        amount: transaction.amount,
-                        currency: transaction.currency,
-                        description: transaction.description,
-                        customerName: transaction.customerName,
-                        customerEmail: transaction.customerEmail,
-                        customerPhone: transaction.customerPhone,
-                        paymentMode: transaction.collectionType,
-                        paymentChannel:
-                        transaction.paymentChannel.toString().trim().toUpperCase() == "UNIFIED PAYMENTS INTENT INTERFACE"?"UPI":
-                        transaction.paymentChannel,
-                        status: transaction.status == "PENDING"
-                            ? "Cancelled"
-                            : transaction.status,
-                        responseCode: transaction.responseCode,
-                        responseMessage: transaction.responseMessage,
-                        createdAt: transaction.createdAt,
-                        completedAt: transaction.completedAt,
-                        merchantId: transaction.merchantId,
-                        merchantName: transaction.merchantName, collectionType: transaction.collectionType,
-                      ),
-                    ),
+                builder: (_) => EcollectTransactionDetail(
+                  paymentTransaction: PaymentTransaction(
+                    id: transaction.id,
+                    orderId: transaction.orderId,
+                    transactionId: transaction.transactionId,
+                    paymentGatewayTransactionId:
+                    transaction.paymentGatewayTransactionId,
+                    amount: transaction.amount,
+                    currency: transaction.currency,
+                    description: transaction.description,
+                    customerName: transaction.customerName,
+                    customerEmail: transaction.customerEmail,
+                    customerPhone: transaction.customerPhone,
+                    paymentMode: transaction.collectionType,
+                    paymentChannel: paymentChannel,
+                    status: isPending
+                        ? "Cancelled"
+                        : transaction.status,
+                    responseCode: transaction.responseCode,
+                    responseMessage: transaction.responseMessage,
+                    createdAt: transaction.createdAt,
+                    completedAt: transaction.completedAt,
+                    merchantId: transaction.merchantId,
+                    merchantName: transaction.agentName!,
+                    collectionType: transaction.collectionType,
+                  ),
+                ),
               ),
             );
           },
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
-                // =========================================================
-                // CUSTOMER + AMOUNT
-                // =========================================================
-
+                // CUSTOMER AND AMOUNT
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
-                    // Avatar
                     Container(
-                      width: 42,
-                      height: 42,
+                      height: 34,
+                      width: 34,
                       decoration: BoxDecoration(
-                        color: home1.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(12),
+                        color: home1.withValues(alpha: 0.09),
+                        borderRadius: BorderRadius.circular(9),
                       ),
                       alignment: Alignment.center,
                       child: Text(
                         initial,
                         style: GoogleFonts.inter(
                           color: home1,
-                          fontSize: 14,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
 
-                    const SizedBox(width: 11),
+                    const SizedBox(width: 9),
 
-                    // Customer
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           Text(
                             customerName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.inter(
                               color: const Color(0xFF18181B),
-                              fontSize: 14,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-
-                          const SizedBox(height: 5),
-
+                          const SizedBox(height: 2),
                           Text(
                             "Customer",
                             style: GoogleFonts.inter(
                               color: const Color(0xFF9A9EA6),
-                              fontSize: 10,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 9,
                             ),
                           ),
                         ],
                       ),
                     ),
 
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 6),
 
-                    // Amount
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-
                         Text(
-                          "₹${transaction.amount}",
+                          "₹ ${transaction.amount}",
+                          maxLines: 1,
                           style: GoogleFonts.inter(
                             color: const Color(0xFF18181B),
-                            fontSize: 17,
+                            fontSize: 15,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: -0.3,
                           ),
                         ),
-
-                        const SizedBox(height: 5),
-
                         Text(
                           "Amount",
                           style: GoogleFonts.inter(
                             color: const Color(0xFF9A9EA6),
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w500,
+                            fontSize: 9,
                           ),
                         ),
                       ],
@@ -1383,133 +1389,106 @@ print(paymentMode);
                   ],
                 ),
 
-                const SizedBox(height: 15),
+                const SizedBox(height: 9),
 
-                // =========================================================
-                // STATUS
-                // =========================================================
-
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 11,
-                    vertical: 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: statusBackground,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Row(
-                    children: [
-
-                      Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: statusColor,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-
-                      const SizedBox(width: 8),
-
-                      Text(
-                        displayStatus,
-                        style: GoogleFonts.inter(
-                          color: statusColor,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-
-                      const Spacer(),
-
-                      Icon(
-                        Icons.arrow_forward_ios_rounded,
-                        size: 11,
-                        color: statusColor.withValues(alpha: 0.6),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 15),
-
-                // =========================================================
-                // TRANSACTION DETAILS
-                // =========================================================
-
+                // STATUS AND ORDER ID
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-
-                    Expanded(
-                      child: _transactionInfoItem(
-                        icon: Icons.receipt_long_outlined,
-                        label: "Transaction ID",
-                        value: "#$orderId",
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusBackground,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            height: 6,
+                            width: 6,
+                            decoration: BoxDecoration(
+                              color: statusColor,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            displayStatus,
+                            style: GoogleFonts.inter(
+                              color: statusColor,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
 
-                    const SizedBox(width: 16),
+                    const Spacer(),
 
-                    Expanded(
-                      child: _transactionInfoItem(
-                        icon: Icons.schedule_outlined,
-                        label: "Date & Time",
-                        value: DateFormat(
-                          'dd MMM yyyy, hh:mm a',
-                        ).format(transaction.createdAt),
+                    Flexible(
+                      child: Column(  mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            "Transaction ID",
+                            style: GoogleFonts.inter(
+                              color: const Color(0xFF9A9EA6),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            orderId,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                            style: GoogleFonts.inter(
+                              color: const Color(0xFF858B96),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 14),
+                const SizedBox(height: 9),
 
-                // =========================================================
-                // SEPARATOR
-                // =========================================================
-
-                Container(
-                  height: 1,
-                  color: const Color(0xFFF0F1F3),
+                // DATE AND TIME
+                _transactionInfoItem(
+                  icon: Icons.schedule_rounded,
+                  label: "Date & Time",
+                  value: formattedDate,
                 ),
 
-                const SizedBox(height: 13),
+                const SizedBox(height: 8),
 
-                // =========================================================
-                // PAYMENT INFORMATION
-                // =========================================================
-
+                // PAYMENT MODE AND CHANNEL
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     Expanded(
                       child: _transactionInfoItem(
-                        icon:
-                        // Icons.real_estate_agent
-                        paymentMode == "LOAN"?
-                            Icons.real_estate_agent_outlined:
-                        paymentMode == "RD"?
-                        Icons.read_more:
-                        Icons.account_balance_wallet_outlined,
-                        label: "Payment Mode",
+                        icon: modeIcon,
+                        label: "Transaction Against",
                         value: paymentMode,
                       ),
                     ),
 
-                    Container(
-                      width: 1,
-                      height: 30,
-                      color: const Color(0xFFE8E9ED),
-                    ),
-
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 12),
 
                     Expanded(
                       child: _transactionInfoItem(
-                        icon: Icons.swap_horiz_rounded,
-                        label: "Channel",
+                        icon: channelIcon,
+                        label: "Payment Channel",
                         value: paymentChannel,
                       ),
                     ),
@@ -1523,30 +1502,46 @@ print(paymentMode);
     );
   }
 
+
   Widget _transactionInfoItem({
     required IconData icon,
     required String label,
     required String value,
-  }) {
+  })
+  {
+    final bool isUpi = value == "UPI";
+    final bool isCash = value == "CASH";
+
+    final Color iconColor = isUpi
+        ? home1
+        : isCash
+        ? Colors.green
+        : const Color(0xFF737780);
+
+    final Color iconBackground = isUpi
+        ? home1.withValues(alpha: 0.09)
+        : isCash
+        ? Colors.green.shade50
+        : const Color(0xFFF5F6F8);
+
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          width: 30,
-          height: 30,
+          height: 27,
+          width: 27,
           decoration: BoxDecoration(
-            color: const Color(0xFFF6F7F9),
-            borderRadius: BorderRadius.circular(8),
+            color: iconBackground,
+            borderRadius: BorderRadius.circular(7),
           ),
           alignment: Alignment.center,
           child: Icon(
             icon,
-            size: 15,
-            color: const Color(0xFF737780),
+            size: 14,
+            color: iconColor,
           ),
         ),
 
-        const SizedBox(width: 8),
+        const SizedBox(width: 7),
 
         Expanded(
           child: Column(
@@ -1558,12 +1553,12 @@ print(paymentMode);
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.inter(
                   color: const Color(0xFF9A9EA6),
-                  fontSize: 9.5,
+                  fontSize: 9,
                   fontWeight: FontWeight.w500,
                 ),
               ),
 
-              const SizedBox(height: 3),
+              const SizedBox(height: 2),
 
               Text(
                 value,
@@ -1571,7 +1566,7 @@ print(paymentMode);
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.inter(
                   color: const Color(0xFF3F4248),
-                  fontSize: 10.5,
+                  fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1581,6 +1576,415 @@ print(paymentMode);
       ],
     );
   }
+
+//   Widget _transactionCard(BuildContext context,
+//       PaymentTransaction transaction,)
+//   {
+//     final status = transaction.status.toString().toLowerCase() ?? '';
+//
+//     final bool isPending = status.startsWith("pending");
+//     final bool isSuccess = status.startsWith("success");
+//
+//     // Keep your existing business behaviour:
+//     // PENDING is displayed as Cancelled.
+//     final String displayStatus =
+//     status == "pending" ? "Cancelled" : (transaction.status.toString() ??
+//         "Unknown");
+//
+//     final Color statusColor = isPending
+//         ? const Color(0xFFDC2626)
+//         : isSuccess
+//         ? const Color(0xFF16A34A)
+//         : const Color(0xFFDC2626);
+//
+//     final Color statusBackground = isPending
+//         ? const Color(0xFFFEF2F2)
+//         : isSuccess
+//         ? const Color(0xFFF0FDF4)
+//         : const Color(0xFFFEF2F2);
+//
+//     final String customerName =
+//     transaction.customerName
+//         .toString()
+//         .trim()
+//         .isNotEmpty == true
+//         ? transaction.customerName.toString().trim()
+//         : "Unknown Customer";
+//
+//     final String initial = customerName.isNotEmpty
+//         ? customerName[0].toUpperCase()
+//         : "?";
+//
+//     final String orderId =
+//     transaction.orderId
+//         .toString()
+//         .trim()
+//         .isNotEmpty == true
+//         ? transaction.orderId.toString()
+//         : "N/A";
+//
+//     final String paymentMode =
+//       //  transaction.paymentMode.toString().toUpperCase() ?? "N/A";
+//         transaction.collectionType.toString().toUpperCase() ?? "N/A";
+// print(paymentMode);
+//     final String paymentChannel =
+//         transaction.paymentChannel.toString().trim().toUpperCase() == "UNIFIED PAYMENTS INTENT INTERFACE"?"UPI":
+//         transaction.paymentChannel.toString().toUpperCase() ?? "N/A";
+//     return Container(
+//       margin: const EdgeInsets.only(bottom: 12),
+//       decoration: BoxDecoration(
+//         color: Colors.white,
+//         borderRadius: BorderRadius.circular(18),
+//         border: Border.all(
+//           color: const Color(0xFFE8E9ED),
+//         ),
+//       ),
+//       child: Material(
+//         color: Colors.transparent,
+//         child: InkWell(
+//           borderRadius: BorderRadius.circular(18),
+//           onTap: () {
+//             print("PASSED PAY MODE : ${transaction.collectionType}");
+//             Navigator.push(
+//               context,
+//               MaterialPageRoute(
+//                 builder: (_) =>
+//                     EcollectTransactionDetail(
+//                       paymentTransaction: PaymentTransaction(
+//                         id: transaction.id,
+//                         orderId: transaction.orderId,
+//                         transactionId: transaction.transactionId,
+//                         paymentGatewayTransactionId:
+//                         transaction.paymentGatewayTransactionId,
+//                         amount: transaction.amount,
+//                         currency: transaction.currency,
+//                         description: transaction.description,
+//                         customerName: transaction.customerName,
+//                         customerEmail: transaction.customerEmail,
+//                         customerPhone: transaction.customerPhone,
+//                         paymentMode: transaction.collectionType,
+//                         paymentChannel:
+//                         transaction.paymentChannel.toString().trim().toUpperCase() == "UNIFIED PAYMENTS INTENT INTERFACE"?"UPI":
+//                         transaction.paymentChannel,
+//                         status: transaction.status == "PENDING"
+//                             ? "Cancelled"
+//                             : transaction.status,
+//                         responseCode: transaction.responseCode,
+//                         responseMessage: transaction.responseMessage,
+//                         createdAt: transaction.createdAt,
+//                         completedAt: transaction.completedAt,
+//                         merchantId: transaction.merchantId,
+//                         merchantName: transaction.merchantName, collectionType: transaction.collectionType,
+//                       ),
+//                     ),
+//               ),
+//             );
+//           },
+//           child: Padding(
+//             padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+//             child: Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//
+//                 // =========================================================
+//                 // CUSTOMER + AMOUNT
+//                 // =========================================================
+//
+//                 Row(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//
+//                     // Avatar
+//                     Container(
+//                       width: 42,
+//                       height: 42,
+//                       decoration: BoxDecoration(
+//                         color: home1.withValues(alpha: 0.08),
+//                         borderRadius: BorderRadius.circular(12),
+//                       ),
+//                       alignment: Alignment.center,
+//                       child: Text(
+//                         initial,
+//                         style: GoogleFonts.inter(
+//                           color: home1,
+//                           fontSize: 14,
+//                           fontWeight: FontWeight.w700,
+//                         ),
+//                       ),
+//                     ),
+//
+//                     const SizedBox(width: 11),
+//
+//                     // Customer
+//                     Expanded(
+//                       child: Column(
+//                         crossAxisAlignment: CrossAxisAlignment.start,
+//                         children: [
+//
+//                           Text(
+//                             customerName=="null"?"Unknown":customerName,
+//                             maxLines: 1,
+//                             overflow: TextOverflow.ellipsis,
+//                             style: GoogleFonts.inter(
+//                               color: const Color(0xFF18181B),
+//                               fontSize: 14,
+//                               fontWeight: FontWeight.w600,
+//                             ),
+//                           ),
+//
+//                           const SizedBox(height: 5),
+//
+//                           Text(
+//                             "Customer",
+//                             style: GoogleFonts.inter(
+//                               color: const Color(0xFF9A9EA6),
+//                               fontSize: 10,
+//                               fontWeight: FontWeight.w500,
+//                             ),
+//                           ),
+//                         ],
+//                       ),
+//                     ),
+//
+//                     const SizedBox(width: 10),
+//
+//                     // Amount
+//                     Column(
+//                       crossAxisAlignment: CrossAxisAlignment.end,
+//                       children: [
+//
+//                         Text(
+//                           "₹ ${transaction.amount}",
+//                           style: GoogleFonts.inter(
+//                             color: const Color(0xFF18181B),
+//                             fontSize: 17,
+//                             fontWeight: FontWeight.w700,
+//                             letterSpacing: -0.3,
+//                           ),
+//                         ),
+//
+//                         const SizedBox(height: 5),
+//
+//                         Text(
+//                           "Amount",
+//                           style: GoogleFonts.inter(
+//                             color: const Color(0xFF9A9EA6),
+//                             fontSize: 9.5,
+//                             fontWeight: FontWeight.w500,
+//                           ),
+//                         ),
+//                       ],
+//                     ),
+//                   ],
+//                 ),
+//
+//                 const SizedBox(height: 15),
+//
+//                 // =========================================================
+//                 // STATUS
+//                 // =========================================================
+//
+//                 Container(
+//                   width: double.infinity,
+//                   padding: const EdgeInsets.symmetric(
+//                     horizontal: 11,
+//                     vertical: 9,
+//                   ),
+//                   decoration: BoxDecoration(
+//                     color: statusBackground,
+//                     borderRadius: BorderRadius.circular(10),
+//                   ),
+//                   child: Row(
+//                     children: [
+//
+//                       Container(
+//                         width: 7,
+//                         height: 7,
+//                         decoration: BoxDecoration(
+//                           color: statusColor,
+//                           shape: BoxShape.circle,
+//                         ),
+//                       ),
+//
+//                       const SizedBox(width: 8),
+//
+//                       Text(
+//                         displayStatus,
+//                         style: GoogleFonts.inter(
+//                           color: statusColor,
+//                           fontSize: 11,
+//                           fontWeight: FontWeight.w600,
+//                         ),
+//                       ),
+//
+//                       const Spacer(),
+//
+//                       Icon(
+//                         Icons.arrow_forward_ios_rounded,
+//                         size: 11,
+//                         color: statusColor.withValues(alpha: 0.6),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//
+//                 const SizedBox(height: 10),
+//
+//                 // =========================================================
+//                 // TRANSACTION DETAILS
+//                 // =========================================================
+//
+//                 Row(
+//                   children: [
+//
+//                     Expanded(
+//                       child: _transactionInfoItem(
+//                         icon: Icons.receipt_long_outlined,
+//                         label: "Transaction ID",
+//                         value: "#$orderId",
+//                       ),
+//                     ),
+//
+//                     const SizedBox(width: 10),
+//
+//                     Expanded(
+//                       child: _transactionInfoItem(
+//                         icon: Icons.schedule_outlined,
+//                         label: "Date & Time",
+//                         value: DateFormat(
+//                           'dd MMM yyyy, hh:mm a',
+//                         ).format(transaction.createdAt),
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//
+//                 const SizedBox(height: 10),
+//
+//                 // =========================================================
+//                 // SEPARATOR
+//                 // =========================================================
+//
+//                 Container(
+//                   height: 1,
+//                   color: const Color(0xFFF0F1F3),
+//                 ),
+//
+//                 const SizedBox(height: 10),
+//
+//                 // =========================================================
+//                 // PAYMENT INFORMATION
+//                 // =========================================================
+//
+//                 Row(
+//                   children: [
+//
+//                     Expanded(
+//                       child: _transactionInfoItem(
+//                         icon:
+//                         // Icons.real_estate_agent
+//                         paymentMode == "LOAN"?
+//                             Icons.real_estate_agent_outlined:
+//                         paymentMode == "RD"?
+//                         Icons.read_more:
+//                         Icons.account_balance_wallet_outlined,
+//                         label: "Payment Mode",
+//                         value: paymentMode,
+//                       ),
+//                     ),
+//
+//                     Container(
+//                       width: 1,
+//                       height: 30,
+//                       color: const Color(0xFFE8E9ED),
+//                     ),
+//
+//                     const SizedBox(width: 14),
+//
+//                     Expanded(
+//                       child: _transactionInfoItem(
+//                         icon: paymentChannel =="UPI"
+//                             || paymentChannel =="UNIFIED PAYMENTS INTENT INTERFACE"
+//                             ?
+//                              Icons.qr_code:
+//
+//                         Icons.monetization_on,
+//                         label: "Channel",
+//                         value: paymentChannel,
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+//
+//   Widget _transactionInfoItem({
+//     required IconData icon,
+//     required String label,
+//     required String value,
+//   }) {
+//     return Row(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Container(
+//           width: 30,
+//           height: 30,
+//           decoration: BoxDecoration(
+//             color:
+//             value == "UPI"|| value == "UNIFIED PAYMENTS INTENT INTERFACE"?
+//             home1.withValues(alpha: 0.1): value == "CASH"? Colors.green.shade50: const Color(0xFFF6F7F9),
+//             borderRadius: BorderRadius.circular(8),
+//           ),
+//           alignment: Alignment.center,
+//           child: Icon(
+//             icon,
+//             size: 15,
+//             color:
+//                 value == "UPI"|| value == "UNIFIED PAYMENTS INTENT INTERFACE"?
+//                 home1: value == "CASH"? Colors.green: const Color(0xFF737780),
+//           ),
+//         ),
+//
+//         const SizedBox(width: 8),
+//
+//         Expanded(
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: [
+//               Text(
+//                 label,
+//                 maxLines: 1,
+//                 overflow: TextOverflow.ellipsis,
+//                 style: GoogleFonts.inter(
+//                   color: const Color(0xFF9A9EA6),
+//                   fontSize: 9.5,
+//                   fontWeight: FontWeight.w500,
+//                 ),
+//               ),
+//
+//               const SizedBox(height: 3),
+//
+//               Text(
+//                 value,
+//                 maxLines: 1,
+//                 overflow: TextOverflow.ellipsis,
+//                 style: GoogleFonts.inter(
+//                   color: const Color(0xFF3F4248),
+//                   fontSize: 10.5,
+//                   fontWeight: FontWeight.w600,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ],
+//     );
+//   }
 
   Widget _emptyState() {
     return Center(
@@ -1691,6 +2095,7 @@ print(paymentMode);
     context.read<PaymentTransactionBloc>().add(
       GetTransactionByMerchant(
         widget.eCollectMerchantID,
+        widget.eCollectAgentID,
         widget.eCollectToken,
       ),
     );

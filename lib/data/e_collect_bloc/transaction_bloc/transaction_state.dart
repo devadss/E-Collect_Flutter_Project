@@ -54,10 +54,12 @@ class TransactionReportSuccessState extends TransactionState{
   final int successCount;
   final int failCount;
   final int pendingCount;
+  final int rdclCount;
   final int sbCount;
+  final Map<String , dynamic> totalTranItemsCountList;
   const TransactionReportSuccessState(this.transactionSuccessModel, this.finalTotal,
-      this.newTotalCash, this.newTotalUpi,
-      this.successCount,  this.failCount,   this.pendingCount, this.sbCount);
+      this.newTotalCash, this.newTotalUpi, this.rdclCount,
+      this.successCount,  this.failCount,   this.pendingCount, this.sbCount, this.totalTranItemsCountList);
 }
 
 class TransactionReportFailureState extends TransactionState{

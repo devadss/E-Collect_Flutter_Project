@@ -262,6 +262,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
                       custPhone: "",
                       custId:
                       widget.integratedLoanDetailModel.custNo,
+                     agentID: widget.ecollectMerchantModelData.eCollectAgentId!,
                       orderID: paymentOrderID!,
                       merchantID: widget
                           .ecollectMerchantModelData
@@ -3059,6 +3060,7 @@ class _IntegratedLoanDetailState extends State<IntegratedLoanDetail> {
         widget
             .ecollectMerchantModelData
             .eCollectAgentMerchantID!,
+        widget.ecollectMerchantModelData.eCollectAgentId!,
         widget
             .ecollectMerchantModelData
             .eCollectToken!,

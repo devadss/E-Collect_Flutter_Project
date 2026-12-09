@@ -10,6 +10,7 @@ import '../../data/e_collect_bloc/transaction_bloc/transaction_bloc.dart';
 class ECollectHomepage extends StatefulWidget {
   final String eCollectUserName;
   final String eCollectMerchantID;
+  final String eCollectAgentID;
   final String eCollectToken;
   final List<String> type;
 
@@ -17,6 +18,7 @@ class ECollectHomepage extends StatefulWidget {
     super.key,
     required this.eCollectUserName,
     required this.eCollectMerchantID,
+    required this.eCollectAgentID,
     required this.eCollectToken,
     required this.type
   });
@@ -148,6 +150,8 @@ class ECollectHomepageState extends State<ECollectHomepage> {
     context.read<PaymentTransactionBloc>().add(
       GetTransactionByMerchant(
         widget.eCollectMerchantID,
+        widget.eCollectAgentID,
+
         widget.eCollectToken,
       ),
     );
@@ -668,9 +672,10 @@ class ECollectHomepageState extends State<ECollectHomepage> {
           String amount = "₹0.00";
           String transactionCount = "0";
           String rdTypeCount = "0";
+          String rdclTypeCount = "0";
           String loanTypeCount = "0";
           String sbTypeCount = "0";
-
+Map<String , dynamic> itemWiseCount= {};
           if (state is TransactionReportSuccessState) {
             amount = NumberFormat.currency(
               locale: 'en_IN',
@@ -687,8 +692,11 @@ class ECollectHomepageState extends State<ECollectHomepage> {
             transactionCount = state.successCount.toString();
 
             rdTypeCount = state.pendingCount.toString();
+            rdclTypeCount = state.rdclCount.toString();
             loanTypeCount = state.failCount.toString();
             sbTypeCount = state.sbCount.toString();
+
+            itemWiseCount = state.totalTranItemsCountList;
           }
 
           return Container(
@@ -999,40 +1007,11 @@ class ECollectHomepageState extends State<ECollectHomepage> {
 
                                   const SizedBox(height: 7),
 
-                                  // Row(
-                                  //   mainAxisAlignment:
-                                  //   MainAxisAlignment.spaceBetween,
-                                  //   children: [
-                                  //
-                                  //
-                                  //
-                                  //     // _buildCompactCount(
-                                  //     //   "LOAN",
-                                  //     //   loanTypeCount,
-                                  //     // ),
-                                  //     //
-                                  //     // _buildCompactCount(
-                                  //     //   "SB",
-                                  //     //   sbTypeCount,
-                                  //     // ),
-                                  //   ],
-                                  // ),
                               _buildCompactCount(
-                                "TF",
-                                rdTypeCount,
+                                widget.type,
+                                itemWiseCount,
                               )
-                                  // ListView.builder(
-                                  //   scrollDirection: Axis.horizontal,
-                                  //   itemCount: widget.type.length,
-                                  //   itemBuilder: (BuildContext context, int index) {
-                                  //     return Expanded(
-                                  //       child: _buildCompactCount(
-                                  //         widget.type[index],
-                                  //         rdTypeCount,
-                                  //       ),
-                                  //     );
-                                  //   },
-                                  // ),
+
                                 ],
                               ),
                             ),
@@ -1051,32 +1030,48 @@ class ECollectHomepageState extends State<ECollectHomepage> {
   }
 
 // COMPACT COLLECTION COUNT
-  Widget _buildCompactCount(String title, String count) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            color: Color(0xFF86EFAC),
-            fontSize: 9,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.3,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          count,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
+  Widget _buildCompactCount(List<String> title, Map<String, dynamic> items) {
+    return SizedBox(
+      height: 50,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: title.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title[index],
+                  style: const TextStyle(
+                    color: Color(0xFF86EFAC),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                for (var x in items.keys)
+                  if (title[index].toLowerCase().contains(x.toLowerCase()))
+                    Text(
+                      items[x].toString(),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
-
 
   // Widget _buildCollectionCard() {
   //   return Padding(

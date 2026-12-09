@@ -215,34 +215,37 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                   itemBuilder: (context, index) {
                     final customer = data?.data?[index];
                     return
+
+
                       Container(
-                        margin: const EdgeInsets.only(bottom: 10),
+                        margin: const EdgeInsets.only(bottom: 8),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: const Color(0xFFE9EDF4),
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: const Color(0xFF172B4D).withValues(alpha: 0.035),
-                              blurRadius: 9,
-                              offset: const Offset(0, 3),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
                             ),
                           ],
                         ),
                         child: Material(
                           color: Colors.transparent,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                             onTap: () {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => RdclDueDetail(
                                     rdclDetailModel: RdclDetailModel(
-                                      customerNumber: widget.rdclListModel.agentPhoneNumber.toString(),
+                                      customerNumber:
+                                      widget.rdclListModel.agentPhoneNumber.toString(),
                                       baseUrl: _rdclDetailUrl!,
                                       customerAccountNumber:
                                       customer!.rdclGlobalAccNo.toString(),
@@ -271,8 +274,8 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 13,
-                                vertical: 12,
+                                horizontal: 11,
+                                vertical: 9,
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -282,20 +285,19 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                                   Row(
                                     children: [
                                       Container(
-                                        height: 35,
-                                        width: 35,
+                                        height: 32,
+                                        width: 32,
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFFFEDF4),
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(9),
                                         ),
                                         child: const Icon(
-                                          Icons.account_balance_rounded,
+                                          Icons.person_rounded,
                                           color: Color(0xFFEA307B),
-                                          size: 18,
+                                          size: 17,
                                         ),
                                       ),
-                                      const SizedBox(width: 10),
-
+                                      const SizedBox(width: 9),
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -305,67 +307,71 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
-                                                fontSize: 13,
+                                                fontSize: 12,
                                                 fontWeight: FontWeight.w700,
                                                 color: Color(0xFF172B4D),
                                               ),
                                             ),
-                                            const SizedBox(height: 2),
                                             const Text(
                                               "RDCL Account",
                                               style: TextStyle(
-                                                fontSize: 10,
-                                                color: Color(0xFF64748B),
-                                                fontWeight: FontWeight.w500,
+                                                fontSize: 9,
+                                                color: Color(0xFF94A3B8),
                                               ),
                                             ),
                                           ],
                                         ),
                                       ),
-
                                       const Icon(
                                         Icons.chevron_right_rounded,
-                                        color: Color(0xFF94A3B8),
+                                        color: Color(0xFFEA307B),
                                         size: 19,
                                       ),
                                     ],
                                   ),
 
-                                  const SizedBox(height: 11),
+                                  const SizedBox(height: 9),
 
                                   // ACCOUNT NUMBER
                                   Container(
                                     width: double.infinity,
                                     padding: const EdgeInsets.symmetric(
-                                      horizontal: 11,
-                                      vertical: 9,
+                                      horizontal: 9,
+                                      vertical: 7,
                                     ),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFFFF7FA),
-                                      borderRadius: BorderRadius.circular(9),
-                                      border: Border.all(
-                                        color: const Color(0xFFFFE1EC),
-                                      ),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        const Text(
-                                          "ACCOUNT NUMBER",
-                                          style: TextStyle(
-                                            fontSize: 9,
-                                            fontWeight: FontWeight.w700,
-                                            letterSpacing: 0.5,
-                                            color: Color(0xFF94A3B8),
-                                          ),
+                                        Row(
+                                          children: [
+                                            const Icon(
+                                              Icons.credit_card_rounded,
+                                              color: Color(0xFFEA307B),
+                                              size: 15,
+                                            ),
+                                            const SizedBox(width: 5),
+                                            const Text(
+                                              "ACCOUNT NUMBER",
+                                              style: TextStyle(
+                                                fontSize: 8,
+                                                fontWeight: FontWeight.w600,
+                                                letterSpacing: 0.4,
+                                                color: Color(0xFF94A3B8),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        const SizedBox(height: 4),
+                                        const SizedBox(height: 3),
                                         Text(
                                           customer?.rdclGlobalAccNo ?? "",
                                           style: const TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w700,
-                                            letterSpacing: 0.5,
+                                            letterSpacing: 0.3,
                                             color: Color(0xFFEA307B),
                                           ),
                                         ),
@@ -373,34 +379,34 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                                     ),
                                   ),
 
-                                  const SizedBox(height: 11),
+                                  const SizedBox(height: 9),
 
                                   // SCHEME DETAILS
                                   Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
                                       Expanded(
+                                        flex: 2,
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             const Text(
                                               "SCHEME NAME",
                                               style: TextStyle(
-                                                fontSize: 9,
-                                                fontWeight: FontWeight.w700,
-                                                letterSpacing: 0.5,
+                                                fontSize: 8,
+                                                fontWeight: FontWeight.w600,
+                                                letterSpacing: 0.3,
                                                 color: Color(0xFF94A3B8),
                                               ),
                                             ),
-                                            const SizedBox(height: 4),
+                                            const SizedBox(height: 3),
                                             Text(
                                               customer?.schName ?? "",
-                                              maxLines: 2,
+                                              maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
-                                                fontSize: 11,
+                                                fontSize: 10,
                                                 fontWeight: FontWeight.w600,
-                                                height: 1.25,
                                                 color: Color(0xFF334155),
                                               ),
                                             ),
@@ -408,34 +414,34 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                                         ),
                                       ),
 
-                                      const SizedBox(width: 10),
-
                                       Container(
                                         width: 1,
-                                        height: 32,
-                                        color: const Color(0xFFE8EDF5),
+                                        height: 27,
+                                        margin: const EdgeInsets.symmetric(horizontal: 10),
+                                        color: const Color(0xFFE9EDF4),
                                       ),
 
-                                      const SizedBox(width: 10),
-
                                       Expanded(
+                                        flex: 1,
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             const Text(
                                               "SCHEME CODE",
                                               style: TextStyle(
-                                                fontSize: 9,
-                                                fontWeight: FontWeight.w700,
-                                                letterSpacing: 0.5,
+                                                fontSize: 8,
+                                                fontWeight: FontWeight.w600,
+                                                letterSpacing: 0.3,
                                                 color: Color(0xFF94A3B8),
                                               ),
                                             ),
-                                            const SizedBox(height: 4),
+                                            const SizedBox(height: 3),
                                             Text(
                                               customer?.schCode ?? "",
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
-                                                fontSize: 11,
+                                                fontSize: 10,
                                                 fontWeight: FontWeight.w700,
                                                 color: Color(0xFFEA307B),
                                               ),
@@ -445,14 +451,252 @@ class RdclDueListBocPageState extends State<RdclDueListBocPage> {
                                       ),
                                     ],
                                   ),
-
-
                                 ],
                               ),
                             ),
                           ),
                         ),
                       );
+
+
+                    // Container(
+                      //   margin: const EdgeInsets.only(bottom: 10),
+                      //   decoration: BoxDecoration(
+                      //     color: Colors.white,
+                      //     borderRadius: BorderRadius.circular(14),
+                      //     border: Border.all(
+                      //       color: const Color(0xFFE9EDF4),
+                      //     ),
+                      //     boxShadow: [
+                      //       BoxShadow(
+                      //         color: const Color(0xFF172B4D).withValues(alpha: 0.035),
+                      //         blurRadius: 9,
+                      //         offset: const Offset(0, 3),
+                      //       ),
+                      //     ],
+                      //   ),
+                      //   child: Material(
+                      //     color: Colors.transparent,
+                      //     borderRadius: BorderRadius.circular(14),
+                      //     child: InkWell(
+                      //       borderRadius: BorderRadius.circular(14),
+                      //       onTap: () {
+                      //         Navigator.push(
+                      //           context,
+                      //           MaterialPageRoute(
+                      //             builder: (context) => RdclDueDetail(
+                      //               rdclDetailModel: RdclDetailModel(
+                      //                 customerNumber: widget.rdclListModel.agentPhoneNumber.toString(),
+                      //                 baseUrl: _rdclDetailUrl!,
+                      //                 customerAccountNumber:
+                      //                 customer!.rdclGlobalAccNo.toString(),
+                      //                 custId: customer.custId.toString(),
+                      //                 eCollectAgentNumber:
+                      //                 widget.rdclListModel.agentPhoneNumber,
+                      //                 eCollectMerchantName:
+                      //                 widget.rdclListModel.eCollectMerchantName,
+                      //                 eCollectAgentEmail:
+                      //                 widget.rdclListModel.eCollectAgentEmail,
+                      //                 eCollectCollectionType: 'RDCL',
+                      //                 eCollectAgentBranchCode:
+                      //                 widget.rdclListModel.eCollectAgentBranchCode,
+                      //                 eCollectAgentMerchantID:
+                      //                 widget.rdclListModel.eCollectAgentMerchantID,
+                      //                 eCollectAgentOriginId:
+                      //                 widget.rdclListModel.eCollectAgentOriginId,
+                      //                 eCollectAgentId:
+                      //                 widget.rdclListModel.eCollectAgentId,
+                      //                 eCollectToken:
+                      //                 widget.rdclListModel.eCollectToken,
+                      //               ),
+                      //             ),
+                      //           ),
+                      //         );
+                      //       },
+                      //       child: Padding(
+                      //         padding: const EdgeInsets.symmetric(
+                      //           horizontal: 13,
+                      //           vertical: 12,
+                      //         ),
+                      //         child: Column(
+                      //           crossAxisAlignment: CrossAxisAlignment.start,
+                      //           children: [
+                      //
+                      //             // CUSTOMER HEADER
+                      //             Row(
+                      //               children: [
+                      //                 Container(
+                      //                   height: 35,
+                      //                   width: 35,
+                      //                   decoration: BoxDecoration(
+                      //                     color: const Color(0xFFFFEDF4),
+                      //                     borderRadius: BorderRadius.circular(10),
+                      //                   ),
+                      //                   child: const Icon(
+                      //                     Icons.account_balance_rounded,
+                      //                     color: Color(0xFFEA307B),
+                      //                     size: 18,
+                      //                   ),
+                      //                 ),
+                      //                 const SizedBox(width: 10),
+                      //
+                      //                 Expanded(
+                      //                   child: Column(
+                      //                     crossAxisAlignment: CrossAxisAlignment.start,
+                      //                     children: [
+                      //                       Text(
+                      //                         customer?.custName?.trim() ?? "",
+                      //                         maxLines: 1,
+                      //                         overflow: TextOverflow.ellipsis,
+                      //                         style: const TextStyle(
+                      //                           fontSize: 13,
+                      //                           fontWeight: FontWeight.w700,
+                      //                           color: Color(0xFF172B4D),
+                      //                         ),
+                      //                       ),
+                      //                       const SizedBox(height: 2),
+                      //                       const Text(
+                      //                         "RDCL Account",
+                      //                         style: TextStyle(
+                      //                           fontSize: 10,
+                      //                           color: Color(0xFF64748B),
+                      //                           fontWeight: FontWeight.w500,
+                      //                         ),
+                      //                       ),
+                      //                     ],
+                      //                   ),
+                      //                 ),
+                      //
+                      //                 const Icon(
+                      //                   Icons.chevron_right_rounded,
+                      //                   color: Color(0xFF94A3B8),
+                      //                   size: 19,
+                      //                 ),
+                      //               ],
+                      //             ),
+                      //
+                      //             const SizedBox(height: 11),
+                      //
+                      //             // ACCOUNT NUMBER
+                      //             Container(
+                      //               width: double.infinity,
+                      //               padding: const EdgeInsets.symmetric(
+                      //                 horizontal: 11,
+                      //                 vertical: 9,
+                      //               ),
+                      //               decoration: BoxDecoration(
+                      //                 color: const Color(0xFFFFF7FA),
+                      //                 borderRadius: BorderRadius.circular(9),
+                      //                 border: Border.all(
+                      //                   color: const Color(0xFFFFE1EC),
+                      //                 ),
+                      //               ),
+                      //               child: Column(
+                      //                 crossAxisAlignment: CrossAxisAlignment.start,
+                      //                 children: [
+                      //                   const Text(
+                      //                     "ACCOUNT NUMBER",
+                      //                     style: TextStyle(
+                      //                       fontSize: 9,
+                      //                       fontWeight: FontWeight.w700,
+                      //                       letterSpacing: 0.5,
+                      //                       color: Color(0xFF94A3B8),
+                      //                     ),
+                      //                   ),
+                      //                   const SizedBox(height: 4),
+                      //                   Text(
+                      //                     customer?.rdclGlobalAccNo ?? "",
+                      //                     style: const TextStyle(
+                      //                       fontSize: 14,
+                      //                       fontWeight: FontWeight.w700,
+                      //                       letterSpacing: 0.5,
+                      //                       color: Color(0xFFEA307B),
+                      //                     ),
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //             ),
+                      //
+                      //             const SizedBox(height: 11),
+                      //
+                      //             // SCHEME DETAILS
+                      //             Row(
+                      //               crossAxisAlignment: CrossAxisAlignment.start,
+                      //               children: [
+                      //                 Expanded(
+                      //                   child: Column(
+                      //                     crossAxisAlignment: CrossAxisAlignment.start,
+                      //                     children: [
+                      //                       const Text(
+                      //                         "SCHEME NAME",
+                      //                         style: TextStyle(
+                      //                           fontSize: 9,
+                      //                           fontWeight: FontWeight.w700,
+                      //                           letterSpacing: 0.5,
+                      //                           color: Color(0xFF94A3B8),
+                      //                         ),
+                      //                       ),
+                      //                       const SizedBox(height: 4),
+                      //                       Text(
+                      //                         customer?.schName ?? "",
+                      //                         maxLines: 2,
+                      //                         overflow: TextOverflow.ellipsis,
+                      //                         style: const TextStyle(
+                      //                           fontSize: 11,
+                      //                           fontWeight: FontWeight.w600,
+                      //                           height: 1.25,
+                      //                           color: Color(0xFF334155),
+                      //                         ),
+                      //                       ),
+                      //                     ],
+                      //                   ),
+                      //                 ),
+                      //
+                      //                 const SizedBox(width: 10),
+                      //
+                      //                 Container(
+                      //                   width: 1,
+                      //                   height: 32,
+                      //                   color: const Color(0xFFE8EDF5),
+                      //                 ),
+                      //
+                      //                 const SizedBox(width: 10),
+                      //
+                      //                 Expanded(
+                      //                   child: Column(
+                      //                     crossAxisAlignment: CrossAxisAlignment.start,
+                      //                     children: [
+                      //                       const Text(
+                      //                         "SCHEME CODE",
+                      //                         style: TextStyle(
+                      //                           fontSize: 9,
+                      //                           fontWeight: FontWeight.w700,
+                      //                           letterSpacing: 0.5,
+                      //                           color: Color(0xFF94A3B8),
+                      //                         ),
+                      //                       ),
+                      //                       const SizedBox(height: 4),
+                      //                       Text(
+                      //                         customer?.schCode ?? "",
+                      //                         style: const TextStyle(
+                      //                           fontSize: 11,
+                      //                           fontWeight: FontWeight.w700,
+                      //                           color: Color(0xFFEA307B),
+                      //                         ),
+                      //                       ),
+                      //                     ],
+                      //                   ),
+                      //                 ),
+                      //               ],
+                      //             ),
+                      //
+                      //
+                      //           ],
+                      //         ),
+                      //       ),
+                      //     ),
+                      //   ),
+                      // );
 
 
                   },
@@ -495,6 +739,243 @@ if(iscustListDialog == true){
   }
 
   void showProgressDialog(
+      BuildContext context, {
+        String title = "Please wait...",
+        String message = "Processing your request",
+      }) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black.withValues(alpha: 0.45),
+      builder: (_) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.10),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+
+                  // FINTECH HEADER
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 13,
+                    ),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          home1,
+                          home1.withValues(alpha: 0.88),
+                        ],
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          padding: const EdgeInsets.all(7),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Image.asset(
+                            "assets/images/ecollect_white.png",
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+
+                        const SizedBox(width: 10),
+
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "e-Collect",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              SizedBox(height: 1),
+                              Text(
+                                "Secure Payment Platform",
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 9,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        Icon(
+                          Icons.verified_user_outlined,
+                          color: Colors.white70,
+                          size: 18,
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // CONTENT
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      20, 22, 20, 18,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+
+                        // COMPACT PROCESSING ANIMATION
+                        SizedBox(
+                          width: 58,
+                          height: 58,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Container(
+                                width: 58,
+                                height: 58,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: home1.withValues(alpha: 0.07),
+                                ),
+                              ),
+
+                              SizedBox(
+                                width: 38,
+                                height: 38,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.7,
+                                  color: home1,
+                                ),
+                              ),
+
+                              Icon(
+                                Icons.lock_outline_rounded,
+                                size: 15,
+                                color: home1,
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // TITLE
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF263238),
+                          ),
+                        ),
+
+                        const SizedBox(height: 5),
+
+                        // MESSAGE
+                        Text(
+                          message,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            height: 1.4,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // SECURE STATUS
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 11,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: home1.withValues(alpha: 0.06),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: BoxDecoration(
+                                  color: home1,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 7),
+                              Text(
+                                "SECURELY PROCESSING",
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0.5,
+                                  color: home1,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 13),
+
+                        // SECURITY NOTE
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.shield_outlined,
+                              size: 12,
+                              color: Colors.grey.shade400,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              "Please don't close the app",
+                              style: TextStyle(
+                                fontSize: 9.5,
+                                color: Colors.grey.shade500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+/*  void showProgressDialog(
       BuildContext context, {
         String title = "Please wait...",
         String message = "Processing your request",
@@ -764,7 +1245,7 @@ if(iscustListDialog == true){
         );
       },
     );
-  }
+  }*/
 
   Widget _buildSearchField() {
     return Padding(

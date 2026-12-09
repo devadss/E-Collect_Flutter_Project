@@ -1895,6 +1895,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
               custId: widget.rdDetailsModel.custId!,
               orderID: paymentOrderID!,
               merchantID: widget.ecollectMerchantModel.eCollectAgentMerchantID!,
+              agentID: widget.ecollectMerchantModel.eCollectAgentId!,
               token: widget.ecollectMerchantModel.eCollectUserToken!,
             ),
           ),
@@ -2405,6 +2406,7 @@ class _AccountDetailNewState extends State<AccountDetailNew> {
         widget
             .ecollectMerchantModel
             .eCollectAgentMerchantID!,
+        widget.ecollectMerchantModel.eCollectAgentId!,
         widget
             .ecollectMerchantModel.eCollectUserToken!
             ,

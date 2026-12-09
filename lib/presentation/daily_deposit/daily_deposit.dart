@@ -661,6 +661,7 @@ void dailyDepositApiCall(String? branchID){
               custId: custID.toString(),
               orderID: paymentOrderID!,
               merchantID: widget.eCollectMerchantModel.eCollectAgentMerchantID!,
+             agentID: widget.eCollectMerchantModel.eCollectAgentId!,
               token: widget.eCollectMerchantModel.eCollectUserToken!,
             ),
           ),
@@ -1142,6 +1143,7 @@ void dailyDepositApiCall(String? branchID){
     context.read<PaymentTransactionBloc>().add(
           GetTransactionByMerchant(
             widget.eCollectMerchantModel.eCollectAgentMerchantID!,
+            widget.eCollectMerchantModel.eCollectAgentId!,
             widget.eCollectMerchantModel.eCollectUserToken!,
           ),
         );
