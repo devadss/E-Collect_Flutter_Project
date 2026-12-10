@@ -147,7 +147,7 @@ class _ProfileHomePageState extends State<ProfileHomePage> {
               const SizedBox(height: 8),
               Center(
                 child: _text(
-                  "e-Collect  \u2022  Version 1.1.5",
+                  "e-Collect  \u2022  Version 1.1.6",
                   size: 9.5,
                   color: textLight,
                 ),
